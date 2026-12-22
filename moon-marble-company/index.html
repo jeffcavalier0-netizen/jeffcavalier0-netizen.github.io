@@ -216,7 +216,7 @@ window.MOON=(function(){
   else if(!used&&!moving()){p=P(S);var k=REDUCE?.5:(t/1500)%1;g.strokeStyle="rgba(196,24,20,"+(1-k)*.9+")";g.lineWidth=3;g.beginPath();g.arc(p.x,p.y,rs*(1.1+k*.9),0,7);g.stroke()}
   al.forEach(function(b){var p=P(b),r=b.r*mr;if(b.s==2){g.globalAlpha=Math.max(0,1-b.t/.7)}if(b===S&&!b.s&&S.al<1)g.globalAlpha=S.al;var c=b.m.draw(r*D);g.drawImage(c,p.x-c.width/2/D,p.y-c.height/2/D,c.width/D,c.height/D);g.globalAlpha=1})}
  function tick(dt){var o=B.concat(S).map(function(b){return[b.x,b.y]}),n=Math.max(1,Math.ceil(dt/.004)),i;for(i=0;i<n;i++)step(dt/n);var mv=false;B.concat(S).forEach(function(b,i){var dx=(b.x-o[i][0])*mr,dy=(b.y-o[i][1])*mr;if(Math.hypot(dx,dy)>.01&&Math.hypot(dx,dy)<mr*.5){b.m.roll(dx,dy,b.r*mr);mv=true}});if(S.al<1){S.al=Math.min(1,S.al+dt*4);mv=true}return mv}
- function loop(t){raf=0;if(paused)return;var dt=Math.min(.04,(t-last)/1000||.016);last=t;if(W<10)size();if(W>10){var m=tick(dt);if(m||need||aim||ka.on||!used){need=false;draw(t)}}raf=requestAnimationFrame(loop)}
+ function loop(t){raf=0;if(paused)return;var dt=Math.max(.001,Math.min(.04,(t-last)/1000||.016));last=t;if(W<10)size();if(W>10){var m=tick(dt);if(m||need||aim||ka.on||!used){need=false;draw(t)}}raf=requestAnimationFrame(loop)}
  function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left-cx)/mr,y:(e.clientY-r.top-cy)/mr}}
  function near(p,px){return Math.hypot(p.x-S.x,p.y-S.y)*mr<px}
  cv.addEventListener("touchstart",function(e){if(!moving()&&near(pos(e.touches[0]),70))e.preventDefault()},{passive:false});
