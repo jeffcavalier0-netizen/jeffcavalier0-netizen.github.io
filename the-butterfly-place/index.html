@@ -4552,7 +4552,7 @@ window.GDO=GDN.init(el("gd"),{port:innerWidth<900,reduced:REDUCE,dark:document.d
  if(e==="land"){LND=a;say(a===1?NM[b]+" landed on you.":a===2?"Two of them. You’re good at this.":"Three. You must smell like flowers.")}
  if(e==="still"&&LND&&a>14&&a%5===0)say("You’ve held still for "+a+" seconds.");
  if(e==="scare"){LND=0;say(a?"You moved. Try again.":HI)}}});
-if(!GDO)bed.classList.add("nogl");if(!GDO||REDUCE)say("In the real garden, stand still and see who comes over.");else say(HI);
+if(!GDO){bed.classList.add("nogl");document.querySelectorAll("#hero button").forEach(function(b){var p=b.parentNode;p.style.display="none";if(/Let two go/.test(p.parentNode.textContent)&&p.parentNode.id!="hero"&&!p.parentNode.querySelector("h1"))p.parentNode.style.display="none"})}if(!GDO||REDUCE)say("In the real garden, stand still and see who comes over.");else say(HI);
 var XY=function(e,j){if(!window.GDO||REDUCE)return;var r=hero.getBoundingClientRect();GDN.move(e.clientX-r.left,e.clientY-r.top,j)};
 hero.addEventListener("pointermove",function(e){if(e.pointerType!=="touch")XY(e)},{passive:true});hero.addEventListener("pointerleave",function(e){if(e.pointerType!=="touch"&&window.GDO){GDN.away();LND=0;say(HI)}});
 hero.addEventListener("click",function(e){if(TAP&&!e.target.closest("button,a")){XY(e,true);LND=0;say("Good spot. Now wait.")}});
