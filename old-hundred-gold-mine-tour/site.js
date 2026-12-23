@@ -1,4 +1,4 @@
-// season line, by the date in Colorado
+/* season line, by the date in Colorado */
 (function(){
   var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Denver',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value});
   var d=p.year*1e4+p.month*100+p.day,t;
@@ -10,39 +10,39 @@
   else t='Closed for the season. The 2026 tours ended October 15, and the 2027 dates aren’t posted yet.';
   document.querySelectorAll('[data-season]').forEach(function(e){e.textContent=t});
 })();
-// the walk
+/* who's riding */
 (function(){
-  var r=document.getElementById('run');if(!r)return;
-  var all=[].slice.call(r.querySelector('.walk').children),items=all.filter(function(e){return e.offsetWidth}),slow=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-  addEventListener('resize',function(){items=all.filter(function(e){return e.offsetWidth})});
-  function max(){return r.scrollWidth-r.clientWidth}
-  function to(x){r.scrollTo({left:x,behavior:slow?'smooth':'auto'})}
-  function left(e){return e.offsetLeft-(r.clientWidth-e.offsetWidth)/2}
-  function at(){var c=r.scrollLeft+r.clientWidth/2,b=0,m=1e9;items.forEach(function(e,i){var q=Math.abs(e.offsetLeft+e.offsetWidth/2-c);if(q<m){m=q;b=i}});return r.scrollLeft<20?0:b}
-  function step(n){var i=Math.max(0,Math.min(items.length-1,at()+n));to(i?left(items[i]):0)}
-  var stops=[].slice.call(document.querySelectorAll('.stops ol button'));
-  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var e=all[+b.dataset.go];to(left(e.offsetWidth?e:e.nextElementSibling))})});
-  document.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.step)})});
-  r.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight')step(1);else if(k==='ArrowLeft')step(-1);else if(k==='Home')to(0);else if(k==='End')to(max());else return;e.preventDefault()});
-  r.addEventListener('wheel',function(e){
-    if(e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY)||innerWidth<800)return;
-    var d=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?innerHeight:1);
-    if(d>0&&r.scrollLeft>=max()-2||d<0&&r.scrollLeft<=1||d<0&&scrollY>40)return;
-    e.preventDefault();r.scrollLeft+=d*1.4;
-  },{passive:false});
-  var down=null,moved=false;
-  r.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button||e.target.closest('a,button'))return;down={x:e.clientX,s:r.scrollLeft};moved=false});
-  addEventListener('pointermove',function(e){if(!down)return;var d=e.clientX-down.x;if(Math.abs(d)>4)moved=true;if(moved){r.classList.add('drag');r.scrollLeft=down.s-d}});
-  addEventListener('pointerup',function(){down=null;r.classList.remove('drag')});
-  r.addEventListener('dragstart',function(e){e.preventDefault()});
-  function mark(){var i=all.indexOf(items[at()]),cur=null;stops.forEach(function(b){if(+b.dataset.go<=i)cur=b});stops.forEach(function(b){b===cur?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current')});
-    document.querySelector('[data-step="-1"]').disabled=r.scrollLeft<2;document.querySelector('[data-step="1"]').disabled=r.scrollLeft>max()-2}
-  r.addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});mark();
+  var f=document.getElementById('fare');if(!f)return;
+  var n={a:2,s:0,k:2,l:0},P={a:32,s:29,k:16,l:0},S={a:1,s:1,k:.78,l:.56},hats=document.getElementById('hats');
+  function hat(k){var i=new Image;i.src='img/hat.webp';i.width=225;i.height=245;i.alt='';i.dataset.k=k;i.style.setProperty('--s',S[k]);return i}
+  function show(){var t=0;Object.keys(n).forEach(function(k){t+=n[k]*P[k];document.getElementById('n'+k).textContent=n[k];var h=[].slice.call(hats.querySelectorAll('[data-k='+k+']'));while(h.length>n[k])h.pop().remove();while(h.length<n[k]){var i=hat(k);h.push(i);var after=hats.querySelectorAll('[data-k='+k+']');after.length?after[after.length-1].after(i):hats.appendChild(i)}});document.getElementById('sum').textContent='$'+t}
+  f.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(!b)return;var k=b.dataset.k;n[k]=Math.max(0,Math.min(6,n[k]+ +b.dataset.d));show()});show();
 })();
-// question form
+/* pick a tour */
+(function(){
+  var h=document.getElementById('hrs');if(!h)return;
+  var b=[].slice.call(h.querySelectorAll('button')),H=[10,11,12,1,2,3,4],plan=document.getElementById('plan'),cur=0,tg=[].slice.call(document.querySelectorAll('[data-part]'));
+  function show(){b.forEach(function(e,i){e.setAttribute('aria-pressed',i===cur);e.setAttribute('aria-label',H[i]+(i===2?' noon':i<2?' in the morning':' in the afternoon')+' tour')});var p=cur?H[cur-1]:9;plan.textContent='For the '+H[cur]+':00 tour, be at the mine by '+p+':30. You’re back in daylight around '+H[cur]+':50, then you pan.'}
+  b.forEach(function(e,i){e.onclick=function(){cur=i;show()}});
+  tg.forEach(function(t){t.onclick=function(){var s=+t.dataset.part;tg.forEach(function(q){q.setAttribute('aria-pressed',q===t)});b[6].classList.toggle('off',s===1);if(s&&cur===6)cur=5;show()}});show();
+})();
+/* a lamp in each room */
+document.querySelectorAll('.room').forEach(function(r){r.addEventListener('pointermove',function(e){var b=r.getBoundingClientRect();r.style.setProperty('--mx',(e.clientX-b.left)+'px');r.style.setProperty('--my',(e.clientY-b.top)+'px')},{passive:true})});
+/* how high */
+(function(){
+  var r=document.getElementById('ft');if(!r)return;var o=document.getElementById('fo'),s=document.getElementById('fsay');
+  var L=[[10000,'The mine, where you park.'],[12000,'The No. 7 level tunnel of 1904, more than 2,000 feet above the creek. The boarding house is here too, on the side of the cliff.'],[12750,'The Number Seven vein, the highest one, where the good gold ore turned up.'],[13000,'The top of Galena Mountain.']];
+  function show(){var v=+r.value,b=L[0];L.forEach(function(q){if(v>=q[0]-40)b=q});if(Math.abs(v-b[0])<41)v=b[0];o.textContent=v.toLocaleString('en-US')+' ft';s.textContent=b[1]}
+  r.addEventListener('input',show);show();
+})();
+/* the drive */
+(function(){
+  var d=document.getElementById('drive');if(!d)return;var li=[].slice.call(document.querySelectorAll('.turns li')),now=document.getElementById('now'),car=document.getElementById('car'),ln=document.getElementById('gone'),c=document.getElementById('cnt'),i=0,X=[0,95,190,460,760,850,980],bk=document.getElementById('bk'),nx=document.getElementById('nx');
+  function show(){now.textContent=li[i].textContent;car.style.transform='translateX('+X[i]+'px)';ln.setAttribute('x2',X[i]);c.textContent=(i+1)+' of '+li.length;bk.disabled=!i;nx.textContent=i===li.length-1?'Start over':'Next turn'}
+  nx.onclick=function(){i=(i+1)%li.length;show()};bk.onclick=function(){i=Math.max(0,i-1);show()};d.classList.add('on');show();
+})();
+/* question form */
 (function(){
   var f=document.getElementById('ask');if(!f)return;
-  f.addEventListener('submit',function(e){e.preventDefault();
-    var b=f.msg.value+(f.when.value?'\n\nComing: '+f.when.value:'')+'\n\n'+f.name.value;
-    location.href='mailto:info@minetour.com?subject='+encodeURIComponent('Mine tour question')+'&body='+encodeURIComponent(b)});
+  f.addEventListener('submit',function(e){e.preventDefault();var b=f.msg.value+(f.when.value?'\n\nComing: '+f.when.value:'')+'\n\n'+f.elements.name.value;location.href='mailto:info@minetour.com?subject='+encodeURIComponent('Mine tour question')+'&body='+encodeURIComponent(b)});
 })();

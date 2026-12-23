@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gold panning, free with your ticket, Old Hundred Gold Mine Tour</title><meta name="description" content="Pan for copper, silver and gold in the Old Hundred sluice box. Free with your tour ticket, and you keep what you find."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
-<body class="pans">
-<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#2B221B;color:#EDE6DA">Design concept for Old Hundred Gold Mine Tour. This is not their official website, which is <a style="color:inherit" href="https://minetour.com">minetour.com</a>.</div>
-<header class="car">
-<a class="name" href="index.html">Old Hundred</a>
+<body class="panpage">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0C0B0A;color:#d9d2c6">Design concept for Old Hundred Gold Mine Tour. This is not their official website, which is <a style="color:inherit" href="https://minetour.com">minetour.com</a>.</div>
+<header>
+<a class="name" href="index.html">Old Hundred <span>Gold Mine Tour</span></a>
 <nav aria-label="Pages">
 <a href="times-and-prices.html">Times and prices</a>
 <a href="on-the-tour.html">On the tour</a>
@@ -12,22 +12,22 @@
 <a href="history.html">History</a>
 <a href="getting-here.html">Getting here</a>
 </nav>
-<a class="tel" href="tel:+19703875444">970-387-5444</a>
 </header>
 
 <main>
-<div class="split"><img src="img/pan.webp" width="1110" height="560" alt="Hands tilting a gold pan full of wet sand, water behind">
-<div class="txt">
-<h1>Panning is free with your ticket, and you keep what you find.</h1>
-<p>After the tour, try your luck in the Old Hundred’s sluice box, the same way prospectors did it more than 100 years ago. Your guide will show you how.</p>
-<p>We make sure there’s something for everyone to find. It might be copper, silver, or even gold.</p>
-</div></div>
-<div class="pair"><img src="img/pan-hands.webp" width="700" height="434" alt="Sand and black grit sliding round the edge of a pan"><img src="img/trough.webp" width="360" height="444" alt="Someone in a white hard hat checking a pan at the trough">
-<p>Keep a close eye on the sand. Tours leave every hour in season, and <a href="times-and-prices.html">the ticket covers both</a>.</p></div>
+<section class="pan" id="pan" data-say="Swirl the pan in circles. The sand washes out and what’s heavy stays." data-won="Look at that. In the real sluice box it might be copper, silver or even gold.">
+<img class="pst" src="img/pan.webp" width="1110" height="560" alt="Hands holding a wide steel gold pan with wet sand in it"><canvas role="img" aria-label="A gold pan full of wet sand that you can swirl"></canvas>
+<div class="pt"><h1>Free with your ticket, and you keep what you find</h1><p id="psay" role="status">Swirl the pan in circles to practice.</p><button type="button" class="big" id="swirl">Swirl it for me</button></div>
+</section>
+<section class="duo"><img src="img/pan-hands.webp" width="700" height="434" alt="Sand and black grit sliding round the edge of a pan"><img src="img/trough.webp" width="360" height="444" alt="Someone in a white hard hat checking a pan at the trough">
+<p>After the tour, try your luck in the Old Hundred’s sluice box, the same way prospectors did it more than 100 years ago. Your guide will show you how.</p></section>
+<section class="cold"><p class="deg">Yes</p><div><h2>There’s something in there for everyone</h2><p>We make sure there’s something for everyone to find. It might be copper, silver, or even gold. Keep a close eye on the sand.</p><p class="act"><a class="btn" href="times-and-prices.html">Times and prices</a></p></div></section>
 </main>
+<script src="pan.js" defer></script>
 
 <footer>
-<p class="f1"><b>Old Hundred Gold Mine Tour</b><br>721 County Road 4A<br>PO Box 430, Silverton, Colorado 81433</p>
+<p class="f1">Old Hundred<br>Gold Mine Tour</p>
+<p>721 County Road 4A<br>PO Box 430<br>Silverton, Colorado 81433</p>
 <p><a href="tel:+19703875444">970-387-5444</a><br>Toll free <a href="tel:+18008723009">1-800-872-3009</a><br><a href="mailto:info@minetour.com">info@minetour.com</a></p>
 <p>No reservations needed. Buy tickets at the mine, 30 minutes before the tour you want.</p>
 <p><a href="https://www.facebook.com/Old100">Facebook</a><br><a href="https://www.youtube.com/watch?v=lrkcQOuptWw">Watch the video</a></p>

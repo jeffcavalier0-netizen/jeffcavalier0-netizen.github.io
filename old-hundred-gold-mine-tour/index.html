@@ -2,9 +2,9 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Old Hundred Gold Mine Tour, Silverton, Colorado</title><meta name="description" content="Ride a mine train a third of a mile into Galena Mountain near Silverton, Colorado. Guided underground tour and gold panning."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
 <body class="home">
-<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#2B221B;color:#EDE6DA">Design concept for Old Hundred Gold Mine Tour. This is not their official website, which is <a style="color:inherit" href="https://minetour.com">minetour.com</a>.</div>
-<header class="car">
-<a class="name" href="index.html" aria-current="page">Old Hundred</a>
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0C0B0A;color:#d9d2c6">Design concept for Old Hundred Gold Mine Tour. This is not their official website, which is <a style="color:inherit" href="https://minetour.com">minetour.com</a>.</div>
+<header>
+<a class="name" href="index.html" aria-current="page">Old Hundred <span>Gold Mine Tour</span></a>
 <nav aria-label="Pages">
 <a href="times-and-prices.html">Times and prices</a>
 <a href="on-the-tour.html">On the tour</a>
@@ -12,60 +12,58 @@
 <a href="history.html">History</a>
 <a href="getting-here.html">Getting here</a>
 </nav>
-<a class="tel" href="tel:+19703875444">970-387-5444</a>
 </header>
 
 <main>
-<section class="run" id="run" tabindex="0" aria-label="A walk through the tour in photos. Scroll sideways, drag, or use the left and right arrow keys.">
-<div class="walk">
-<div class="sign">
-<img class="phone" src="img/train.webp" width="1106" height="588" alt="The mine train going into the portal, which has Old Hundred stencilled over it">
-<h1>Ride a mine train a third of a mile into Galena Mountain.</h1>
-<p class="season" data-season>Tours run May to October.</p>
-<p>Adults $32, seniors $29, kids 5 to 14 $16. Four and under ride free on a lap. The ticket covers the train, the guided tour underground, and panning for gold and silver outside.</p>
-<p class="go"><button type="button" data-go="1">Walk in</button> <span><span class="nb">or scroll, drag or swipe</span></span></p>
+<section class="mine" id="mine" data-at="0">
+<div class="view">
+<img class="still" src="img/riding-in.webp" width="1074" height="588" alt="Riders in white hard hats on the mine train, seen from behind, going down the lit tunnel">
+<canvas id="gl" aria-hidden="true"></canvas><canvas id="dust" aria-hidden="true"></canvas>
+<div class="w on" data-w="0"><h1>Ride a mine train a third of a mile into Galena Mountain</h1><p class="season" data-season>Tours run May to October.</p></div>
+<div class="w" data-w="1" aria-hidden="true"><h2>Then you walk</h2><p>The drift follows the Neigold quartz vein. It’s 48 degrees down here in every season.</p></div>
+<div class="w" data-w="2" aria-hidden="true"><h2>The drills still run</h2><p>This Ingersoll “Leyner” is from the 1930s. The guide runs it on compressed air while you stand and watch.</p></div>
+<div class="w" data-w="3" aria-hidden="true"><h2>The mucking machine</h2><p>It throws broken rock into the ore cars. The orange one in front is the slusher.</p></div>
+<div class="w" data-w="4" aria-hidden="true"><h2>The old ore chute</h2><p>It’s quiet now, apart from the drip.</p></div>
+<div class="w" data-w="5" aria-hidden="true"><h2>Back out, look up</h2><p>The 1904 boarding house is still on the cliff, 2,000 feet above the mine. <a href="history.html">How it got there</a></p></div>
+<div class="ctl">
+<button type="button" class="big" id="ride">Ride in</button>
+<button type="button" class="line" id="snd" aria-pressed="false">Sound on</button>
+<p class="how">Your lamp follows your hand. Scroll or press to roll.</p>
+<ol class="stops" aria-label="Stops on the tour"><li><button type="button" data-stop="0">Train</button></li><li><button type="button" data-stop="1">Drift</button></li><li><button type="button" data-stop="2">Drill</button></li><li><button type="button" data-stop="3">Mucker</button></li><li><button type="button" data-stop="4">Chute</button></li><li><button type="button" data-stop="5">Daylight</button></li></ol>
 </div>
-<figure class="h1"><img src="img/train.webp" width="1106" height="588" alt="The yellow and orange mine train going into the concrete portal, which has Old Hundred stencilled over it"><figcaption>You get on at the portal. A 1947 electric trammer pulls the <span class="nb">“man-trip”</span> car, which used to carry miners at the Camp Bird Gold Mine.</figcaption></figure>
-<figure class="h2"><img src="img/riding-in.webp" width="1074" height="588" alt="Riders in white hard hats seen from behind, looking down the lit tunnel"><figcaption>In along the tunnel to the 3200 Level Station, a large room that was the base of operations.</figcaption></figure>
-<figure class="h3"><img src="img/drift.webp" width="1074" height="504" alt="A group standing far down a wet rock tunnel lit by hanging lamps"><figcaption>From there you walk. The drift follows the Neigold quartz vein.</figcaption></figure>
-<div class="note n1"><p>It is 48 degrees down here in every season. Bring a sweater or a jacket.</p><p>The part underground takes about 45 to 50 minutes.</p></div>
-<figure class="h1"><img src="img/drill.webp" width="870" height="504" alt="A guide running a long rock drill mounted on a steel column"><figcaption>A 1930s Ingersoll “Leyner” drill, run on compressed air while you stand and watch.</figcaption></figure>
-<figure class="h4"><img src="img/drift-face.webp" width="1074" height="588" alt="A guide in a yellow jacket pointing at a lit wall of broken rock"><figcaption>The drift face. Your guide shows how miners loaded it with dynamite and blasted solid volcanic rock.</figcaption></figure>
-<figure class="h2"><img src="img/mucking-machine.webp" width="1074" height="504" alt="Visitors behind a wooden rail watching a mucking machine in the tunnel, an orange slusher in front"><figcaption>The mucking machine throws broken rock into the ore cars. The orange one in front is the slusher.</figcaption></figure>
-<figure class="h3"><img src="img/ore-chute.webp" width="1140" height="606" alt="Water dripping from a rusted steel ore chute above a group in yellow raincoats"><figcaption>The old ore chute is quiet now, apart from the drip.</figcaption></figure>
-<figure class="h5"><img src="img/trough.webp" width="360" height="444" alt="Someone in a white hard hat bent over a gold pan at the trough"><figcaption>Back in daylight, panning at the sluice box.</figcaption></figure>
-<figure class="h2"><img src="img/pan.webp" width="1110" height="560" alt="Hands holding a wide steel gold pan with wet sand in it"><figcaption>There is something in there for everyone, copper, silver or even gold, and you keep what you find.</figcaption></figure>
-<figure class="h4 last"><img src="img/boarding-house-today.webp" width="1120" height="544" alt="The old wooden boarding house on a cliff high above the trees"><figcaption>Before you leave, look up. The 1904 boarding house is still on the cliff, 2,000 feet above the mine. <a href="history.html">How it got there</a></figcaption></figure>
 </div>
 </section>
-<nav class="stops" aria-label="Jump along the walk">
-<button type="button" class="step" data-step="-1">Back</button>
-<ol><li><button type="button" data-go="1">Portal</button></li><li><button type="button" data-go="2">Station</button></li><li><button type="button" data-go="5">Drill</button></li><li><button type="button" data-go="7">Mucking machine</button></li><li><button type="button" data-go="8">Ore chute</button></li><li><button type="button" data-go="10">Panning</button></li><li><button type="button" data-go="11">Boarding house</button></li></ol>
-<button type="button" class="step" data-step="1">Further in</button>
-</nav>
-<section class="after">
-<div class="a1">
-<h2>What a visit is like</h2>
-<p>The Old Hundred is a real mine, a few miles out of the old town of Silverton in the San Juans. The tunnels were blasted by hand out of volcanic rock and there are colorful minerals and crystals in the walls. You ride in on the train and walk the tunnels with a guide who starts up the drills, the slusher and the mucking machine for you. Some of them date from the 1930s.</p>
-<p>Outside there is a covered picnic area, a gift shop with rest rooms, and a big lot with plenty of room for RVs. The mine sits at 10,000 feet and the scenery is worth the drive on its own.</p>
-<p><a href="on-the-tour.html">More about the tour, and what to bring</a></p>
-</div>
-<div class="a2">
+<section class="fare" id="fare">
+<div class="ft"><h2>Who’s riding?</h2>
+<div class="who">
+<div class="row"><span>Adults<small>$32</small></span><button type="button" data-k="a" data-d="-1" aria-label="One adult fewer">−</button><output id="na">2</output><button type="button" data-k="a" data-d="1" aria-label="One adult more">+</button></div>
+<div class="row"><span>Seniors, 60 and over<small>$29</small></span><button type="button" data-k="s" data-d="-1" aria-label="One senior fewer">−</button><output id="ns">0</output><button type="button" data-k="s" data-d="1" aria-label="One senior more">+</button></div>
+<div class="row"><span>Kids, 5 to 14<small>$16</small></span><button type="button" data-k="k" data-d="-1" aria-label="One kid fewer">−</button><output id="nk">2</output><button type="button" data-k="k" data-d="1" aria-label="One kid more">+</button></div>
+<div class="row"><span>Four and under<small>Free, on your lap</small></span><button type="button" data-k="l" data-d="-1" aria-label="One little one fewer">−</button><output id="nl">0</output><button type="button" data-k="l" data-d="1" aria-label="One little one more">+</button></div>
+</div></div>
+<div class="fs"><p class="sum" id="sum" aria-live="polite">$96</p><p>That covers the train, the guided tour underground, and panning for gold and silver outside. 2026 prices. Cash and cards are both fine, and there’s nothing to book.</p></div>
+<div class="carr" aria-hidden="true"><div class="hats" id="hats"></div><div class="body"><b>2</b></div></div>
+</section>
+<section class="hours" id="hours">
 <h2>Tours leave on the hour</h2>
-<p>There is nothing to book. Get to the mine 30 minutes ahead and buy your ticket there. Cash and cards are both fine.</p>
-<table><caption>2026 season</caption><tr><th scope="row">May 9 to September 14</th><td>10 to 4</td></tr><tr><th scope="row">September 15 to October 15</th><td>10 to 3</td></tr></table>
-<p><a href="times-and-prices.html">Every departure and price</a></p>
-</div>
-<div class="a3">
-<h2>It’s a short drive</h2>
-<p>Through Silverton, right on County Road 2, four miles to Howardsville, then right on County Road 4A. Paved, then good gravel that any car or RV can manage.</p>
-<p><a href="getting-here.html">Directions, turn by turn</a></p>
-</div>
+<div class="tog" role="group" aria-label="Part of the season"><button type="button" aria-pressed="true" data-part="0">May 9 to September 14</button><button type="button" aria-pressed="false" data-part="1">September 15 to October 15</button></div>
+<ol class="hrs" id="hrs"><li><button type="button">10</button></li><li><button type="button">11</button></li><li><button type="button">12</button></li><li><button type="button">1</button></li><li><button type="button">2</button></li><li><button type="button">3</button></li><li><button type="button">4</button></li></ol>
+<p class="plan" id="plan" role="status">For the 10:00 tour, be at the mine by 9:30. You’re back in daylight around 10:50, then you pan.</p>
+<p class="sm"><span data-season>Tours run May to October.</span> <a href="times-and-prices.html">Every departure and price</a></p>
 </section>
+<section class="pan" id="pan" data-say="Swirl the pan in circles. The sand washes out and what’s heavy stays." data-won="Look at that. In the real sluice box it might be copper, silver or even gold, and you keep what you find.">
+<img class="pst" src="img/pan.webp" width="1110" height="560" alt="Hands holding a wide steel gold pan with wet sand in it" loading="lazy"><canvas role="img" aria-label="A gold pan full of wet sand that you can swirl"></canvas>
+<div class="pt"><h2>Pan for it</h2><p id="psay" role="status">Swirl it in circles. The real thing is part of every ticket, and you keep what you find.</p><button type="button" class="big" id="swirl">Swirl it for me</button></div>
+</section>
+<section class="cold"><p class="deg">48°</p><div><h2>It’s this cool underground in every season. Bring a jacket.</h2><p>The part underground takes about 45 to 50 minutes, with a guide who starts up the drills, the slusher and the mucking machine for you.</p><p class="act"><a class="btn" href="on-the-tour.html">What you’ll see, what to bring</a></p></div></section>
+<section class="porch"><img src="img/boarding-house-1904.webp" width="1140" height="528" alt="The boarding house and tram house built against the cliff in 1904, men standing on the porch" loading="lazy"><div><h2>1904</h2><p>Miners slept on this cliff at over 12,000 feet. The company raised over a million dollars and never made a profit.</p><p class="act"><a class="btn" href="history.html">The whole story</a></p></div></section>
+<section class="way"><div><h2>A little under five miles from Silverton</h2><p>Right on County Road 2, four miles to Howardsville, then right on County Road 4A. Paved, then good gravel that any car or RV can manage.</p><p class="act"><a class="btn" href="getting-here.html">Drive it turn by turn</a><a class="btn alt" href="tel:+19703875444">970-387-5444</a></p></div><img src="img/train.webp" width="1106" height="588" alt="The yellow and orange mine train going into the concrete portal, which has Old Hundred stencilled over it" loading="lazy"></section>
 </main>
+<script src="mine.js" defer></script><script src="pan.js" defer></script>
 
 <footer>
-<p class="f1"><b>Old Hundred Gold Mine Tour</b><br>721 County Road 4A<br>PO Box 430, Silverton, Colorado 81433</p>
+<p class="f1">Old Hundred<br>Gold Mine Tour</p>
+<p>721 County Road 4A<br>PO Box 430<br>Silverton, Colorado 81433</p>
 <p><a href="tel:+19703875444">970-387-5444</a><br>Toll free <a href="tel:+18008723009">1-800-872-3009</a><br><a href="mailto:info@minetour.com">info@minetour.com</a></p>
 <p>No reservations needed. Buy tickets at the mine, 30 minutes before the tour you want.</p>
 <p><a href="https://www.facebook.com/Old100">Facebook</a><br><a href="https://www.youtube.com/watch?v=lrkcQOuptWw">Watch the video</a></p>
