@@ -1,25 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mainely Magnetos, magneto and carburetor repair by mail, Maine</title><meta name="description" content="Belanger's Auto Electric in Cross Lake, Maine rebuilds magnetos and carburetors for old cars, trucks, tractors, motorcycles and stationary engines. Fill in the ticket and put it in the box."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mainely Magnetos, magneto and carburetor repair by mail, Maine</title><meta name="description" content="Belanger's Auto Electric in Cross Lake, Maine rebuilds magnetos and carburetors for old cars, trucks, tractors, motorcycles and stationary engines. Fill in the ticket and put it in the box."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
 <body class="home">
-<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#12302B;color:#fff">Design concept for Mainely Magnetos. This is not their official website, which is <a style="color:inherit" href="https://mainelymagnetos.com/mags/">mainelymagnetos.com/mags/</a>.</div>
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0F1A17;color:#cfdcd6">Design concept for Mainely Magnetos. This is not their official website, which is <a style="color:inherit" href="https://mainelymagnetos.com/mags/">mainelymagnetos.com/mags/</a>.</div>
 <header>
 <a class="name" href="index.html" aria-current="page">Mainely Magnetos</a>
 <nav aria-label="Pages">
-<a href="index.html" aria-current="page">Job ticket</a>
-<a href="shipping.html">Packing</a>
 <a href="prices.html">Prices</a>
+<a href="shipping.html">Packing</a>
 <a href="parts.html">Parts</a>
 <a href="customers.html">Customers</a>
 <a href="family.html">Since 1940</a>
+<a class="tk" href="index.html#ticket">Repair ticket</a>
 </nav>
-<a class="tel" href="tel:+12078347309">207-834-7309</a>
 </header>
 <main>
 
-<div class="top">
+<section class="bench" id="bench">
+<img class="still" src="img/witte.webp" width="1000" height="657" alt="Green Witte engine with a copper tank and a black magneto on a work table, steam rising from the hopper">
+<canvas id="gl" aria-hidden="true"></canvas><canvas id="hot" aria-hidden="true"></canvas>
+<div class="hd"><h1>We rebuild magnetos and carburetors for old engines</h1><p>Cars, trucks, tractors, motorcycles. Send it to us in Maine from wherever you are.</p><p class="hb"><a class="btn" href="#ticket">Fill in a repair ticket</a></p></div>
+<div class="ctl"><button type="button" class="big" id="crank">Crank it for me</button><button type="button" class="ln" id="snd" aria-pressed="false">Sound on</button><p id="bsay" role="status">Grab the flywheel and spin it.</p><p class="rp"><b id="rpm">0</b> turns a minute</p></div>
+</section>
+<script src="spark.js" defer></script>
+<section class="same" id="same"><div class="mag" id="mag"><img src="img/mag-clean.webp" width="690" height="525" alt="The magneto after rebuilding, clean grey body and a bright red tag"><img class="dirty" src="img/mag-dirty.webp" width="690" height="525" alt="The same magneto as it came in, covered in black grease and dirt"></div>
+<div class="sx"><h2>Same magneto</h2><p>Drag to clean it up. Every rebuilt unit is tested before it leaves and guaranteed for one full year.</p><label for="wipe">From how it came in to how it went home</label><input type="range" id="wipe" min="0" max="100" value="42"></div></section>
+<section class="est" id="est"><div class="eh"><h2>What will it cost?</h2><div class="tab" role="group" aria-label="What are you sending?"><button type="button" data-e="m" aria-pressed="true">Magneto</button><button type="button" data-e="c" aria-pressed="false">Carburetor</button></div></div>
+<div class="opts" id="opts"></div>
+<div class="es"><p class="sum" id="esum" aria-live="polite">$125</p><p id="enote">Most magnetos are a flat $125 for labor. Tap what you think it needs. Shipping is extra.</p><p>Teardown, testing and the estimate are free. If you do not go ahead, you pay only the shipping.</p></div></section>
+<section class="steps" id="steps"><h2>What happens to your box</h2>
+<ol class="tabs" id="tabs"><li><button type="button" aria-pressed="true">You pack it</button></li><li><button type="button" aria-pressed="false">We take it apart</button></li><li><button type="button" aria-pressed="false">We rebuild it</button></li><li><button type="button" aria-pressed="false">We test it</button></li><li><button type="button" aria-pressed="false">It goes home</button></li></ol>
+<div class="stp"><img src="img/pack-bubble.webp" width="508" height="677" alt="Magneto in bubble wrap, bedded in newspaper in a cardboard box" loading="lazy"><div><h3>You pack it</h3><p>Bubble wrap, newspaper, and a second box if you have one. Nothing should move when you shake it. Put the ticket inside. <a href="shipping.html">How to pack it</a></p></div></div>
+<div class="stp"><img src="img/opened.webp" width="380" height="220" alt="Looking into a rusty, dirty Lucas magneto housing" loading="lazy"><div><h3>We take it apart</h3><p>We tear it down, test it and work out what it needs. That is free. If you ask, we give you a price before we go on.</p><p class="cap">A Lucas from Honolulu, as it came in.</p></div></div>
+<div class="stp"><img src="img/armature.webp" width="380" height="213" alt="Lucas housing cleaned bright, next to its armature with new bearings" loading="lazy"><div><h3>We rebuild it</h3><p>We have thousands of parts here, new, new old stock and refurbished, many of them no longer made. If your coil cannot be bought anymore, we rewind it.</p><p class="cap">The same Lucas, cleaned and rebuilt.</p></div></div>
+<div class="stp"><img src="img/test-bench.webp" width="380" height="247" alt="Two old test benches full of dials, one marked Sun" loading="lazy"><div><h3>We test it</h3><p>We test, not guess. Every rebuilt unit is tested before it leaves.</p><p class="cap">Our vintage magneto test bench.</p></div></div>
+<div class="stp"><img src="img/pack-box.webp" width="507" height="677" alt="White Priority Mail box, taped and labelled, in front of shelves of parts" loading="lazy"><div><h3>It goes home</h3><p>By UPS or Priority Mail. We ship every day. Please do not leave a finished unit with us longer than 30 days.</p></div></div>
+</section>
+<section class="fire"><img src="img/fire-engine.webp" width="1342" height="830" alt="Red American LaFrance fire engine with chrome headlights and a wooden ladder" loading="lazy"><div><p class="q">“The EK shoots fire as I have never seen it do!”</p><p>John, Brooklin, Maine, about his Lauson engine. The fire engine is a 1929 American LaFrance from South Ogden, Utah.</p><p class="act"><a class="btn" href="customers.html">More letters and machines</a></p></div></section>
+<section class="tick" id="ticket"><div class="th"><h2>Every box needs a note in it. Here is the note.</h2><p>Email it to us, or print it and put it in the box.</p><img src="img/shelf.webp" width="1257" height="941" alt="A shelf in the shop with four rebuilt magnetos, a Fairbanks-Morse magneto sales sign, a clock and an old yellow linseed oil can" loading="lazy"></div>
 <form class="ticket" data-to="steve@mainelymagnetos.com">
-<div class="thead"><p><b>Belanger’s Auto Electric</b><br>127 Cyr Road, Cross Lake Twp, ME 04779<br>207-834-7309</p><h2>Repair ticket</h2></div>
+<div class="thead"><p><b>Belanger’s Auto Electric</b><br>127 Cyr Road, Cross Lake Twp, ME 04779<br>207-834-7309</p><p class="rt">Repair ticket</p></div>
 <div class="grid">
 <label class="c4">Name<input name="Name" autocomplete="name" required></label>
 <label class="c2">Phone<input name="Phone" type="tel" autocomplete="tel"></label>
@@ -36,45 +56,17 @@
 <label class="c6">What is it doing, or not doing?<textarea name="Trouble" rows="2"></textarea></label>
 <label class="c6 tick"><input type="checkbox" name="Quote first" value="Yes, call me with a price before you finish the job"><span>Give me a price before you finish the job. Teardown, testing and the estimate are free.</span></label>
 </div>
-<div class="acts"><button type="submit">Write the email</button><button type="button" class="print">Print it for the box</button></div>
+<div class="acts"><button type="submit" class="btn">Write the email</button><button type="button" class="print btn alt">Print it for the box</button></div>
 <p class="tiny">The email opens in your own email app. Nothing goes out until you send it.</p>
-</form>
-<div class="right">
-<h1>We rebuild magnetos and carburetors for old cars, trucks, tractors, motorcycles and engines</h1>
-<p>Send it to us in Maine from wherever you are. Every box needs a note in it, so here is the note.</p>
-<img class="shelf" src="img/shelf.webp" width="1257" height="941" alt="A shelf in the shop with four rebuilt magnetos, a Fairbanks-Morse magneto sales sign, a clock and an old yellow linseed oil can">
-</div>
-</div>
-
-<div class="ba">
-<figure><img src="img/mag-before.webp" width="344" height="258" alt="Magneto covered in black grease and dirt, with a worn yellow and red tag"><figcaption>How one came in</figcaption></figure>
-<figure><img src="img/mag-after.webp" width="398" height="292" alt="The magneto after rebuilding, with a clean grey body and a bright red tag"><figcaption>The same unit going home</figcaption></figure>
-<p>Most magnetos are a flat <b>$125</b> for labor, plus parts and shipping. Every one is guaranteed for a full year. <a href="prices.html">All the prices</a></p>
-</div>
-
-<h2 class="how">What happens to your box</h2>
-<ol class="job">
-<li class="s1"><div><h3>You pack it</h3><p>Bubble wrap, newspaper, and a second box if you have one. Nothing should move when you shake it. Put the ticket inside. <a href="shipping.html">How to pack it</a></p></div><img src="img/pack-bubble.webp" width="508" height="677" alt="Magneto in bubble wrap, bedded in newspaper in a cardboard box"></li>
-<li class="s2"><div><h3>We take it apart</h3><p>We tear it down, test it and work out what it needs. That is free. If you ask, we give you a price before we go on. If you say no, you pay only the shipping.</p></div><figure><img src="img/opened.webp" width="380" height="220" alt="Looking into a rusty, dirty Lucas magneto housing"><figcaption>A Lucas from Honolulu, as it came in.</figcaption></figure></li>
-<li class="s3"><div><h3>We rebuild it</h3><p>We have thousands of parts here, new, new old stock and refurbished, many of them no longer made. If your coil cannot be bought anymore, we rewind it.</p></div><figure><img src="img/armature.webp" width="380" height="213" alt="Lucas housing cleaned bright, next to its armature with new bearings"><figcaption>The same Lucas, cleaned and rebuilt.</figcaption></figure></li>
-<li class="s4"><div><h3>We test it</h3><p>We test, not guess. Every rebuilt unit is tested before it leaves.</p></div><figure><img src="img/test-bench.webp" width="380" height="247" alt="Two old test benches full of dials, one marked Sun"><figcaption>Our vintage magneto test bench.</figcaption></figure></li>
-<li class="s5"><div><h3>It goes home</h3><p>By UPS or Priority Mail. We ship every day. Please do not leave a finished unit with us longer than 30 days.</p></div><img src="img/pack-box.webp" width="507" height="677" alt="White Priority Mail box, taped and labelled, in front of shelves of parts"></li>
-</ol>
-
-<section class="fire">
-<img src="img/fire-engine.webp" width="1342" height="830" alt="Red American LaFrance fire engine with chrome headlights and a wooden ladder">
-<div><p class="q">“The EK shoots fire as I have never seen it do! Many thanks, and it sure makes a BIG difference in the Lauson’s performance. No more skips!”</p>
-<p>John, Brooklin, Maine. <a href="customers.html">More letters, and what our work runs in</a></p>
-<p class="cap">The fire engine is a 1929 American LaFrance from South Ogden, Utah.</p></div>
-</section>
+</form></section>
 
 </main>
 <footer>
+<div class="ft"><a href="tel:+12078347309">207-834-7309</a></div>
 <div><b>Belanger’s Auto Electric</b><br>127 Cyr Road<br>Cross Lake Township, Maine 04779</div>
-<div>Monday to Friday, 9 to 5 Eastern<br><a href="tel:+12078347309">207-834-7309</a><br><a href="mailto:steve@mainelymagnetos.com">steve@mainelymagnetos.com</a></div>
-<div>We ship by UPS and Priority Mail every day and take all major credit cards.<br><a href="https://www.facebook.com/pages/category/Local-Business/Mainely-Magnetos-by-Belangers-Auto-Electric-141373282560996/">Facebook</a></div>
+<div>Monday to Friday, 9 to 5 Eastern<br><a href="mailto:steve@mainelymagnetos.com">steve@mainelymagnetos.com</a><br><a href="https://www.facebook.com/pages/category/Local-Business/Mainely-Magnetos-by-Belangers-Auto-Electric-141373282560996/">Facebook</a></div>
+<div>We ship by UPS and Priority Mail every day and take all major credit cards.</div>
 <div>We do not rebuild aircraft magnetos. None of our parts or services are approved for aviation.</div>
 </footer>
-<script src="site.js"></script>
 </body>
 </html>

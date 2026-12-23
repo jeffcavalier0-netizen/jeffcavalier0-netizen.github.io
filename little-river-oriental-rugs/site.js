@@ -40,3 +40,6 @@ if(rk&&$('plan')){var cur=null,tn=false,bt=all('button',rk),r1=$('r1'),r2=$('r2'
 /* write to us */
 all('form[data-to]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent('A rug to look at')+'&body='+encodeURIComponent([].slice.call(f.elements).filter(function(x){return x.name&&x.value.trim()}).map(function(x){return x.name+': '+x.value.trim()}).join('\n')+'\n')})});
 })();
+
+/* the footer note goes when the vacation is over */
+(function(){var f=document.getElementById('fvac');if(f&&Date.now()>Date.parse('2027-01-05T10:00:00-05:00'))f.hidden=true})();
