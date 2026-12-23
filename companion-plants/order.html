@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My plant list and shipping costs, Companion Plants</title><meta name="description" content="Shipping rates for herb plants, seeds and bareroot plants from Companion Plants, and an order list that works out the total."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<body class=""><div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#1e2b1e;color:#dce3d2">Design concept for Companion Plants. This is not their official website, which is <a style="color:inherit" href="https://companionplants.com">companionplants.com</a>.</div>
+<header><a class="name" href="index.html">Companion Plants</a>
+<nav aria-label="Pages"><a href="index.html">Price list</a><a href="plants.html">Plant notes</a><a href="bareroot.html">Native roots</a><a href="growing.html">Growing and codes</a><a href="order.html" aria-current="page">My list and shipping</a><a href="visit.html">Visit and contact</a></nav>
+<a class="tel" href="tel:+17405924643">740 592 4643</a></header>
+<main>
+<div class="ord"><h1>Your list, with shipping worked out</h1>
+<form class="slip" id="slip"><div id="none"><p>Nothing here yet. Tap a line on the <a href="index.html">price list</a>, then "Add to my list". The total and the shipping show up here.</p><img src="img/caraway-thyme.webp" width="638" height="478" alt="Pots of caraway thyme in the greenhouse, each with its white label"></div>
+<div id="full" hidden><table><thead><tr><th scope="col">Plant or seed</th><th scope="col">How many</th><th scope="col">Price</th><td></td></tr></thead><tbody id="rows"></tbody></table>
+<label for="zone">Where is it going?</label><select id="zone"><option value="e">East of the Mississippi, but not Florida or Maine</option><option value="w">West of the Mississippi, or FL, LA, ME, MN</option><option value="a">Alaska or Hawaii</option></select>
+<table class="tot"><tbody><tr><td>Plants and seeds</td><td id="sub"></td></tr><tr><td>Shipping (<span id="shpn"></span>)</td><td id="shp"></td></tr><tr><td>Total</td><td id="all"></td></tr></tbody></table>
+<label for="who">Your name</label><input id="who" autocomplete="name" required><label for="addr">Street address (UPS cannot deliver to a P.O. box)</label><textarea id="addr" rows="3" autocomplete="street-address"></textarea>
+<label for="when">When would you like it to ship?</label><input id="when" placeholder="First week of May">
+<label for="subst">If something is out of stock</label><select id="subst"><option>Send a substitute</option><option>Give me a credit voucher</option><option>Refund me</option></select>
+<button class="send">Write the email to the nursery</button><p class="small">This opens in your email app. Nothing goes out until you send it.</p></div></form>
+<div class="rates"><h2>Potted plants, Priority Mail</h2><ul><li>East of the Mississippi, except Florida and Maine <b>$12.00 plus 50&cent; a plant</b></li><li>West of the Mississippi, and FL, LA, ME, MN <b>$14.00 plus 50&cent; a plant</b></li><li>Alaska and Hawaii <b>$20.00 plus $1.00 a plant</b></li></ul>
+<h2>Seeds, to U.S. addresses</h2><ul><li>1 to 5 packets <b>$5.00</b></li><li>6 to 20 packets <b>$6.00</b></li><li>21 and up <b>$7.00</b></li><li>Mexico or Canada, per order <b>$18.00</b></li></ul>
+<p>We do not ship live plants outside the United States. For seeds to other countries, write before ordering. Many now ask for a phytosanitary certificate, which adds $50.00.</p>
+<h2>When plants leave here</h2><p>Mondays, Tuesdays and now and then a Wednesday, so nothing sits in a warehouse over a weekend. We ship all year unless the weather says no. Expect delays in July and August, and from November through March. Seeds go out within a day or two.</p>
+<h2>Good to know</h2><p>No minimum order. If you have a shipping date in mind, tell us. We cannot split an order under $75 into two shipments unless you add a second shipping charge. On larger orders we send what is ready and ship the rest later. Refunds under $5 are given as a credit voucher.</p>
+<p>We take Visa, Mastercard, American Express, Discover, cash and personal checks. Government agencies, universities and botanic gardens can send a purchase order.</p></div></div>
+</main>
+<footer><p><b>Companion Plants</b><br>7247 N. Coolville Ridge Road<br>Athens, Ohio 45701</p>
+<p>Greenhouse open Thursday to Saturday, 10 to 4, March through October. By appointment the rest of the year.</p>
+<p>Phone <a href="tel:+17405924643">740 592 4643</a><br>Fax 740 593 3092<br><a href="mailto:sales@companionplants.com">sales@companionplants.com</a></p></footer>
+<script src="site.js"></script>
+</body></html>
