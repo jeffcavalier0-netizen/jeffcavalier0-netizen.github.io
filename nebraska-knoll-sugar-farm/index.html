@@ -1,15 +1,22 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nebraska Knoll Sugar Farm, Stowe, Vermont</title><meta name="description" content="The Coty family has made maple syrup in Stowe, Vermont since 1980. Holiday hours, self-guided tours, tasting, and syrup shipped in the US."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
-<body class="home">
+<body class="home live">
 <div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#2A1720;color:#E9E4DF">Design concept for Nebraska Knoll Sugar Farm. This is not their official website, which is <a style="color:inherit" href="https://nebraskaknoll.com">nebraskaknoll.com</a>.</div>
 
-<section class="one">
-<picture><source media="(max-width:760px)" srcset="img/hero-m.webp" width="900" height="895"><img src="img/hero.webp" width="1660" height="1193" alt="Seen through a hole in a log: a man ladles boiling sap in a cloud of steam, with a wood fire burning under the pan"></picture>
+<div class="thru" id="thru"><section class="one" id="one">
+<picture><source media="(max-width:760px)" srcset="img/hero-m.webp" width="900" height="895"><img id="still" src="img/hero.webp" width="1660" height="1193" alt="Seen through a hole in a log: a man ladles boiling sap in a cloud of steam, with a wood fire burning under the pan"></picture>
+<canvas id="gl" aria-hidden="true"></canvas><canvas id="sp" aria-hidden="true"></canvas>
 <p class="nm">Nebraska Knoll Sugar Farm</p>
-<h1>The Coty family has made maple syrup here in Stowe, Vermont, every spring since 1980.</h1>
-</section>
 <nav aria-label="Pages"><a href="syrup.html">Syrup and prices</a><a href="season.html">The 2026 season</a><a href="sugarbush.html">The sugarbush</a><a href="farm.html">How it is made</a><a href="visit.html">Visiting</a></nav>
+<h1>The Coty family has made maple syrup here in Stowe, Vermont, every spring since 1980.</h1>
+<div class="boil" id="boil" hidden>
+<p id="say" role="status">The sap is boiling at 212 degrees. It has to get to 219 to be syrup.</p>
+<div class="th" aria-hidden="true"><i id="hg"></i><span>212</span><span id="deg">212°</span><span>219</span></div>
+<p class="bt"><button id="feed" type="button">Put a log on the fire</button><button id="snd" type="button" aria-pressed="false">Hear it</button></p>
+</div>
+<p class="in" id="inn">Come in.<br>The fire is on.</p>
+</section></div>
 <main>
 <div class="band b1">
 <article class="w5"><h2>It takes about fifty gallons of sap to make one gallon of syrup</h2>
@@ -60,6 +67,6 @@
 <p><a href="tel:+18022534655">802 253 4655</a><br><a href="mailto:info@nebraskaknoll.com">info@nebraskaknoll.com</a></p>
 <p>Photographs by Lew Coty and the crew.<br><a href="https://nebraskaknollblog.com/">The sugaring blog</a>, <a href="https://www.instagram.com/nebraskaknoll/">Instagram</a></p>
 </footer>
-<script src="site.js"></script>
+<script src="site.js"></script><script src="fire.js"></script>
 </body>
 </html>

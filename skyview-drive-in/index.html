@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skyview Drive-In, Belleville, Illinois</title><meta name="description" content="Is the Skyview open tonight? Two screens, a double feature on each, 5700 North Belt West in Belleville, Illinois."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skyview Drive-In, Belleville, Illinois</title><meta name="description" content="Is the Skyview open tonight? Two screens, a double feature on each, 5700 North Belt West in Belleville, Illinois."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script><script src="night.js" defer></script></head>
 <body class="home">
 <div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#232B5E;color:#fff">Design concept for Skyview Drive-In. This is not their official website, which is <a style="color:inherit" href="https://skyview-drive-in.com">skyview-drive-in.com</a>.</div>
 <header>
@@ -15,15 +15,24 @@
 </header>
 <main>
 
-<section class="marquee">
+<section class="lotnight" id="lot">
+<img class="still" src="img/two-screens.webp" width="1523" height="830" alt="The two white screens across the gravel lot, with orange and white parking poles and the blue concession stand">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="mq" id="mq">
+<a class="sgn" id="sgn" href="index.html" aria-current="page"><img src="img/sign-off.webp" width="1042" height="394" alt="Skyview Drive-In"><img class="lit" src="img/sign.webp" width="1042" height="394" alt=""><i></i></a>
 <div class="board">
 <h1 id="now">Closed for the season</h1>
 <p id="next">Back in late March or early April</p>
-<p>5700 North Belt West, Belleville</p>
 </div>
-<p class="under"><span id="day"></span> <a href="tel:+16182334400">(618) 233-4400</a></p>
+</div>
+<div class="dash" id="dash">
+<p class="fmn"><b id="num">96.0</b> FM</p>
+<div class="tuner"><label for="dial">Turn the dial to 90.1 or 101.9</label><input type="range" id="dial" min="88" max="108" step="0.1" value="96"><p class="marks"><button type="button" data-fm="90.1">Screen 1</button><button type="button" data-fm="101.9">Screen 2</button></p></div>
+<p class="sw"><button type="button" id="snd" aria-pressed="false">Sound on</button><button type="button" id="dayb">See it in daylight</button><button type="button" id="whole" hidden>Back to the lot</button></p>
+<p class="tn" id="tuned" role="status">Static. Screen 1 is on 90.1 and screen 2 is on 101.9.</p>
+</div>
 </section>
-<figure class="lot"><img src="img/two-screens.webp" width="1523" height="830" alt="The two white screens across the gravel lot, with orange and white parking poles and the blue concession stand"></figure>
+<p class="where"><span id="day"></span> <a href="https://www.google.com/maps/search/?api=1&amp;query=Skyview+Drive-In+Belleville+IL">5700 North Belt West, Belleville</a> <a href="tel:+16182334400">(618) 233-4400</a></p>
 <section class="year">
 <h2>When we’re open</h2>
 <p>The season runs from late March or early April until early October. It has gone into November, but rarely.</p>

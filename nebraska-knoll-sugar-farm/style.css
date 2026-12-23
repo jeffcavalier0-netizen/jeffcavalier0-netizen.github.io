@@ -14,17 +14,33 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--r);outline-offset:3px}
 [hidden]{display:none!important}
 
-.one{position:relative;background:#140D11;height:calc(100vh - 96px);min-height:560px;overflow:hidden}
+.home .conceptbar{position:sticky;top:0;z-index:6}
+.thru{height:calc(100vh - var(--bar,35px));height:calc(100svh - var(--bar,35px));min-height:560px;background:#0d070a}.on .thru{height:215vh}
+.one{position:sticky;top:var(--bar,35px);height:calc(100vh - var(--bar,35px));height:calc(100svh - var(--bar,35px));min-height:560px;background:#0d070a;overflow:hidden;color:#F9EFE2}
+.one::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0d070ad9,#0d070a00 17%),radial-gradient(62% 74% at 0 100%,#0d070af2 22%,#0d070a00 78%),radial-gradient(50% 78% at 100% 100%,#0d070af7 34%,#0d070a00 82%)}
+.one>:not(picture):not(canvas){z-index:2}
 .one picture{display:block;height:100%}
-.one img{width:100%;max-width:1800px;height:100%;margin:0 auto;object-fit:cover;object-position:50% 47%}
-.one .nm{position:absolute;left:2.2rem;top:1.5rem;margin:0;color:#F1E6DA;font-size:1.12rem}
-.one h1{position:absolute;left:2.2rem;bottom:1.7rem;width:19.4rem;color:#F7EEE4;font-weight:400;font-size:1.6rem;line-height:1.24;letter-spacing:0}
+.one img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.one canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.on .one canvas{opacity:1}.on .one picture{visibility:hidden}
+.one .nm{position:absolute;left:2.2rem;top:1.35rem;margin:0;font-size:1.32rem;font-weight:700}
+.one nav{position:absolute;right:2.2rem;top:.85rem}.one nav a{color:#F9EFE2}
+.one h1{position:absolute;left:2.2rem;bottom:1.9rem;width:20rem;font-weight:400;font-size:1.72rem;line-height:1.22;letter-spacing:0}
+.boil{position:absolute;right:2.2rem;bottom:1.9rem;width:21rem}
+.boil p{margin:0 0 .7rem;font-size:1.12rem;line-height:1.36;min-height:3em}
+.th{display:grid;grid-template-columns:auto 1fr auto;align-items:end;position:relative;height:42px;margin-bottom:.9rem;font-size:1rem}
+.th::before,.th i{content:"";position:absolute;left:0;bottom:26px;height:9px;width:100%;background:#4A3430}
+.th i{width:0;background:#E8A32C}.th span{text-align:center;line-height:1.3}.th #deg{font-weight:700;font-size:1.12rem}
+.boil .bt{display:flex;gap:.7rem;margin:0;min-height:0}
+.boil button{font:700 1.08rem/1 "Brygada 1918",Georgia,serif;min-height:50px;padding:0 1.15rem;border:2px solid #F9EFE2;background:none;color:#F9EFE2;cursor:pointer}
+#feed{background:#C73E17;border-color:#C73E17;flex:1}#feed:hover{background:#A02E18;border-color:#A02E18}#snd:hover,#snd[aria-pressed=true]{background:#F9EFE2;color:#2A1720}
+.one :focus-visible{outline-color:#F9EFE2}
+.in{position:absolute;right:2.2rem;width:8.6em;line-height:1.08;bottom:2.4rem;text-align:left;font-size:clamp(2.2rem,4.1vw,3.7rem);font-weight:700;margin:0;opacity:0;pointer-events:none;text-shadow:0 2px 26px #1a0a06,0 0 60px #1a0a06}
 
 nav{display:flex;flex-wrap:wrap;gap:0 2.2rem}
 nav a{display:flex;align-items:center;min-height:46px;color:var(--i);text-decoration:none;font-size:1.1rem}
 nav a:hover{text-decoration:underline}
 nav a[aria-current]{font-weight:700}
-.home>nav{padding:.5rem 2.2rem;justify-content:space-between}
+
 
 .mast{display:flex;justify-content:space-between;align-items:center;gap:0 3rem;padding:.7rem 2.2rem;border-bottom:1px solid var(--i);flex-wrap:wrap}
 .mast .nm{font-size:1.32rem;font-weight:700;color:var(--i);text-decoration:none;min-height:46px;display:flex;align-items:center}
@@ -127,13 +143,7 @@ blockquote p+p{font-size:1.02rem;font-style:normal}
 }
 @media(max-width:760px){
 body{font-size:17.5px}
-.one{height:auto;min-height:0;padding-bottom:1.3rem}
-.one picture{height:auto}.one img{height:auto;object-fit:initial}
-.one .nm{position:static;padding:.9rem 1.1rem .2rem}
-.one{display:flex;flex-direction:column}.one .nm{order:-1}
-.one h1{position:static;width:auto;padding:.2rem 1.1rem 0;font-size:1.42rem}
 .home>nav,nav{gap:0 1.3rem;justify-content:flex-start}
-.home>nav{padding:.5rem 1.1rem}
 .mast{padding:.5rem 1.1rem}
 .band,.home .band{display:block;margin:0 1.1rem;padding:1.3rem 0 .6rem}
 .band>*,.band>*:first-child,.band>*:last-child,.b1 .w3{padding:0 0 1.3rem;border:0}
@@ -149,3 +159,11 @@ body{font-size:17.5px}
 .ans{min-height:15rem}
 .foot{grid-template-columns:1fr;padding:1.4rem 1.1rem}
 }
+
+@media(max-width:1000px){.one .nm{top:.8rem;left:1.2rem}.one nav{left:1.2rem;right:1.2rem;top:2.7rem;gap:0 1.2rem}.one nav a{min-height:44px;font-size:1.04rem}}
+@media(max-width:760px){.one,.thru{min-height:600px}.on .thru{height:190vh}
+.one picture,.one canvas{height:calc(100% - 17.4rem);bottom:auto}
+.one::after{background:linear-gradient(#0d070ae6,#0d070a00 30%),linear-gradient(0deg,#0d070a 17.4rem,#0d070a00 calc(17.4rem + 90px))}
+.one h1{left:1.2rem;right:1.2rem;width:auto;bottom:12.4rem;font-size:1.36rem}.boil{left:1.2rem;right:1.2rem;width:auto;bottom:.9rem}.boil p{font-size:1.04rem;margin-bottom:.5rem}
+.in{bottom:7.5rem;right:auto;left:1.2rem;font-size:2.5rem}}
+@media(prefers-reduced-motion:reduce){.on .thru{height:calc(100svh - var(--bar,35px))}}
