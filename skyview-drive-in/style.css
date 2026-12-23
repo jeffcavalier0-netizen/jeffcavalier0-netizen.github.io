@@ -1,0 +1,150 @@
+@font-face{font-family:'Fjalla One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/fjalla-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/karla-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/karla-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Karla';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/karla-latin-400-italic.woff2) format('woff2')}
+:root{--pink:#E89EA0;--rose:#DC8589;--navy:#232B5E;--ink:#171B3C;--red:#A82329;--board:#F3F3EC;--pole:#C75F1C;--rail:#C9CBC4}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pink);color:var(--ink);font:19px/1.5 'Karla',Arial,sans-serif}
+img{display:block;max-width:100%;height:auto}[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1.5px}a:hover{text-decoration-thickness:3px}
+a[href^="tel"]{white-space:nowrap}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+h1,h2,p,ol,ul,dl,dd,figure{margin:0}
+h1,h2,.board{font-family:'Fjalla One',Impact,sans-serif;font-weight:400}
+h2{font-size:31px;line-height:1.16}
+p,li,dd{text-wrap:pretty}
+main p+p{margin-top:12px}
+
+/* the sign stands on the board */
+header{display:flex;align-items:flex-end;padding:20px 40px 0;gap:30px;position:relative;z-index:2}
+.sign{width:min(430px,34vw);flex:none;margin:0 0 -5px 26px}
+.sign img{width:100%}
+nav{flex:1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 30px;padding-bottom:18px}
+nav a{white-space:pre;display:flex;align-items:center;min-height:46px;font-weight:700;text-decoration:none;font-size:20px}
+nav a:hover{text-decoration:underline}nav a[aria-current]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px}
+.marquee{margin:0 40px;position:relative;z-index:1}
+.board{background:var(--board);border:solid var(--red);border-width:13px 20px;color:#0E1020;outline:2px solid var(--ink);padding:0 0 6px;font-size:clamp(30px,4.7vw,74px);line-height:1.28;text-transform:none}
+.board h1,.board p{margin:0!important;padding:0 26px;border-bottom:3px solid var(--rail);line-height:inherit;text-wrap:balance}
+.board>:last-child{border:0}
+.board h1{font-size:1em}
+.board .n{font-weight:400;color:var(--pole);margin-right:.25em}
+.home .board h1{font-size:clamp(56px,9.1vw,146px);line-height:1.12;padding-top:4px}
+.under{display:inline-block;background:var(--board);border:2px solid var(--ink);border-top:0;margin-left:60px!important;padding:8px 24px 9px;font-size:23px;font-weight:700}
+.lot{margin-top:-116px}.lot img{width:100%;max-height:760px;object-fit:cover;object-position:50% 40%}
+
+/* the season as a strip */
+.year{padding:54px 40px 58px}
+.year>p{max-width:62ch;margin-top:10px}
+.bar{position:relative;margin:58px 0 26px;border:2px solid var(--ink);background:var(--rose)}
+.mon{list-style:none;display:grid;grid-template-columns:repeat(12,1fr);padding:0;font-weight:700;background:var(--board);border-bottom:2px solid var(--ink)}
+.mon li{padding:5px 9px;border-left:1px solid var(--rail)}.mon li:first-child{border:0}
+.run{position:relative;height:74px}
+.run span{position:absolute;top:0;bottom:0;display:flex;align-items:center;justify-content:center;font:23px/1.1 'Fjalla One',Impact,sans-serif;text-align:center;padding:0 6px}
+.we{background:var(--navy);color:#fff}.all{background:var(--red);color:#fff}
+.run .a{left:21.7%;width:15.5%;font-size:20px}.run .all{left:37.2%;width:25%}.run .b{left:62.2%;width:13.8%}
+#pin{position:absolute;top:-34px;bottom:-2px;width:0;border-left:4px solid var(--ink);font-style:normal}
+#pin b{position:absolute;left:0;top:-3px;padding-left:8px;font-size:19px;line-height:1.3}#pin.flip b{left:auto;right:0;padding:0 12px 0 0}
+.lg{display:none;list-style:none;padding:0;font-size:18px}.lg i{display:inline-block;width:18px;height:18px;margin-right:9px;vertical-align:-2px}
+
+.deal{background:var(--board);display:grid;grid-template-columns:7fr 5fr;border-top:2px solid var(--ink)}
+.deal>div{padding:42px 40px 44px}.deal h2{margin-bottom:12px}.deal p{max-width:56ch}
+.d1{font-size:23px;line-height:1.45}.d1 h2{font-size:44px}
+.d2{background:var(--navy);color:#fff}
+.fm{font:52px/1.2 'Fjalla One',Impact,sans-serif;margin:0!important}.fm b{font-weight:400;color:#F2A25F;margin-right:12px}
+.fm+p:not(.fm){margin-top:12px}
+.d3,.d4{border-top:2px solid var(--ink)}.d3{order:4;background:var(--pink)}
+
+/* what's playing */
+.playing .txt{padding:54px 40px 64px;display:grid;grid-template-columns:5fr 4fr 4fr;gap:44px 54px;align-items:start}
+.playing h2{margin-bottom:10px}
+.soon{grid-row:span 2;border-left:9px solid var(--red);padding-left:26px}.soon .big{font:46px/1.12 'Fjalla One',Impact,sans-serif;color:var(--red);margin:20px 0 4px;color:#7E141A}
+.soon .big+p{font-weight:700;font-size:23px;margin:0}
+.playing section:nth-child(3){grid-column:3;grid-row:1/3}
+
+/* prices */
+.pp{display:grid;grid-template-columns:7fr 5fr;gap:0 56px;padding:52px 40px 0}
+.pp table{border-collapse:collapse;width:100%;margin:12px 0 20px}
+.pp th{font-weight:400;text-align:left;font-size:22px;padding:12px 20px 12px 0}.pp td{font:58px/1 'Fjalla One',Impact,sans-serif;text-align:right;padding:12px 0}
+.pp tr+tr>*{border-top:2px solid var(--ink)}
+.pp figure{grid-column:2;grid-row:1;align-self:end;margin-right:-40px}.pp figure img{width:100%;height:560px;object-fit:cover;object-position:50% 40%}
+.p1{padding-bottom:44px}
+.p2{grid-column:1/-1;background:var(--board);margin:0 -40px;padding:46px 40px 54px;display:grid;grid-template-columns:5fr 5fr;gap:0 60px;border-top:2px solid var(--ink)}
+.p2>h2{grid-column:1;margin-bottom:12px}.p2>p{grid-column:1}.p2 form{grid-column:2;grid-row:1/5}
+.p2{grid-template-rows:auto auto 1fr}
+label{display:block;font-weight:700;margin-bottom:16px}
+input,textarea{display:block;width:100%;font:inherit;font-weight:400;color:inherit;background:#fff;border:2px solid var(--ink);border-radius:0;padding:10px 12px;margin-top:5px;min-height:48px}
+button{font:22px/1 'Fjalla One',Impact,sans-serif;background:var(--red);color:#fff;border:0;min-height:52px;padding:0 28px;cursor:pointer;margin-bottom:12px}button:hover{background:var(--navy)}
+.off{font-weight:700}
+
+/* first time */
+.go{display:grid;grid-template-columns:1fr 1fr;gap:0 50px;padding:46px 0 0 40px}
+.steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;position:relative;padding:0 0 26px 76px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:-8px;font:66px/1 'Fjalla One',Impact,sans-serif;color:#7E141A}
+.steps p{margin-top:5px;max-width:52ch}
+.go figure img{width:100%;height:520px;object-fit:cover;object-position:52% 100%}.go figcaption{padding-top:8px;font-size:17px}
+.tall{background:var(--navy);color:#fff;padding:42px 40px 46px;margin-top:34px;display:grid;grid-template-columns:3fr 5fr 5fr;gap:0 44px}
+.tall h2{font-size:44px}.tall p{margin:0!important}
+.qa{columns:3;column-gap:50px;padding:50px 40px 30px}
+.qa section{padding-bottom:26px}.qa h2{break-after:avoid;margin-bottom:12px;color:#7E141A}
+.qa dl div{break-inside:avoid;padding-bottom:17px}.qa dt{font-weight:700}
+
+/* since 1949 */
+.hist figcaption{padding-top:7px;font-size:17px}
+.al{background:var(--board);display:grid;grid-template-columns:repeat(12,1fr);gap:44px 36px;padding:90px 40px 60px;margin-top:-40px;border-top:2px solid var(--ink);align-items:end}
+.al h2,.pink h2{margin-bottom:10px}
+.a1{grid-column:1/7}.a1 img{width:100%}.b1{grid-column:7/12;align-self:center}
+.a2{grid-column:2/6}.a2 img,.a3 img{width:100%}.a3{grid-column:7/12}
+.pink{display:grid;grid-template-columns:repeat(12,1fr);gap:34px 36px;padding:62px 40px 66px;align-items:end}
+.pink>div{grid-column:1/6;font-size:21px}.pink h2{font-size:60px}
+.k1{grid-column:6/13;margin-right:-40px}.k1 img{width:100%;max-width:800px;margin-left:auto}
+.k2{grid-column:3/6}.k3{grid-column:7/10}
+.two{margin:0;padding-top:58px}.b2{grid-column:1/5;align-self:center}.a4{grid-column:5/9}.a5{grid-column:9/13}.two img{width:100%}
+.b3{grid-column:7/13;grid-row:2;align-self:start}.a6{grid-column:1/7;grid-row:2}.a7{grid-column:8/13;margin-top:-110px}
+.last{position:relative}.last img{width:100%;max-height:800px;object-fit:cover}.last figcaption{padding:9px 40px 34px}
+
+/* find us */
+.find header{position:relative}
+.find .top{margin-top:0}.find .top img{width:100%;height:min(56vw,640px);object-fit:cover;object-position:50% 45%}
+.low{margin-top:-70px}
+.f{display:grid;grid-template-columns:6fr 5fr;gap:60px;padding:50px 40px 64px}
+.f ol{padding-left:1.25em;margin:12px 0 16px;font-size:21px}.f li{padding:5px 0 5px 5px}.f li::marker{font-family:'Fjalla One';color:#7E141A}
+.ph{font:46px/1.2 'Fjalla One',Impact,sans-serif}.f2 form{margin-top:26px}
+.f2 h2{margin-bottom:4px}
+
+footer{background:var(--navy);color:#fff;display:grid;grid-template-columns:4fr 4fr 5fr;gap:36px;padding:34px 40px 40px;font-size:18px;line-height:1.65}
+
+@media(max-width:1100px){
+ header{flex-direction:column;align-items:flex-start;gap:0;padding:14px 20px 0}nav{order:-1;justify-content:flex-start;padding:0 0 10px;gap:0 22px}.sign{width:min(360px,64vw);margin-left:10px}
+ .marquee{margin:0 20px}.year,.playing .txt,.qa,.f,.pink{padding-inline:20px}.deal>div{padding:34px 20px}.lot{margin-top:-90px}
+ .playing .txt{grid-template-columns:1fr 1fr}.playing section:nth-child(3){grid-column:auto;grid-row:auto}.soon{grid-column:1/-1;grid-row:auto}
+ .pp{padding:36px 20px 0;gap:0 30px}.pp figure{margin-right:-20px}.p2{margin:0 -20px;padding-inline:20px;gap:0 34px}
+ .go{padding:36px 0 0 20px;gap:0 26px}.tall{grid-template-columns:1fr 1fr;padding-inline:20px;gap:14px 34px}.tall h2{grid-column:1/-1}.qa{columns:2}
+ .al{padding-inline:20px;gap:34px 22px}.k1{margin-right:-20px}.last figcaption{padding-inline:20px}
+ .run span{font-size:17px!important}.mon li{padding:5px 4px;font-size:16px}
+ footer{padding-inline:20px}
+}
+@media(max-width:760px){
+ body{font-size:18px}h2{font-size:27px}
+ nav a{font-size:18px;min-height:44px}nav a span,.mon span{display:none}nav a{white-space:pre}.a7{margin-top:0}
+ .board{border-width:9px 11px;font-size:31px;line-height:1.22}.board h1,.board p{padding:3px 12px}
+ .home .board h1{font-size:62px;line-height:1.06;padding:6px 12px 8px}
+ .marquee{margin:0 12px}.under{margin-left:24px!important;font-size:19px;padding:7px 14px}
+ .under a{display:inline-block;padding:4px 0}
+ .lot{margin-top:-60px}.lot img{height:330px;object-position:32% 50%}
+ .year{padding-top:36px}.bar{margin:50px 0 18px}.run{height:36px}.run span{text-indent:-999px;overflow:hidden}.mon li{text-align:center;padding:4px 0;font-size:15px;overflow:hidden;letter-spacing:0}
+ .lg{display:block}.lg li{padding:5px 0 5px 28px;text-indent:-28px}
+ .deal,.playing .txt,.pp,.p2,.go,.tall,.f,footer{grid-template-columns:minmax(0,1fr)}
+ .d1{font-size:19px}.d1 h2,.tall h2{font-size:34px}.fm{font-size:44px}
+ .playing .txt{gap:32px;padding-block:34px 40px}.soon .big{font-size:37px}
+ .pp figure{grid-column:1;grid-row:2;margin:0 -20px}.pp figure img{height:330px}.pp td{font-size:46px}.pp th{font-size:19px}
+ .p2 form{grid-column:1;grid-row:auto;margin-top:26px}
+ .go{padding:30px 20px 0}.go figure{margin:0 -20px}.go figure img{height:300px}.go figcaption{padding-inline:20px}.steps li{padding-left:54px}.steps li:before{font-size:50px;top:-5px}
+ .qa{columns:1;padding-top:34px}
+ .al,.pink{grid-template-columns:repeat(6,1fr);gap:26px 14px}.al>*,.pink>*{grid-column:1/-1!important;grid-row:auto!important}
+ .al{padding-block:70px 36px}.two{padding-top:36px}.a2{margin-right:14%}.a3{margin-left:14%}.a5{margin-left:14%}.a4{margin-right:14%}
+ .pink h2{font-size:44px}.pink>div{font-size:18px}.k1{margin:0 -20px}.pink .k2{grid-column:1/4!important}.pink .k3{grid-column:4/7!important}
+ .last img{height:270px;object-position:22% 50%}.find .top img{height:290px;object-position:20% 50%}.low{margin-top:-36px}
+ .f{padding-block:32px 40px;gap:36px}.f ol{font-size:18px}.ph{font-size:40px}
+ footer{gap:16px;padding-block:28px 34px}footer a{display:inline-block;padding:7px 0}
+}
