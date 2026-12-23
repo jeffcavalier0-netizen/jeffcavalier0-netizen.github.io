@@ -1,12 +1,22 @@
 (function(){
-var k=document.getElementById('kind'),m=document.getElementById('max');
-if(k){var lots=[].slice.call(document.querySelectorAll('.lot')),c=document.getElementById('count');
-function run(){var s=0,g=0;lots.forEach(function(l){var ok=(k.value==='all'||l.dataset.kind===k.value)&&+l.dataset.price<=+m.value;l.hidden=!ok;if(ok){l.dataset.sold==='1'?g++:s++}});
-c.textContent=s+' for sale'+(g?', '+g+' sold':'')}
-k.addEventListener('change',run);m.addEventListener('change',run);
-if(location.hash){var t=document.querySelector(location.hash);if(t)setTimeout(function(){t.scrollIntoView()},60)}}
-var f=document.getElementById('mail');
-if(f)f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);
-var b='Name: '+d.get('name')+'\nReach me at: '+d.get('reach')+'\nAbout: '+d.get('about')+(d.get('make')?'\nInstrument: '+d.get('make'):'')+'\n\n'+d.get('msg');
-location.href='mailto:danturpening@yahoo.com?subject='+encodeURIComponent(d.get('about'))+'&body='+encodeURIComponent(b)});
+var $=function(i){return document.getElementById(i)},all=function(q,r){return[].slice.call((r||document).querySelectorAll(q))},calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* what do you want to spend */
+var bd=$('bud');if(bd){var an=all('#shelf .grid a'),up=function(){var m=+an[bd.value].dataset.p,n=0;an.forEach(function(a){var y=+a.dataset.p<=m;a.classList.toggle('no',!y);if(y)n++});$('bo').textContent='$'+m.toLocaleString('en-US');$('bc').textContent=n===an.length?'All fourteen.':n===1?'One accordion.':n+' accordions.'};bd.addEventListener('input',up);up()}
+/* two reeds */
+var wv=$('wv');if(wv){var c=wv.getContext('2d'),r=$('cr'),b=$('hr'),W,H,o,vis=false,T=0,ln=0,C=18,ac=null,g,x1,x2,snd=false,sz=function(){o=Math.min(devicePixelRatio||1,2);W=wv.clientWidth;H=wv.clientHeight;wv.width=W*o;wv.height=H*o};
+ var dr=function(){c.setTransform(o,0,0,o,0,0);c.clearRect(0,0,W,H);var mid=H/2,A=H*.44,n=Math.max(120,Math.round(W/7)),bt=C*.0042,i;c.lineCap='round';c.lineWidth=Math.max(3,W/n*.52);for(i=0;i<n;i++){var x=(i+.5)/n*W,e=C<.2?1:Math.abs(Math.cos((i*bt*1.15)-T*C*.16)),h=Math.max(2,A*(.16+.84*e)*(.86+.14*Math.sin(i*1.9+T*9)));c.strokeStyle=e>.72?'#F0C84B':e>.38?'#D9762B':'#B3182A';c.beginPath();c.moveTo(x,mid-h);c.lineTo(x,mid+h);c.stroke()}};
+ var lp=function(t){if(!vis)return;requestAnimationFrame(lp);var d=Math.min(.05,(t-ln)/1000);ln=t;T+=d;C+=(r.value-C)*Math.min(1,d*8);dr()};
+ var set=function(){$('cn').textContent=r.value;all('[data-c]').forEach(function(q){q.setAttribute('aria-pressed',q.dataset.c===r.value)});if(x2)x2.frequency.setTargetAtTime(442*Math.pow(2,r.value/1200),ac.currentTime,.05);if(calm){C=+r.value;dr()}};
+ var stop=function(){if(!snd)return;snd=false;g.gain.setTargetAtTime(0,ac.currentTime,.05);b.textContent='Hear an A';b.setAttribute('aria-pressed','false')};
+ r.addEventListener('input',set);all('[data-c]').forEach(function(q){q.onclick=function(){r.value=q.dataset.c;set()}});
+ b.onclick=function(){if(snd){stop();return}if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();g=ac.createGain();g.gain.value=0;var f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=2600;f.connect(g);g.connect(ac.destination);x1=ac.createOscillator();x2=ac.createOscillator();[x1,x2].forEach(function(z){z.type='sawtooth';z.frequency.value=442;var k=ac.createGain();k.gain.value=.5;z.connect(k);k.connect(f);z.start()})}ac.resume();snd=true;set();g.gain.setTargetAtTime(.13,ac.currentTime,.06);b.textContent='Stop';b.setAttribute('aria-pressed','true')};
+ sz();set();dr();addEventListener('resize',function(){sz();dr()});new IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!vis){vis=true;ln=performance.now();if(!calm)requestAnimationFrame(lp)}else if(!v){vis=false;stop()}}).observe(wv)}
+/* the list */
+var k=$('kind'),mx=$('max');if(k){var lots=all('.lot'),run=function(){var s=0,q=0;lots.forEach(function(l){var ok=(k.value==='all'||l.dataset.kind===k.value)&&+l.dataset.price<=+mx.value;l.hidden=!ok;if(ok)l.dataset.sold==='1'?q++:s++});$('count').textContent=s+' for sale'+(q?', '+q+' sold':'');document.querySelector('.goneh').hidden=!q};k.addEventListener('change',run);mx.addEventListener('change',run)}
+all('.ths').forEach(function(t){var big=t.parentNode.querySelector('.big'),bs=all('button',t);bs.forEach(function(b){b.onclick=function(){var i=b.firstChild;big.src=i.src;big.alt=i.alt;big.width=i.getAttribute('width');big.height=i.getAttribute('height');big.style.maxWidth=i.getAttribute('width')*1.45+'px';bs.forEach(function(q){q.setAttribute('aria-pressed',q===b)})}})});
+/* taken apart */
+var ap=$('ap');if(ap){var ps=all('.ex button',ap),tx=ap.querySelector('.ab').children;ps.forEach(function(b,i){b.onclick=function(){ap.dataset.on=i+1;ps.forEach(function(q,j){q.setAttribute('aria-pressed',i===j);tx[j].hidden=i!==j})}})}
+/* the letter */
+var f=$('mail');if(f){var hb=all('.ab4 button'),QS={'A repair':'What’s going on with it','Tuning':'What does it sound like now','An accordion for sale':'Which one, and what would you like to know','Lessons':'Have you played before','Playing at an event':'The date and the place'};hb.forEach(function(b){b.onclick=function(){hb.forEach(function(q){q.setAttribute('aria-pressed',q===b)});f.about.value=b.textContent;$('ql').textContent=QS[b.textContent];$('mk').hidden=/Lessons|event/.test(b.textContent)}});
+f.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(f);var t='Name: '+d.get('name')+'\nReach me at: '+d.get('reach')+'\nAbout: '+d.get('about')+(d.get('make')?'\nInstrument: '+d.get('make'):'')+'\n\n'+d.get('msg');location.href='mailto:danturpening@yahoo.com?subject='+encodeURIComponent(d.get('about'))+'&body='+encodeURIComponent(t)})}
 })();
