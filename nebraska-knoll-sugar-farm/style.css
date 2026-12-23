@@ -1,0 +1,151 @@
+@font-face{font-family:'Brygada 1918';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/brygada-1918-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Brygada 1918';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/brygada-1918-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Brygada 1918';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/brygada-1918-latin-400-italic.woff2) format('woff2')}
+:root{--g:#DBDAD5;--i:#2A1720;--r:#A02E18}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g);color:var(--i);font:18px/1.48 "Brygada 1918",Georgia,serif}
+img{display:block;max-width:100%;height:auto}
+figure,blockquote{margin:0}
+h1,h2{font-weight:700;line-height:1.06;margin:0;letter-spacing:-.012em}
+p{margin:0 0 .85em}
+a{overflow-wrap:anywhere;color:var(--r);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+[hidden]{display:none!important}
+
+.one{position:relative;background:#140D11;height:calc(100vh - 96px);min-height:560px;overflow:hidden}
+.one picture{display:block;height:100%}
+.one img{width:100%;max-width:1800px;height:100%;margin:0 auto;object-fit:cover;object-position:50% 47%}
+.one .nm{position:absolute;left:2.2rem;top:1.5rem;margin:0;color:#F1E6DA;font-size:1.12rem}
+.one h1{position:absolute;left:2.2rem;bottom:1.7rem;width:19.4rem;color:#F7EEE4;font-weight:400;font-size:1.6rem;line-height:1.24;letter-spacing:0}
+
+nav{display:flex;flex-wrap:wrap;gap:0 2.2rem}
+nav a{display:flex;align-items:center;min-height:46px;color:var(--i);text-decoration:none;font-size:1.1rem}
+nav a:hover{text-decoration:underline}
+nav a[aria-current]{font-weight:700}
+.home>nav{padding:.5rem 2.2rem;justify-content:space-between}
+
+.mast{display:flex;justify-content:space-between;align-items:center;gap:0 3rem;padding:.7rem 2.2rem;border-bottom:1px solid var(--i);flex-wrap:wrap}
+.mast .nm{font-size:1.32rem;font-weight:700;color:var(--i);text-decoration:none;min-height:46px;display:flex;align-items:center}
+
+/* newspaper bands: columns with rules between */
+.band{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:1px solid var(--i);margin:0 2.2rem;padding:1.5rem 0 2.6rem}
+.band>*{padding:0 1.5rem;border-left:1px solid #8d8488;min-width:0}
+.band>*:first-child{padding-left:0;border-left:0}.band>*:last-child{padding-right:0}
+.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.w5{grid-column:span 5}.w6{grid-column:span 6}.w7{grid-column:span 7}.w8{grid-column:span 8}.w9{grid-column:span 9}
+.band h2{font-size:1.5rem;margin-bottom:.6rem}
+.band p+h2,.band table+h2{margin-top:1.5rem}
+.band img{width:100%;margin:.4rem 0 .3rem}
+figure img:first-child{margin-top:0}
+figcaption,.cap{font-style:italic;line-height:1.35;padding-top:.35rem}
+.two{columns:2;column-gap:1.6rem}
+table{border-collapse:collapse;width:100%;margin:0 0 1rem}
+th{font-weight:400;text-align:left;padding:.42rem .6rem .42rem 0;vertical-align:top}
+td{text-align:right;font-weight:700;padding:.42rem 0;white-space:nowrap;vertical-align:top}
+tr{border-top:1px solid #a59da0}
+tr.no{color:#5d4d53}
+.sum th{font-weight:700}
+blockquote p{font-size:1.32rem;line-height:1.25;font-style:italic;margin-bottom:.4rem}
+blockquote p+p{font-size:1.02rem;font-style:normal}
+
+.home .band{grid-template-columns:repeat(12,minmax(0,1fr))}
+.b1{border-top:3px solid var(--i)!important}
+.b1 .w5 h2{font-size:2.9rem;margin-bottom:1rem}
+.b1 .w5>img{margin-top:.6rem;aspect-ratio:8/7;object-fit:cover;object-position:50% 40%}
+.b1 .jug{aspect-ratio:1/1.12;object-fit:cover;object-position:50% 88%;margin-top:1.5rem}
+.b1 .w3 img{aspect-ratio:1/1;object-fit:cover;object-position:56% 50%}
+.b2 .trk{aspect-ratio:2/1;object-fit:cover;object-position:50% 34%;margin-top:.9rem}
+.p .w4 img{aspect-ratio:4/5;object-fit:cover;object-position:50% 80%}.p .w3 img{aspect-ratio:1/1;object-fit:cover;object-position:50% 90%}
+.b1 .w5{grid-column:span 5}.b1 .w3{grid-column:span 4}.b1 .w2{grid-column:span 3}
+.b1 .w2 blockquote{border-top:1px solid var(--i);padding-top:1rem;margin-top:1.4rem}
+.b1 .w2 blockquote p:first-child{font-size:1.75rem;line-height:1.18}
+.b2 .w6{grid-column:span 6}.b2 .w6 h2{font-size:2.5rem}
+.big{font-size:1.62rem;line-height:1.28}
+.b2 .w3 img{margin-top:.3rem}
+
+.top{display:grid;grid-template-columns:7fr 5fr;gap:0 3rem;padding:1.8rem 2.2rem 1.8rem;align-items:end}
+.top h1{font-size:3.3rem}.top p{margin:0;font-size:1.08rem}
+.pick button{display:flex;align-items:center;gap:.9rem;width:100%;min-height:56px;background:none;border:0;border-top:1px solid #a59da0;color:var(--i);font:400 1.3rem/1.1 "Brygada 1918",serif;text-align:left;padding:.5rem 0;cursor:pointer}
+.pick button:first-child{border-top:0}
+.pick button::before{content:"";width:38px;height:38px;background:var(--c);flex:none}
+.pick button:hover{text-decoration:underline;text-underline-offset:4px}
+.pick button[aria-pressed=true]{font-weight:700}
+.pick button[aria-pressed=true]::before{width:112px}
+.ans{border-top:3px solid var(--i);margin-top:.5rem;padding-top:1rem;min-height:13.5rem}
+.ans h2{font-size:1.9rem}
+.ans p{font-size:1.1rem}
+.p .w5 h2{font-size:2.1rem}
+.p .w5 th{padding:.62rem .8rem .62rem 0}.p .w5 td{padding:.62rem 0}
+.go{display:inline-block;background:var(--r);color:#fff;text-decoration:none;padding:.8rem 1.2rem;font-weight:700}
+.go:hover{background:var(--i)}
+
+.season h1,.bush h1,.visit h1{font-size:4.1rem;padding:1.8rem 2.2rem 1.6rem;max-width:18em}
+.run{font-size:1.14rem}
+.run h2{font-size:2.2rem}
+.run figure{float:right;width:46%;margin:.3rem 0 1rem 1.5rem}
+.run figcaption{font-size:1.02rem}
+.side figure{margin-bottom:1.6rem}
+.dates td{white-space:normal;text-align:left;font-weight:400}.dates th{font-weight:700;width:46%}
+
+.map{margin:0 2.2rem 2rem;display:grid;grid-template-columns:minmax(0,1180px) minmax(180px,1fr);gap:0 1.6rem;align-items:end;border-top:1px solid var(--i);padding-top:1.4rem}
+.map img{width:100%;mix-blend-mode:multiply}
+.map figcaption{font-size:1.12rem}
+.bush .w4 img{width:78%}
+
+.f1{border-top:0;padding-top:0}
+.farm .f1{margin:0;padding:0;border-bottom:1px solid var(--i)}
+.farm .f1>*{padding:0;border:0}
+.farm .f1 img{margin:0;width:100%}
+.farm .f1 .w4{padding:1.8rem 2.2rem 1rem;align-self:end}
+.farm h1{font-size:2.9rem;margin-bottom:1.1rem}
+.f2{border-top:0}
+.f2 .w5{font-size:1.1rem}.f2 .w5 h2{font-size:2rem}
+.f3 blockquote p:first-child{font-size:2rem}
+.f3 blockquote{margin-top:1.8rem}
+
+.v1 .w9 img{mix-blend-mode:multiply;margin:0}
+.visit form label{display:block;font-weight:700;margin-bottom:.9rem}
+.visit input,.visit textarea{display:block;width:100%;font:400 1.05rem "Brygada 1918",serif;color:var(--i);background:#EFEEEA;border:1px solid var(--i);border-radius:0;padding:.6rem;margin-top:.25rem;min-height:46px}
+.visit button{background:var(--i);color:#F1E6DA;border:0;font:700 1.05rem "Brygada 1918",serif;padding:.85rem 1.1rem;cursor:pointer;margin-bottom:.8rem}
+.visit button:hover{background:var(--r)}
+
+.foot{background:var(--i);color:#E9E4DF;display:grid;grid-template-columns:5fr 3fr 4fr;gap:0 2rem;padding:1.6rem 2.2rem 1.4rem}
+.foot a{color:inherit;display:inline-block;min-height:30px}
+
+@media(max-width:1100px){
+.b1 .w5{grid-column:span 7}.b1 .w3{grid-column:span 5;border-right:0;padding-right:0}
+.b1 .w2{grid-column:1/-1;padding:1.4rem 0 0;border:0;border-top:1px solid var(--i);margin-top:1.4rem;display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+.b1 .w2 h2,.b1 .w2>p{grid-column:1}.b1 .w2 blockquote{grid-column:2;grid-row:1/5;border:0;margin:0;padding:0}
+.b1 .w5 h2{font-size:2.2rem}.b2 .w6 h2{font-size:1.9rem}
+.two{columns:1}
+.season h1,.bush h1,.visit h1{font-size:3rem}
+.top h1{font-size:2.5rem}
+.map{grid-template-columns:1fr}
+.farm .f1>*{grid-column:1/-1}
+.run figure{float:none;width:100%;margin:0 0 1.2rem}
+}
+@media(max-width:760px){
+body{font-size:17.5px}
+.one{height:auto;min-height:0;padding-bottom:1.3rem}
+.one picture{height:auto}.one img{height:auto;object-fit:initial}
+.one .nm{position:static;padding:.9rem 1.1rem .2rem}
+.one{display:flex;flex-direction:column}.one .nm{order:-1}
+.one h1{position:static;width:auto;padding:.2rem 1.1rem 0;font-size:1.42rem}
+.home>nav,nav{gap:0 1.3rem;justify-content:flex-start}
+.home>nav{padding:.5rem 1.1rem}
+.mast{padding:.5rem 1.1rem}
+.band,.home .band{display:block;margin:0 1.1rem;padding:1.3rem 0 .6rem}
+.band>*,.band>*:first-child,.band>*:last-child,.b1 .w3{padding:0 0 1.3rem;border:0}
+.band>*+*{border-top:1px solid var(--i)!important;padding-top:1.3rem!important}
+.b1 .w2{display:block;margin:0}.b1 .w2 blockquote{border-top:1px solid #a59da0;padding-top:1rem;margin-top:1.2rem}
+.b1 .w5 h2{font-size:2rem}
+.top{grid-template-columns:1fr;gap:.9rem;padding:1.3rem 1.1rem}.top h1{font-size:2rem}
+.season h1,.bush h1,.visit h1{font-size:2.2rem;padding:1.2rem 1.1rem}
+.map{margin:0 1.1rem 1.4rem}
+.farm .f1>figure{padding:0}.farm .f1 .w4{padding:1.2rem 1.1rem 1rem!important;border:0!important}
+.farm h1{font-size:2.1rem}
+.bush .w4 img{width:100%}
+.ans{min-height:15rem}
+.foot{grid-template-columns:1fr;padding:1.4rem 1.1rem}
+}

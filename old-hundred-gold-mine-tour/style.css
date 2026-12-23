@@ -1,0 +1,188 @@
+@font-face{font-family:'Saira Stencil One';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/saira-stencil-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Golos Text';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/golos-text-latin-700-normal.woff2) format('woff2')}
+:root{--wall:#B9B2A6;--shade:#A79F91;--car:#EDBE2B;--ink:#2B221B;--rust:#7F3316;--chalk:#EDE8DE}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--wall);color:var(--ink);font:18px/1.55 'Golos Text',Arial,sans-serif}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+h1,h2,h3,p{margin:0 0 .8em}
+h1{font-weight:700;line-height:1.12;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:25px;line-height:1.2;font-weight:700}
+main p{max-width:62ch}
+p,figcaption,li,dd{text-wrap:pretty}
+a[href^="tel"]{white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* the mine car: name, pages and phone */
+.car{background:var(--car);display:flex;align-items:stretch;border-top:5px solid var(--ink);border-bottom:5px solid var(--ink)}
+.car .name{font:400 29px/1 'Saira Stencil One',Impact,sans-serif;text-decoration:none;padding:0 26px 0 40px;display:flex;align-items:center;border-right:5px solid var(--ink);white-space:nowrap}
+.car nav{display:flex;flex:1}
+.car nav a,.car .tel{display:flex;align-items:center;min-height:60px;padding:0 20px;text-decoration:none;font-weight:500}
+.car nav a:hover{text-decoration:underline}
+.car nav a[aria-current]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:7px}
+.car .tel{border-left:5px solid var(--ink);font-weight:700;padding:0 40px 0 26px;font-size:21px}
+
+/* home: the walk */
+.home{display:flex;flex-direction:column}
+.home main{display:contents}
+.home .car{order:2}.home .run{order:1}.home .stops{order:3}.home .after{order:4}.home footer{order:5}.home .conceptbar{order:0}
+.run{height:calc(100vh - 34px - 70px - 58px);min-height:560px;max-height:940px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;outline-offset:-6px;position:relative}
+.run::-webkit-scrollbar{display:none}
+.run.drag{cursor:grabbing;user-select:none}
+.walk{display:flex;width:max-content;height:100%;padding:0 40px 0 0;gap:34px;align-items:flex-start;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='30'%3E%3Cpath fill='%236B5A47' d='M8 9h17v21H8z'/%3E%3Cpath fill='%232B221B' d='M0 5h46v4H0zM0 21h46v5H0z'/%3E%3C/svg%3E") repeat-x left bottom}
+.walk figure{margin:0;flex:none;position:relative}
+.walk figure img{height:100%;width:auto;max-width:none;-webkit-user-drag:none}
+.walk figcaption{font-size:17px;line-height:1.42;padding-top:9px;max-width:52ch}
+.walk .h1{height:83%}.walk .h2{height:76%;margin-top:4vh}.walk .h3{height:66%;margin-top:11vh}.walk .h4{height:80%}.walk .h5{height:60%;margin-top:12vh}
+.walk .h5 figcaption{width:240px}
+.sign{width:470px;padding:4.6vh 0 0 40px;flex:none}
+.sign h1{font-size:clamp(34px,5vh,50px);margin-bottom:.5em}
+.sign .season{font-weight:700;text-wrap:balance;border-left:8px solid var(--car);padding-left:14px}
+.go{display:flex;align-items:center;gap:14px;margin-top:22px}
+.go button{background:var(--rust);color:#fff;border:0;min-height:50px;padding:0 28px;font-weight:700;font-size:19px}
+.go button:hover{background:var(--ink)}
+.nb{white-space:nowrap}.phone{display:none}
+.note{width:340px;flex:none;font-size:25px;line-height:1.35;font-weight:500;padding-top:17vh}
+.stops{display:flex;align-items:stretch;background:var(--shade)}
+.stops ol{display:flex;flex:1;justify-content:center;margin:0;padding:0;list-style:none}
+.stops button{background:none;border:0;min-height:52px;padding:0 18px;font-size:17px}
+.stops ol button:hover{text-decoration:underline}
+.stops ol button[aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.stops .step{font-weight:700;width:170px}
+@media(hover:hover){.stops .step:hover{background:var(--ink);color:var(--chalk)}}
+.stops .step:disabled{visibility:hidden}
+.after{display:grid;grid-template-columns:6fr 4fr 3fr;gap:0 60px;padding:64px 40px 70px;max-width:1500px}
+.after table{border-collapse:collapse;width:100%;margin:0 0 16px}
+.after caption{text-align:left;font-weight:700;padding-bottom:6px}
+.after th{font-weight:400;text-align:left}
+.after td,.after th{border-top:2px solid var(--ink);padding:8px 0}
+.after td{text-align:right;font-weight:700;white-space:nowrap}
+
+/* times */
+.times main{padding:52px 40px 0}
+.times h1{font-size:clamp(33px,4vw,54px);max-width:20ch}
+.times .season{font-size:22px;font-weight:700;max-width:46ch;border-left:8px solid var(--car);padding-left:16px}
+.board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);margin:44px 0 0;background:var(--chalk);border:5px solid var(--ink)}
+.board>section{padding:30px 34px 26px}
+.dep{border-left:5px solid var(--ink)}
+.fares table{width:100%;border-collapse:collapse;margin-bottom:22px}
+.fares th{text-align:left;font-weight:500;font-size:20px;padding:13px 12px 13px 0}
+.fares small{display:block;font-size:16px;font-weight:400}
+.fares td{text-align:right;font:400 47px/1 'Saira Stencil One',Impact,sans-serif;padding:13px 0}
+.fares tr+tr>*{border-top:2px solid var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:12px}
+.two h3{font-size:18px;line-height:1.35;min-height:2.7em}
+.two ol{list-style:none;margin:0 0 12px;padding:0;font-size:21px}
+.two li{padding:5px 0;border-top:1px solid var(--shade)}
+.two i{font-style:normal;font-size:16px;margin-left:8px}
+.buy{display:grid;grid-template-columns:7fr 5fr;gap:46px;margin:64px 0 0 -40px;align-items:end;padding-bottom:64px}
+.buy img{width:100%}
+
+/* on the tour */
+.tour .lead{display:grid;grid-template-columns:7fr 5fr;gap:50px;padding:52px 40px 44px;align-items:end}
+.tour h1{font-size:clamp(33px,4vw,54px);margin:0;max-width:19ch}
+.tour .lead p{margin:0}
+.m{display:grid;align-items:end;margin-bottom:58px}
+.m div{padding:0 34px}
+.m p{margin:0;max-width:44ch}
+.m.wide{grid-template-columns:minmax(0,1090px) minmax(300px,1fr)}
+.m.left{grid-template-columns:40px minmax(0,800px) minmax(0,1fr)}.m.left img{grid-column:2}
+.m.right{grid-template-columns:1fr minmax(0,900px) 40px;align-items:start}.m.right img{grid-column:2;grid-row:1}.m.right div{grid-column:1;grid-row:1;padding-left:40px}
+.m img{width:100%}
+.know{background:var(--chalk);padding:46px 40px 40px;border-top:5px solid var(--ink)}
+.know dl{columns:3;column-gap:50px;margin:0}
+.know dl div{break-inside:avoid;padding:0 0 22px}
+.know dt{font-weight:700}.know dd{margin:0}
+
+/* panning */
+.split{position:relative}
+.split img{width:100%;max-height:760px;object-fit:cover;max-width:1440px}
+.split .txt{background:var(--wall);width:min(660px,92%);margin:-150px 0 0 40px;padding:34px 40px 10px;position:relative}
+.pans h1{font-size:clamp(31px,3.4vw,46px)}
+.pair{display:flex;gap:30px;align-items:flex-end;padding:20px 40px 70px 80px}
+.pair img:first-child{width:50%;max-width:700px}.pair img+img{width:23%;max-width:330px}
+.pair p{max-width:24ch;margin:0}
+
+/* history */
+.hist figure{margin:0}
+.hist figcaption{font-size:16px;padding:9px 40px 0;max-width:70ch}
+.hist .top img{width:100%;max-width:1480px}
+.hist h1{font-size:clamp(32px,3.8vw,52px);max-width:24ch;padding:44px 40px 10px}
+.years{list-style:none;margin:0;padding:0 40px}
+.years li{display:grid;grid-template-columns:250px minmax(0,64ch);gap:0 30px;padding:26px 0 8px}
+.years b{font:400 64px/.95 'Saira Stencil One',Impact,sans-serif;color:var(--rust)}
+.hist .off{margin:30px 0 24px 320px}.hist .off img{width:100%;max-width:1140px}.hist .off figcaption{padding-left:0}
+.hist .mid{margin:22px 40px 24px;width:min(860px,calc(100% - 80px))}.hist .mid figcaption{padding-left:0}
+.hist .now{margin-top:44px;padding-bottom:58px}.hist .now img{width:min(1120px,88%)}
+
+/* getting here */
+.here main{padding:52px 40px 0}
+.here h1{font-size:clamp(32px,3.8vw,52px);max-width:21ch}
+.cols{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:70px;margin:34px 0 66px}
+.turns{list-style:none;counter-reset:t;margin:0;padding:0;font-size:21px;line-height:1.45}
+.turns li{counter-increment:t;display:grid;grid-template-columns:78px 1fr;padding:15px 0;border-top:2px solid var(--ink)}
+.turns li:before{content:counter(t);font:400 42px/.95 'Saira Stencil One',Impact,sans-serif;color:var(--rust)}
+.blue{background:#1F4E8C;color:#fff;border:3px solid #fff;padding:16px 20px;font-size:20px;font-weight:700;line-height:1.35}
+.write{background:var(--chalk);margin:0 -40px;padding:46px 40px 50px;display:grid;grid-template-columns:5fr 6fr;gap:60px;border-top:5px solid var(--ink)}
+.write form{max-width:620px}
+label{display:block;font-weight:500;margin-bottom:18px}
+input,textarea{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:2px solid var(--ink);padding:11px 12px;margin-top:5px;min-height:48px;border-radius:0}
+.write button{background:var(--rust);color:#fff;border:0;min-height:50px;padding:0 26px;font-weight:700;margin-bottom:12px}
+.write button:hover{background:var(--ink)}
+
+footer{background:var(--ink);color:var(--chalk);display:grid;grid-template-columns:4fr 3fr 4fr 2fr;gap:36px;padding:38px 40px 44px;font-size:17px}
+footer p{margin:0;line-height:1.7}
+
+@media(max-width:1180px){
+ .car{flex-wrap:wrap}.car nav{order:3;flex:1 0 100%;border-top:3px solid var(--ink)}.car nav a{min-height:48px;padding:0 16px}.car .name{min-height:56px;padding-left:24px}.car .tel{margin-left:auto;padding-right:24px;min-height:56px}
+ .car nav a:first-child{padding-left:24px}
+ .run{height:calc(100vh - 34px - 122px - 58px)}
+ .stops button{padding:0 10px}.stops .step{width:120px}
+ .after{grid-template-columns:1fr 1fr;gap:30px 40px;padding-inline:24px}.a1{grid-column:1/-1}
+ .know dl{columns:2}.m.wide{grid-template-columns:1fr}.m.wide div{padding-top:16px}
+ .hist .off{margin-left:40px}.years li{grid-template-columns:180px minmax(0,1fr)}
+ .board{grid-template-columns:1fr}.dep{border-left:0;border-top:5px solid var(--ink)}
+}
+@media(max-width:799px){
+ body{font-size:17px}
+ .car .name{font-size:25px;padding:0 14px 0 18px;border-right:0}.car .tel{padding:0 18px 0 14px;font-size:18px;border-left:0}
+ .car nav{flex-wrap:wrap;padding:4px 8px}.car nav a,.car nav a:first-child{padding:0 10px;min-height:44px}
+ .home .car{order:0}
+ .run{height:auto;min-height:0;max-height:none;scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+ .walk{gap:16px;padding:0 18px 48px 0;align-items:flex-end;height:auto}
+ .walk .h1,.walk .h2,.walk .h3,.walk .h4,.walk .h5{height:auto;margin-top:22px;scroll-snap-align:center;width:84vw;max-width:620px}
+ .walk figure img{width:100%;height:470px;object-fit:cover}
+ .walk .h5{width:66vw;max-width:360px}.walk .h5 img{height:400px}.walk .h5 figcaption{width:auto}
+ .walk .h1:nth-child(2){display:none}.sign .phone{display:block;width:calc(100% + 18px);height:232px;object-fit:cover;object-position:24% 50%;margin:0 0 20px -18px;max-width:none}
+ .walk .h3 img{object-position:40% 50%}.walk .h2:nth-child(8) img{object-position:36% 50%}.walk .h4:nth-child(7) img{object-position:14% 50%}.walk .h1:nth-child(6) img{object-position:30% 50%}.walk .last img{object-position:52% 50%}
+ .sign{width:88vw;padding:0 0 0 18px;scroll-snap-align:start}.sign h1{font-size:33px}
+ .note{width:62vw;padding:0 0 190px;font-size:22px;scroll-snap-align:center}
+ .go span{font-size:16px}
+ .stops ol{display:none}.stops{justify-content:space-between}.stops .step{width:50%}
+ .after{grid-template-columns:1fr;padding:38px 18px 30px}
+ .times main,.here main{padding:30px 18px 0}
+ .board{margin:26px -18px 0;border-inline:0}.board>section{padding:24px 18px}
+ .fares td{font-size:38px}.fares th{font-size:18px}
+ .two{gap:18px}.two ol{font-size:18px}.two i{display:block;margin:0}.two h3{font-size:17px;min-height:4.1em}
+ .buy{grid-template-columns:1fr;gap:24px;margin:0 -18px;padding-bottom:36px}.buy div{padding:0 18px}
+ .tour .lead{grid-template-columns:1fr;padding:30px 18px 26px;gap:16px}
+ .m,.m.wide,.m.left,.m.right{grid-template-columns:1fr;margin-bottom:34px}.m img,.m.left img,.m.right img{grid-column:1}.m.right div{grid-row:2;grid-column:1}
+ .m div,.m.right div,.m.wide div{padding:14px 18px 0}.m.left img{width:88%}.m.right img{width:92%;margin-left:8%}
+ .know{padding:32px 18px 20px}.know dl{columns:1}
+ .split img{height:330px;object-fit:cover;object-position:40% 50%}.split .txt{margin:-40px 0 0;padding:24px 18px 6px;width:100%}
+ .pair{flex-wrap:wrap;padding:12px 18px 40px;gap:14px}.pair img:first-child{width:58%}.pair img+img{width:calc(42% - 14px)}
+ .hist .top img{height:260px;object-fit:cover;object-position:70% 50%}
+ .hist h1{padding:28px 18px 4px}.hist figcaption{padding-inline:18px}
+ .years{padding:0 18px}.years li{grid-template-columns:1fr;padding:18px 0 0}.years b{font-size:46px;margin-bottom:8px}
+ .hist .off{margin:18px 0 10px 18px}.hist .mid{margin:18px 0 10px;width:92%}.hist .mid figcaption{padding-left:18px}.hist .now img{width:100%}.hist .now{margin-top:20px;padding-bottom:34px}
+ .cols{grid-template-columns:1fr;gap:30px;margin:22px 0 40px}.turns{font-size:18px}.turns li{grid-template-columns:52px 1fr}.turns li:before{font-size:34px}
+ .write{grid-template-columns:1fr;margin:0 -18px;padding:32px 18px;gap:24px}.write img{display:none}
+ footer{grid-template-columns:1fr;padding:30px 18px 36px;gap:20px}
+ footer a{display:inline-block;padding:7px 0}
+}
