@@ -1,0 +1,145 @@
+@font-face{font-family:'Big Shoulders Stencil';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/big-shoulders-stencil-display-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Big Shoulders Stencil';font-style:normal;font-weight:900;font-display:swap;src:url(fonts/big-shoulders-stencil-display-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/barlow-latin-700-normal.woff2) format('woff2')}
+:root{--or:#E4672F;--ink:#0F2622;--gr:#1F5A4E;--pa:#ECEEE0;--p2:#DDE1CD}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pa);color:var(--ink);font:400 18px/1.5 Barlow,Arial,sans-serif}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,.name b,tbody th,footer b{font-family:"Big Shoulders Stencil",Impact,sans-serif;font-weight:900;line-height:.98;margin:0}
+p{margin:0 0 1em}a{color:inherit;text-underline-offset:3px;text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+table{border-collapse:collapse;width:100%}
+/* top row */
+.top{display:grid;grid-template-columns:36% 1fr 1.25fr 1.15fr;background:var(--or)}
+.top>*{padding:18px 24px;margin:0;border-left:2px solid var(--ink)}
+.top .name{border-left:0;text-decoration:none;padding:14px 28px 16px}
+.name{display:block}.name b{display:block;font-size:66px;white-space:nowrap}.name span{font-weight:700;font-size:20px}
+.cell{font-weight:500;line-height:1.45}
+.tel a{display:block;white-space:nowrap}.tel a:first-child{font:900 40px/1 "Big Shoulders Stencil",Impact,sans-serif;text-decoration:none;margin-bottom:6px}
+nav{display:grid;grid-template-columns:repeat(6,auto);background:var(--or);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+nav a{padding:12px 28px;font-weight:700;text-decoration:none;border-left:2px solid var(--ink);min-height:48px}
+nav a:first-child{border-left:0}nav a:hover{text-decoration:underline}
+nav a[aria-current]{background:var(--ink);color:var(--pa)}
+/* home */
+.lead{display:grid;grid-template-columns:36% 1fr;border-bottom:2px solid var(--ink)}
+.lead>div{padding:30px 28px 22px}.lead h1{font-size:50px;margin-bottom:18px}.lead p{margin:0;font-size:19px}
+.lead img{width:100%;height:100%;min-height:360px;max-height:380px;object-fit:cover;object-position:60% 40%;border-left:2px solid var(--ink)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;background:var(--gr);color:var(--pa);padding:14px 28px;font-weight:500}
+.grp{display:flex;align-items:center;flex-wrap:wrap}.grp span{margin-right:14px}
+.ctl button{font:500 18px/1 Barlow,Arial,sans-serif;min-height:46px;padding:0 16px;background:transparent;color:var(--pa);border:2px solid var(--pa);margin-left:-2px;border-radius:0;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--pa);color:var(--ink)}
+.ctl button:focus-visible,.ctl input:focus-visible{outline-color:var(--or)}
+.ctl label{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer}.ctl input{width:24px;height:24px;accent-color:var(--or);margin:0;flex:none}
+.prices caption{text-align:left;padding:16px 28px;font-weight:500;border-bottom:2px solid var(--ink)}#say{font-weight:700}
+.prices thead th{position:sticky;top:0;background:var(--p2);text-align:left;font:900 34px/1 "Big Shoulders Stencil",Impact,sans-serif;padding:12px 20px;box-shadow:0 2px 0 var(--ink);z-index:2}
+.prices thead th small{font:500 17px/1 Barlow,Arial,sans-serif;margin-left:10px}
+.prices thead th:first-child{width:36%;padding-left:28px}
+.prices tbody th{text-align:left;font-size:80px;padding:12px 20px 14px 28px;line-height:.88}
+.prices tbody th small,.machines th small{display:block;font:500 17px/1.35 Barlow,Arial,sans-serif;margin-top:16px}
+.prices tr{border-bottom:2px solid var(--ink)}
+.prices td{padding:12px 20px;vertical-align:middle;border-left:1px solid var(--ink)}
+.wood td b{font-weight:500;font-size:40px;line-height:1;white-space:nowrap}.wood td i{display:none}
+.prices s{font-weight:400;font-size:.5em;opacity:1;margin-left:4px}.off .wood td b,.off .wide b[data-p]{color:#9C3205}.off s{color:var(--ink)}
+.strip .cap{background:var(--gr);color:var(--pa);padding:22px 28px;vertical-align:bottom;font:700 36px/1.02 "Big Shoulders Stencil",Impact,sans-serif;border:0}
+.strip .pic{padding:0}.pic div{display:flex;height:var(--h,300px)}.pic img{height:100%;width:100%;object-fit:cover;min-width:0}
+.pic img+img{border-left:2px solid var(--ink)}
+.h-cherry{--h:380px}.h-cherry .cap{vertical-align:bottom}.h-cherry img:first-child{flex:1.7}.h-cherry img:last-child{flex:1}
+.h-hickory{--h:250px}.h-hickory img{object-position:50% 80%}
+.h-poplar{--h:480px}.h-poplar img{object-position:50% 85%}
+.h-sassafras{--h:290px}.h-walnut{--h:350px}.h-walnut img:first-child{flex:1}.h-walnut img:last-child{flex:1.9}
+.wide th{font-size:46px!important}.wide td{font-size:19px}.wide td b{font-size:32px;font-weight:500;margin-right:4px}
+.after{display:grid;grid-template-columns:52% 1fr;gap:48px;padding:0 28px 0 0;border-bottom:2px solid var(--ink)}
+figure{margin:0}figcaption{font-weight:500;padding:8px 0 0}
+.after figure{background:var(--gr);color:var(--pa)}.after figure img{width:100%}.after figcaption{padding:12px 28px 16px}
+.after>div{padding:34px 0 20px;max-width:620px}h2{font-size:42px;margin:0 0 12px}p+h2{margin-top:28px}
+footer{background:var(--or);display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;padding:34px 28px 40px;font-weight:500}
+footer b{font-size:44px;display:block;margin-bottom:10px}footer p{margin:0;max-width:520px}footer a{display:inline-block;min-height:30px}
+/* shared bits */
+.bandhead{background:var(--gr);color:var(--pa);padding:16px 28px 18px;margin:0}
+/* slabs */
+.slabtop{display:grid;grid-template-columns:1fr 640px;grid-template-rows:auto 1fr;border-bottom:2px solid var(--ink)}
+.slabtop .txt{padding:44px 48px 20px 28px;max-width:760px}.slabtop h1{font-size:88px;margin-bottom:24px}.slabtop .txt p{font-size:20px;max-width:560px}
+.slabtop .big{grid-column:2;grid-row:1/3;border-left:2px solid var(--ink)}.slabtop .big img{width:100%}
+.slabtop .tall{padding:0 0 0 28px;display:flex;gap:18px;align-items:flex-end}.slabtop .tall img{width:380px;height:330px;object-fit:cover}
+.slabtop figcaption{padding:10px 20px 14px}.slabtop .tall figcaption{padding:0 0 12px}
+.widths tr{border-bottom:2px solid var(--ink)}.widths th{font-size:64px;text-align:left;padding:16px 28px;width:300px;white-space:nowrap}.widths td{padding:16px 28px 16px 0;font-size:19px}
+.widths span{display:block;height:26px;background:var(--or);margin-bottom:8px}
+.dry{display:grid;grid-template-columns:1fr 406px 420px;gap:0 36px;align-items:start}.dry>div{padding:36px 0 30px 28px;max-width:560px}
+.dry figure:nth-of-type(1){padding-top:60px}.dry figure:nth-of-type(2) img{width:100%}.dry figcaption{padding-bottom:26px}
+/* logs */
+.logtop{display:grid;grid-template-columns:58% 1fr;border-bottom:2px solid var(--ink)}.logtop img{width:100%;height:100%;object-fit:cover}
+.logtop div{padding:40px 40px 26px;border-left:2px solid var(--ink)}.logtop h1{font-size:72px;margin-bottom:22px}.logtop p{font-size:19px}
+.needs tr,.where tr{border-bottom:2px solid var(--ink)}.needs th{font-size:52px;text-align:left;padding:12px 28px;width:280px}.needs td{font-size:22px;padding:12px 28px 12px 0;max-width:900px}
+.mills{display:grid;grid-template-columns:1fr 1.2fr;border-bottom:2px solid var(--ink)}.mills article+article{border-left:2px solid var(--ink)}.mills img{width:100%;height:440px;object-fit:cover}
+.mills h3{font-size:54px;padding:22px 28px 8px}.mills p{padding:0 28px;max-width:640px}
+.doyle{display:grid;grid-template-columns:36% 1fr}.doyle>div{padding:36px 28px}.doyle figure{margin-top:26px}.doyle figure img{width:100%}
+.scale{border-left:2px solid var(--ink)}.scale caption{text-align:left;font-weight:700;padding:36px 24px 12px;border-left:2px solid var(--ink)}
+.scale th,.scale td{padding:7px 24px;text-align:left;border-bottom:1px solid var(--ink);font-variant-numeric:tabular-nums}.scale thead th{font-weight:700;background:var(--p2)}
+.scale tbody th{font-size:34px}.scale td{font-size:21px}.scale tbody tr:nth-child(5n) th,.scale tbody tr:nth-child(5n) td{border-bottom-width:3px}
+/* millwork */
+.mwtop{display:grid;grid-template-columns:1.6fr 1fr;gap:40px;padding:36px 28px 30px;align-items:end;border-bottom:2px solid var(--ink)}.mwtop h1{font-size:76px}.mwtop p{margin:0;font-size:19px}
+.machines caption{text-align:left;padding:14px 28px;background:var(--gr);color:var(--pa);font-weight:500;font-size:20px}
+.machines thead th{text-align:left;padding:10px 24px;background:var(--p2);border-bottom:2px solid var(--ink)}.machines thead th:first-child{padding-left:28px}
+.machines tr{border-bottom:2px solid var(--ink)}.machines .ph{padding:0;width:30%}.machines .ph img{width:100%;height:270px;object-fit:cover}
+.machines tbody tr:last-child .ph img{height:360px;object-position:50% 30%}
+.machines tbody th{text-align:left;font-size:54px;padding:20px 24px;width:32%}.machines td{padding:20px 24px;font-size:20px;border-left:1px solid var(--ink)}.machines td.ph{border:0}.machines td b{font-size:32px;font-weight:500}
+.floors{display:grid;grid-template-columns:1fr 38%;border-bottom:2px solid var(--ink)}.floors .one img{width:100%;height:520px;object-fit:cover}.floors .say{padding:40px 32px;align-self:end}.floors h2{font-size:80px}.floors .say p{font-size:19px}
+.floors .two{grid-column:1/3;display:grid;grid-template-columns:1.25fr 1fr;border-top:2px solid var(--ink)}.two figure+figure{border-left:2px solid var(--ink)}.two img{width:100%;height:330px;object-fit:cover}.two figcaption{padding:10px 28px 14px}
+.tops{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:34px 32px;padding:40px 28px 44px;align-items:start}.tops>div{max-width:520px}.tops img{width:100%}.tr{margin:26px 0 30px}
+/* about */
+.story{display:grid;grid-template-columns:560px 1fr;border-bottom:2px solid var(--ink)}.story img{width:100%;height:100%;object-fit:cover}.story div{padding:40px 48px 26px;max-width:840px;border-left:2px solid var(--ink)}.story h1{font-size:72px;margin-bottom:22px}.story p{font-size:19px}
+.people caption{text-align:left;font:900 42px/1 "Big Shoulders Stencil",Impact,sans-serif;padding:26px 28px 14px}
+.people tr{border-top:2px solid var(--ink)}
+.people{display:block}.people tbody{display:grid;grid-template-columns:1.1fr 1fr 1fr}.people caption{display:block}.people tr{display:block;border-bottom:2px solid var(--ink);padding:24px 28px}.people tr+tr{border-left:2px solid var(--ink)}
+.people th,.people td{display:block;padding:0;text-align:left}.people th,.people td b{font:900 44px/1 "Big Shoulders Stencil",Impact,sans-serif;display:block;margin-bottom:10px}.people .ph{margin-bottom:16px}.people .ph img{width:220px;height:250px;object-fit:cover;object-position:50% 20%}
+.faq{margin:0;columns:2;column-gap:56px;padding:34px 28px 20px}.faq div{break-inside:avoid;margin-bottom:26px}.faq dt{font-weight:700;font-size:21px}.faq dd{margin:4px 0 0}
+.endpic{display:grid;grid-template-columns:auto 1fr;align-items:end;border-top:2px solid var(--ink)}.endpic p{padding:0 28px 26px;margin:0;font:700 44px/1.02 "Big Shoulders Stencil",Impact,sans-serif;max-width:560px}
+/* visit */
+.vis{display:grid;grid-template-columns:1fr 44%}.vis>div{padding:40px 0 44px 28px}.vis h1{font-size:80px;margin-bottom:18px}.vis>div>p{max-width:600px;font-size:19px;padding-right:28px}
+.where{margin-top:26px;border-top:2px solid var(--ink)}.where th{font:700 18px/1.5 Barlow,Arial,sans-serif;text-align:left;vertical-align:top;padding:14px 20px 14px 0;width:130px}.where td{padding:14px 20px 14px 0;font-size:20px}.bigtel{font:900 58px/1 "Big Shoulders Stencil",Impact,sans-serif;text-decoration:none}
+form{background:var(--or);border-left:2px solid var(--ink);padding:40px 32px}form label{display:block;font-weight:700;margin-bottom:18px}
+input,select,textarea{font:400 18px/1.4 Barlow,Arial,sans-serif}form input,form select,form textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;min-height:50px;border:2px solid var(--ink);background:var(--pa);color:var(--ink);border-radius:0}
+form button{font:700 20px/1 Barlow,Arial,sans-serif;background:var(--ink);color:var(--pa);border:0;padding:17px 26px;cursor:pointer}.fine{margin:14px 0 0;font-weight:500}
+@media(min-width:1480px){.top,nav,main,footer{max-width:1480px;margin-left:auto;margin-right:auto}body{background:var(--p2)}main{background:var(--pa)}}
+@media(max-width:1180px){
+.top{grid-template-columns:1fr 1fr 1fr}.top .name{grid-column:1/4;border-bottom:2px solid var(--ink)}.top .cell:nth-child(2){border-left:0}.top .cell{padding:14px 20px;font-size:17px}
+nav{grid-template-columns:repeat(3,1fr)}nav a{padding:12px 20px}nav a:nth-child(4){border-left:0}nav a:nth-child(n+4){border-top:2px solid var(--ink)}
+.prices tbody th{font-size:58px}.wood td b{font-size:29px}.prices td,.prices thead th{padding-left:12px;padding-right:10px}.prices thead th small{display:block;margin:6px 0 0}
+.lead h1{font-size:40px}.lead img{max-height:none}
+.slabtop{grid-template-columns:1fr 1fr}.slabtop h1{font-size:58px}.slabtop .tall{display:block}.slabtop .tall img{width:100%;height:auto}.dry{grid-template-columns:1fr 1fr;padding-right:20px}.dry>div{grid-column:1/3}.dry figure:nth-of-type(1){padding:0 0 0 28px}
+.logtop h1,.story h1,.mwtop h1,.vis h1{font-size:54px}.story{grid-template-columns:42% 1fr}.machines tbody th{font-size:40px}.floors h2{font-size:56px}.scale th,.scale td{padding-left:14px;padding-right:10px}
+.tops{grid-template-columns:1fr 1fr}.tops>div{grid-column:1/3;max-width:720px}.tr img{max-width:470px}.mills img{height:320px}
+}
+@media(max-width:700px){
+.top{display:block}.top .name{border-bottom:0;padding:14px 18px 8px}.name b{font-size:clamp(50px,16.5vw,66px)}.top .cell{border:0;border-top:2px solid var(--ink);padding:10px 18px}
+.top .cell:nth-child(2){display:none}.tel a{display:block;min-height:44px;line-height:44px}.tel a:first-child{font-size:42px;line-height:44px;margin:0}
+nav{grid-template-columns:1fr 1fr}nav a{padding:12px 18px;border-left:2px solid var(--ink)!important;border-top:2px solid var(--ink)}nav a:nth-child(-n+2){border-top:0}nav a:nth-child(odd){border-left:0!important}
+.lead{display:flex;flex-direction:column-reverse}.lead img{border:0;border-bottom:2px solid var(--ink);min-height:0;height:230px}.lead>div{padding:22px 18px}.lead h1{font-size:40px}
+.ctl{padding:16px 18px;gap:8px}.grp span{width:100%;margin-bottom:6px}.ctl button{padding:0 11px;font-size:17px}.ctl label{line-height:1.3}
+.prices,.prices tbody,.prices tr,.prices th,.prices td,.prices caption{display:block}.prices thead{display:none}.prices caption{padding:14px 18px}
+.prices tbody th{font-size:60px;padding:16px 18px 0;width:auto}
+.wood:not([hidden]){display:flex!important;flex-wrap:wrap;padding-bottom:16px}.wood th{width:100%!important}.wood td{border:0;padding:10px 0 0 18px!important;min-width:0}.wood td.no{display:none}.wood td+td{padding-left:17px!important}
+.wood td i{display:block;font-style:normal;font-size:16px;font-weight:500}.wood td b{font-size:28px}.off .wood s{display:block;margin:4px 0 0;font-size:16px}
+.strip .cap{padding:12px 18px 16px;font-size:28px}.strip:not([hidden]){display:flex!important;flex-direction:column-reverse}.pic div{height:auto}.pic img{height:210px}.h-poplar .pic img{height:270px}.h-hickory .pic img{height:180px}.h-sassafras .pic img{height:180px}
+.wide{padding-bottom:14px}.wide th{font-size:46px!important}.wide td{border:0;padding:6px 18px 0!important}
+.after{display:block;padding:0}.after>div{padding:28px 18px}h2{font-size:38px}
+footer{display:block;padding:28px 18px 36px}footer p{margin-bottom:20px}footer a{min-height:44px;line-height:44px}
+.bandhead{padding:14px 18px}
+.slabtop,.dry,.logtop,.mills,.doyle,.mwtop,.floors,.floors .two,.tops,.story,.vis{display:block}
+.slabtop .txt,.logtop div,.story div{padding:26px 18px 14px;border:0}.slabtop h1,.logtop h1,.story h1,.mwtop h1,.vis h1{font-size:48px}.slabtop .big,.two figure+figure,.mills article+article{border-left:0}.slabtop .tall{padding:0}.slabtop figcaption,.slabtop .tall figcaption{padding:10px 18px 18px}
+.widths th{display:block;font-size:48px;padding:14px 18px 6px;width:auto}.widths td{display:block;padding:0 18px 16px}
+.dry>div{padding:28px 18px}.dry{padding:0}.dry figure:nth-of-type(1){padding:0}.dry figure img{width:100%}.dry figcaption{padding:10px 18px 22px}
+.needs th{display:block;width:auto;padding:12px 18px 0;font-size:42px}.needs td{display:block;padding:4px 18px 14px;font-size:19px}
+.mills img{height:auto}.mills h3{padding:18px 18px 6px;font-size:46px}.mills p{padding:0 18px}.mills article+article{border-top:2px solid var(--ink)}
+.doyle>div{padding:28px 18px}.scale{border-left:0;border-top:2px solid var(--ink)}.scale caption{border:0;padding:16px 14px}.scale th,.scale td{padding:8px 4px 8px 12px;font-size:18px}.scale tbody th{font-size:28px}
+.mwtop{padding:26px 18px}.mwtop h1{margin-bottom:16px}
+.machines,.machines tbody,.machines tr,.machines td,.machines th,.machines caption{display:block}.machines thead{display:none}.machines caption{padding:14px 18px}.machines .ph{width:auto}.machines .ph img,.machines tbody tr:last-child .ph img{height:240px}.machines tbody th{width:auto;padding:16px 18px 8px;font-size:46px}.machines td{border:0;padding:4px 18px 10px}.machines td.ph{padding:0}
+.floors .one img,.two img{height:250px}.floors .say{padding:26px 18px}.two figcaption{padding:8px 18px 14px}
+.tops{padding:28px 18px}.tops figure{margin-top:24px}
+.people tbody{display:block}.people tr{padding:18px;border-left:0!important}.people caption{padding:22px 18px 14px}
+.faq{columns:1;padding:26px 18px 6px}.endpic{display:block}.endpic p{padding:14px 18px 22px;max-width:none;font-size:32px}.endpic img{width:100%}
+.vis>div{padding:26px 18px}.where th{width:104px;padding-right:10px}.where td{font-size:18px;padding-right:0;overflow-wrap:anywhere}.bigtel{font-size:42px;white-space:nowrap}form{border-left:0;padding:28px 18px}
+}

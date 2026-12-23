@@ -1,0 +1,166 @@
+@font-face{font-family:'Ysabeau Office';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ysabeau-office-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Ysabeau Office';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ysabeau-office-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Ysabeau Office';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ysabeau-office-latin-700-normal.woff2) format('woff2')}
+:root{--yarn:#F0BD95;--ink:#1C2B4B;--madder:#8A2415;--wool:#EAE8E1;--line:#B97F58}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--yarn);color:var(--ink);font:400 20px/1.5 "Ysabeau Office",Candara,sans-serif;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,figure,ol,ul,dl,dd,fieldset{margin:0;padding:0;border:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--madder)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* the runner lies along the left side of every page */
+.floor{display:grid;grid-template-columns:250px minmax(0,1fr)}
+.edge{position:sticky;top:0;height:100vh;margin-left:24px;background:url(img/runner.webp) center top/208px auto no-repeat;width:208px}
+.room{padding:0 64px 0 38px;max-width:1240px;min-width:0}
+header{padding:22px 0 0}
+.name{display:block;font-weight:700;font-size:33px;line-height:1.1;text-decoration:none}
+.where{margin-top:5px}
+.where a{white-space:nowrap;font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:8px;border-bottom:2px solid var(--ink)}
+nav a{padding:11px 0;min-height:44px;text-decoration:none;font-weight:600}
+nav a:hover{text-decoration:underline}
+nav a[aria-current]{color:var(--madder);font-weight:700;box-shadow:inset 0 -5px var(--madder)}
+
+h1{font-size:45px;line-height:1.08;font-weight:700;letter-spacing:-.01em;padding:38px 0 0;max-width:19em;text-wrap:balance}
+h2{font-size:32px;line-height:1.15;font-weight:700}
+.lead{font-size:23px;line-height:1.45;max-width:39em;margin-top:18px}
+.wide{max-width:44em}
+.tiny{font-size:17px;line-height:1.4}
+
+/* home */
+.home h1{font-size:25px;line-height:1.35;font-weight:400;letter-spacing:0;max-width:36em;padding:22px 0 10px}
+.wrongs details{border-bottom:1px solid var(--line)}
+.wrongs summary{list-style:none;cursor:pointer;font-size:50px;line-height:1.1;font-weight:600;letter-spacing:-.015em;padding:11px 0 13px;display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+
+.wrongs summary span{text-wrap:balance}
+.wrongs small{font-size:20px;font-weight:400;letter-spacing:0;white-space:nowrap}
+.wrongs summary::-webkit-details-marker{display:none}
+.wrongs summary:hover{color:var(--madder)}
+.wrongs details[open] summary{color:var(--madder);font-weight:700}
+.wrongs details[open]{border-bottom:0}
+.ans{background:var(--wool);padding:30px 34px 32px;margin:2px 0 26px}
+.ans.has{display:grid;grid-template-columns:auto minmax(300px,1fr);gap:34px;align-items:start}
+.pics{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;max-width:622px}
+figure{width:var(--w,auto);max-width:100%}
+figcaption{font-size:17px;line-height:1.35;padding-top:6px}
+.say>p{max-width:36em}
+.say dl{margin:18px 0;display:grid;grid-template-columns:100px 1fr;gap:9px 14px;max-width:37em}
+.say dt{font-weight:700}
+.next{padding:44px 0 0;display:grid;grid-template-columns:1fr 1.5fr;gap:50px;font-size:23px;line-height:1.4}
+.forsale{display:block;margin:60px -64px 0 0;text-decoration:none}
+.forsale span{display:block;padding:14px 64px 0 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;max-width:46em}
+.forsale img{width:100%}
+
+/* wash */
+.calc{background:var(--wool);margin:26px 0 0;padding:30px 34px 32px;display:grid;grid-template-columns:1fr 1.1fr;gap:26px 48px}
+.calc>div:first-child{grid-column:1}
+.calc fieldset:nth-of-type(1){grid-column:1;grid-row:2}
+.calc fieldset:nth-of-type(2){grid-column:2;grid-row:1/3}
+.calc label,legend{font-size:20px}
+.calc>div>label,legend{font-weight:700;display:block;padding:0 0 8px}
+.calc fieldset label{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;min-height:44px;padding:5px 0;cursor:pointer;line-height:1.25}
+.calc input{width:24px;height:24px;margin:0;accent-color:var(--madder)}
+select{width:100%;font:600 23px/1.2 "Ysabeau Office",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:0;padding:12px 10px;min-height:52px}
+.sum{grid-column:1/-1;border-top:2px solid var(--ink);padding-top:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 28px;align-items:center}
+.sum output{font-size:76px;line-height:1;font-weight:700;color:var(--madder);grid-row:1/3}
+.sum p{align-self:end}.sum .tiny{align-self:start}
+.wash main>h2,.sale main>h2{margin:62px 0 14px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 18px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.3}
+thead th{vertical-align:bottom;border-bottom:2px solid var(--ink);font-size:18px;min-width:118px}
+tbody th{font-weight:600}
+.tbl+.wide{margin-top:18px}
+.treats{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+h3{font-size:23px;color:var(--madder);line-height:1.2;padding-bottom:4px}
+.treats dt{font-weight:700;margin-top:14px}
+.steps{padding-left:26px;max-width:44em}
+.steps li{padding:0 0 11px 6px}
+.steps li::marker{font-weight:700;color:var(--madder)}
+.glue{display:grid;grid-template-columns:auto 1fr;gap:42px;align-items:center;margin:62px 0 0}
+.glue h2{margin-bottom:12px}.glue p+p{margin-top:12px}
+
+/* repair */
+.reprow{display:grid;grid-template-columns:1.35fr 1fr;gap:62px;margin-top:30px}
+.feet caption{text-align:left;font-weight:700;font-size:23px;color:var(--madder);padding-bottom:6px}
+.feet td{white-space:nowrap;font-weight:700;text-align:right;padding-right:0}
+.feet th{font-weight:400}
+.hour{background:var(--ink);color:#fff;padding:30px 32px 34px;align-self:start}
+.hour h2+p{margin-top:8px}.hour p+h2{margin-top:28px}.hour p+p{margin-top:12px}
+.ba{margin:68px 0 6px}
+.case{display:grid;grid-template-columns:270px auto auto 1fr;gap:18px;align-items:start;padding:20px 0 24px;border-bottom:1px solid var(--line)}
+.case p{padding-right:14px;line-height:1.4}
+
+/* pads */
+.twopads{display:grid;grid-template-columns:1fr 1.25fr;gap:0;margin:38px 0 34px}
+.twopads>div{padding:0 44px 0 0}
+.twopads>div+div{background:var(--wool);padding:30px 34px 34px}
+.twopads>div:first-child{padding-top:30px}
+.twopads p{margin-top:12px}.twopads table{margin:20px 0 6px}
+.twopads .big{font-size:30px;font-weight:700;color:var(--madder);margin-top:2px;line-height:1.2}
+
+/* rugs, all at one scale */
+.scale{margin-top:22px;font-weight:700}
+.rack{--ft:52px;display:flex;flex-wrap:wrap;gap:36px 30px;align-items:flex-end;margin:20px -40px 34px 0}
+.rack figure{width:calc(var(--f)*var(--ft))}
+.rack figcaption{min-width:128px}
+.rack b{display:block}
+.types{columns:2;column-gap:52px}
+.types div{break-inside:avoid;padding:11px 0 12px;border-top:1px solid var(--line)}
+.types dt{font-weight:700}
+
+/* visit */
+.door{display:grid;grid-template-columns:minmax(0,520px) 1fr;gap:46px;margin-top:30px;align-items:start}
+.door ol{padding-left:24px}.door li{padding:0 0 12px 6px}.door li::marker{font-weight:700;color:var(--madder)}
+.door p{margin-top:12px}
+.store{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:64px;align-items:start}
+.store p,.store ul{margin-top:10px}.store ul{padding-left:20px}.store h2:not(:first-child){margin-top:36px}
+form[data-to]{background:var(--wool);padding:30px 34px 32px}
+form[data-to] label{display:block;font-weight:700;margin-top:16px}
+form[data-to] input,textarea{display:block;width:100%;margin-top:6px;font:400 20px/1.35 "Ysabeau Office",sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:0;padding:10px 12px;min-height:48px}
+button{font:700 21px/1 "Ysabeau Office",sans-serif;background:var(--madder);color:#fff;border:0;padding:16px 26px;margin-top:22px;cursor:pointer;min-height:50px}
+button:hover{background:var(--ink)}
+
+footer{margin-top:76px;border-top:2px solid var(--ink);padding:22px 0 46px;display:grid;gap:8px}
+footer a{display:inline-block;padding:6px 22px 6px 0}
+
+@media(max-width:1180px){
+.floor{grid-template-columns:150px minmax(0,1fr)}.edge{margin-left:0;width:130px;background-size:130px auto}
+.room{padding:0 36px 0 10px}.forsale{margin-right:-36px}
+.wrongs summary{font-size:40px}
+.ans.has{display:block}.pics{margin-bottom:22px}
+.reprow,.store,.twopads,.door{grid-template-columns:minmax(0,1fr);gap:36px}
+.twopads>div:first-child{padding:0}
+.case{grid-template-columns:minmax(0,auto) minmax(0,auto) 1fr}.case p{grid-column:1/-1}
+.glue{grid-template-columns:minmax(0,1fr);gap:22px}
+.rack{--ft:44px;margin-right:0}
+}
+@media(max-width:700px){
+body{font-size:19px}
+.floor{display:block}.edge{position:static;height:74px;width:auto;background:url(img/runner-flat.webp) center/auto 100% repeat-x}
+.room{padding:0 20px}
+header{padding-top:16px}.name{font-size:29px}.where{font-size:18px;line-height:1.4}
+nav{gap:0 20px}nav a{padding:9px 0}
+h1{font-size:33px;padding-top:26px}.home h1{font-size:20px;padding:16px 0 4px}
+h2{font-size:28px}.lead{font-size:20px}
+.wrongs summary{font-size:31px;padding:11px 0 12px;display:block}.wrongs small{display:block;font-size:18px;margin-top:3px}
+.ans{margin:0 -20px 20px;padding:22px 20px 24px}
+.pics{gap:14px}.pics figure{width:min(var(--w),calc(50% - 7px))}.pics figure:only-child{width:var(--w)}
+.say dl{display:block}.say dd{margin:0 0 12px}
+.next{display:block;font-size:20px;padding-top:30px}.next p+p{margin-top:14px}
+.forsale{margin:36px -20px 0}.forsale span{padding:12px 20px 0}
+.calc{display:block;margin:20px -20px 0;padding:24px 20px}.calc fieldset{margin-top:22px}
+.sum{display:block;margin-top:20px}.sum .tiny{margin-top:8px}
+.tbl{margin-right:-20px}.tbl th,.tbl td{padding-right:16px}.tbl tbody th{white-space:nowrap}
+.treats{display:block}.treats>div+div{margin-top:36px}
+.types{columns:1}
+.case{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.case figure{width:100%}.case img{width:100%;max-width:var(--w)}
+.hour{margin:0 -20px;padding:28px 20px 30px}
+.twopads>div+div{margin:0 -20px;padding:26px 20px 28px}
+.rack{--ft:27px;gap:26px 18px}.rack figcaption{min-width:112px}
+form[data-to]{margin:0 -20px;padding:26px 20px 28px}
+footer a{padding:9px 20px 9px 0}
+}
