@@ -1,46 +1,37 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prices and reserved spots, Skyview Drive-In, Belleville</title><meta name="description" content="Adults $13, one child 12 and under free with each paying adult, extra kids $3. Reserve a spot on Friday or Saturday for $10."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script><script src="night.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prices and reserved spots, Skyview Drive-In, Belleville</title><meta name="description" content="Adults $13, one child 12 and under free with each paying adult, extra kids $3. Reserve a spot on Friday or Saturday for $10."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script><script src="night.js" defer></script><script src="live.js" defer></script></head>
 <body class="prices">
-<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#232B5E;color:#fff">Design concept for Skyview Drive-In. This is not their official website, which is <a style="color:inherit" href="https://skyview-drive-in.com">skyview-drive-in.com</a>.</div>
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0A0C1F;color:#cfd3ee">Design concept for Skyview Drive-In. This is not their official website, which is <a style="color:inherit" href="https://skyview-drive-in.com">skyview-drive-in.com</a>.</div>
 <header>
 <a class="sign" href="index.html"><img src="img/sign.webp" width="1042" height="394" alt="Skyview Drive-In, home"></a>
-<nav aria-label="Pages">
-<a href="whats-playing.html">What’s playing</a>
-<a href="prices.html" aria-current="page">Prices<span> and reserved spots</span></a>
-<a href="first-time.html">First time here</a>
-<a href="history.html">Since 1949</a>
-<a href="find-us.html">Find us</a>
-</nav>
+<nav aria-label="Pages"><a href="whats-playing.html">What’s playing</a><a href="prices.html" aria-current="page">Prices</a><a href="first-time.html">First time here</a><a href="history.html">Since 1949</a><a href="find-us.html">Find us</a></nav>
 </header>
 <main>
 
-<section class="marquee"><div class="board"><h1>Adults $13. Kids are free or $3.</h1></div></section>
-<div class="pp">
-<section class="p1"><h2>At the box office</h2>
-<table><tr><th scope="row">Adults</th><td>$13</td></tr><tr><th scope="row">One child, 12 and under, with each paying adult</th><td>Free</td></tr><tr><th scope="row">Each additional child</th><td>$3</td></tr></table>
-<p>That’s for both movies on your screen. The free child is the only discount we have, so there’s no military, student or senior price.</p>
-<p><b>The box office is cash only.</b> The concession stand takes debit and credit cards.</p></section>
-<figure><img src="img/concession-stand.webp" width="673" height="630" alt="The long blue concession stand across the lot, with rows of white poles and a few orange ones"></figure>
-<section class="p2"><h2>Reserve a spot for $10</h2>
+<section class="tt"><h1>Adults $13. Kids are free or $3.</h1></section>
+<section class="calc" id="calc">
+<div class="who"><h2>Who’s coming?</h2>
+<div class="stp"><span>Adults</span><button type="button" data-k="a" data-d="-1" aria-label="One adult fewer">−</button><output id="na">2</output><button type="button" data-k="a" data-d="1" aria-label="One adult more">+</button></div>
+<div class="stp"><span>Kids, 12 and under</span><button type="button" data-k="c" data-d="-1" aria-label="One kid fewer">−</button><output id="nc">3</output><button type="button" data-k="c" data-d="1" aria-label="One kid more">+</button></div>
+</div>
+<div class="tix"><p class="t1">Skyview Drive-In<span>Admits <b id="nt">5</b></span></p><p class="sum" id="sum" aria-live="polite">$29</p><p class="t2" id="how">2 adults at $13. 2 kids free, 1 kid at $3.</p><p class="t3">Good for both movies on your screen. Cash only.</p></div>
+</section>
+<section class="trio"><div><b>$13</b><p>Each adult. There’s no military, student or senior price.</p></div><div><b>Free</b><p>One child, 12 or under, with each paying adult.</p></div><div><b>$3</b><p>Each additional child.</p></div></section>
+<section class="res"><div><h2>Reserve a spot for $10</h2>
 <p>On Friday and Saturday nights we hold up to five spots at each screen, sometimes more. Wait until the week’s movies are posted, then write to us with the night, the movie, and what you drive. All three have to be in the email or we send it back.</p>
 <p>We’ll answer with a confirmation that says which spot is yours. <b>Print it and bring it to the box office</b>, where you pay for your tickets and the $10. There will be a traffic cone in your spot and an attendant to help you find it. Come at least 15 minutes before the movie starts.</p>
-<form id="spot">
-<label>Which night?<input name="night" type="date" required></label>
-<label>Which movie?<input name="movie" required></label>
-<label>Year, make and model of your vehicle<input name="car" placeholder="2019 Honda Odyssey" required></label>
-<label>Your name<input name="name" autocomplete="name" required></label>
-<button>Write the email</button>
-<p>This opens in your email app. Nothing goes out until you send it.</p>
-<p class="off" data-off>We’re closed for the season, so there’s nothing to reserve right now.</p>
-</form></section>
-</div>
+<p>The box office is cash only. The concession stand takes debit and credit cards.</p></div>
+<form id="spot"><p class="off" data-off>We’re closed for the season, so there’s nothing to reserve right now.</p>
+<label>Which night?<input name="night" type="date" required></label><label>Which movie?<input name="movie" required></label><label>Year, make and model of your vehicle<input name="car" placeholder="2019 Honda Odyssey" required></label><label>Your name<input name="name" autocomplete="name" required></label>
+<button class="btn">Write the email</button><p>This opens in your email app. Nothing goes out until you send it.</p></form></section>
 
 </main>
 <footer>
-<p><b>Skyview Drive-In</b><br>5700 North Belt West<br>Belleville, Illinois 62226</p>
+<img src="img/sign.webp" width="1042" height="394" alt="" loading="lazy">
+<p>5700 North Belt West<br>Belleville, Illinois 62226</p>
 <p><a href="tel:+16182334400">(618) 233-4400</a><br><a href="mailto:Feedback@skyview-drive-in.com">Feedback@skyview-drive-in.com</a></p>
-<p>Follow us on <a href="https://www.facebook.com/SkyviewDriveInTheater">Facebook</a> for movie updates.<br>The box office takes cash only.</p>
+<p><a href="https://www.facebook.com/SkyviewDriveInTheater">Movie updates on Facebook</a><br>Box office is cash only</p>
 </footer>
 </body>
 </html>
