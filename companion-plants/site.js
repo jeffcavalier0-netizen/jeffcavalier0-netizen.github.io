@@ -1,59 +1,54 @@
-// Companion Plants: point at a line and the pot label fills in. The list is kept in this browser and becomes an email.
-var U={A:"aromatic",B:"butterflies",C:"culinary",D:"dye",E:"everlasting",H:"honey",L:"ceremonial",M:"medicinal",N:"native",O:"ornamental",R:"repellent"};
-var mem={};try{mem=JSON.parse(localStorage.getItem("cplist")||"{}")}catch(e){}
-if(location.hash.indexOf("#list=")==0)try{mem=JSON.parse(decodeURIComponent(location.hash.slice(6)))}catch(e){}
-function get(){return mem}
-function put(o){mem=o;try{localStorage.setItem("cplist",JSON.stringify(o))}catch(e){}}
-// the list travels in the link too, for browsers that keep no storage
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(a&&/^(order|index)\.html/.test(a.getAttribute("href"))&&Object.keys(mem).length)a.setAttribute("href",a.getAttribute("href").split("#")[0]+"#list="+encodeURIComponent(JSON.stringify(mem)))},true);
-function $(i){return document.getElementById(i)}
-function money(n){return "$"+n.toFixed(2)}
-var listPage=$("d");
-if(listPage){
- var D=JSON.parse(listPage.textContent),card=$("card"),slot=$("home-slot"),cur="1442",btns=[].slice.call(document.querySelectorAll("[data-id]"));
- var narrow=matchMedia("(max-width:760px)");
- function strip(){var o=get(),n=0,t=0;for(var k in o){n+=o[k].q;t+=o[k].q*o[k].p}
-  $("strip").hidden=!n;$("strip").firstElementChild.textContent=n+(n==1?" item":" items")+" on your list, "+money(t)+".";document.body.style.paddingBottom=n?"60px":""}
- function show(id,open){var d=D[id],b=btns.find(function(x){return x.dataset.id==id});cur=id;
-  btns.forEach(function(x){x.setAttribute("aria-pressed",x==b)});
-  var sec=b.closest(".grp"),im=d.i,own=!!im;
-  if(!im){var f=sec.querySelector("li img");im=f?f.getAttribute("src"):"img/caraway-thyme.webp"}else im="img/"+im+".webp";
-  var from=own?b:(sec.querySelector("li img")||{closest:function(){return null}}).closest("button"),who=from?D[from.dataset.id].n:"Caraway thyme, labeled and ready to go";
-  who=who.replace(/, 5 bulbs.*/,"").replace(/, quart pot/,"");
-  $("c-img").src=im;$("c-img").alt=who;$("c-cap").textContent=own?who:"No photo of this one yet. Shown: "+who.charAt(0).toLowerCase()+who.slice(1);
-  $("c-name").textContent=d.n;$("c-lat").textContent=d.l;
-  $("c-code").textContent=d.f?[d.f[0],d.f[1]+(d.f[2]?" zones "+d.f[2]:""),d.f[4],d.f[3],d.f[5]].join("\u00a0\u00a0 "):"";
-  $("c-note").textContent=d.f?d.f[6]:"";
-  $("c-price").textContent=money(d.p);$("c-stock").textContent=d.s?(d.k=="seed"?"a packet, in stock":"in stock"):"out of stock just now";
-  $("c-add").hidden=!d.s;$("c-link").textContent=d.s?"Buy in the store":"See it in the store";
-  $("c-link").href="https://companionplants.com/catalog/product_info.php?products_id="+id;
-  label();
-  if(narrow.matches&&open){var li=b.parentNode;li.appendChild(card);var r=b.getBoundingClientRect();if(r.top<0)b.scrollIntoView()}
- }
- function label(){var o=get()[cur];$("c-add").textContent=o?"On my list: "+o.q+". Add one more":"Add to my list"}
- btns.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.id,true)});
-  b.addEventListener("mouseenter",function(){if(!narrow.matches&&matchMedia("(hover:hover)").matches)show(b.dataset.id)});
-  b.addEventListener("focus",function(){if(!narrow.matches)show(b.dataset.id)})});
- $("c-add").addEventListener("click",function(){var o=get(),d=D[cur];o[cur]=o[cur]||{n:d.n,l:d.l,p:d.p,k:d.k,q:0};o[cur].q++;put(o);label();strip()});
- narrow.addEventListener("change",function(){slot.appendChild(card)});
- show("1442");strip();
-}
-if($("slip")){
- function draw(){var o=get(),t=$("rows"),ks=Object.keys(o),pots=0,seeds=0,sum=0;t.innerHTML="";
-  ks.forEach(function(k){var x=o[k],r=t.insertRow();x.k=="seed"?seeds+=x.q:pots+=x.q;sum+=x.q*x.p;
-   var c=r.insertCell();c.textContent=x.n;var q=r.insertCell(),i=document.createElement("input");i.type="number";i.min=1;i.value=x.q;i.setAttribute("aria-label","How many "+x.n);
-   i.onchange=function(){o[k].q=Math.max(1,parseInt(i.value)||1);put(o);draw()};q.appendChild(i);
-   r.insertCell().textContent=money(x.q*x.p);
-   var b=document.createElement("button");b.className="rm";b.type="button";b.textContent="Remove";b.setAttribute("aria-label","Remove "+x.n);b.onclick=function(){delete o[k];put(o);draw()};r.insertCell().appendChild(b)});
-  $("none").hidden=!!ks.length;$("full").hidden=!ks.length;
-  var z=$("zone").value,ps=pots?(z=="e"?12+.5*pots:z=="w"?14+.5*pots:20+pots):0,ss=seeds?(seeds<6?5:seeds<21?6:7):0;
-  $("sub").textContent=money(sum);$("shp").textContent=money(ps+ss);$("all").textContent=money(sum+ps+ss);
-  $("shpn").textContent=[pots?pots+(pots==1?" plant ":" plants ")+money(ps):"",seeds?seeds+(seeds==1?" packet ":" packets ")+money(ss):""].filter(Boolean).join(", ");
- }
- $("zone").onchange=draw;draw();
- $("slip").addEventListener("submit",function(e){e.preventDefault();var o=get(),L=["Hello, I would like to order:",""];
-  for(var k in o)L.push(o[k].q+" x "+o[k].n+" ("+o[k].l+") "+money(o[k].p)+" each");
-  L.push("","Plants and seeds "+$("sub").textContent+", shipping about "+$("shp").textContent+", total "+$("all").textContent,"Ship to: "+$("zone").selectedOptions[0].text,"Preferred shipping date: "+($("when").value||"any"),"If something is out: "+$("subst").value,"","Name: "+$("who").value,"Street address: "+$("addr").value);
-  location.href="mailto:sales@companionplants.com?subject="+encodeURIComponent("Plant order")+"&body="+encodeURIComponent(L.join("\n"))});
-}
-if($("ask"))$("ask").addEventListener("submit",function(e){e.preventDefault();location.href="mailto:sales@companionplants.com?subject="+encodeURIComponent("Question from "+$("n").value)+"&body="+encodeURIComponent($("m").value+"\n\n"+$("n").value)});
+(function(){
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches,$=function(i){return document.getElementById(i)},all=function(q,e){return[].slice.call((e||document).querySelectorAll(q))},money=function(n){return'$'+n.toFixed(2)},mail=function(s,b){location.href='mailto:sales@companionplants.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b)};
+var D={};CP.forEach(function(g){g[1].forEach(function(p){D[p[0]]=p})});
+/* the list, kept in this browser */
+var mem={};try{mem=JSON.parse(localStorage.getItem('cplist')||'{}')}catch(e){}
+function put(){try{localStorage.setItem('cplist',JSON.stringify(mem))}catch(e){}var n=0;for(var k in mem)n+=mem[k].q;$('bag').hidden=!n;$('bag').textContent=n}
+put();
+function add(id){var d=D[id];if(!d)return;mem[id]=mem[id]||{n:d[1],l:d[2],p:d[3],k:d[5],q:0};mem[id].q++;put()}
+document.addEventListener('click',function(e){var b=e.target.closest('button[data-id]');if(!b||!b.dataset.id)return;add(b.dataset.id);b.textContent=mem[b.dataset.id].q+' on my list';b.classList.add('in')});
+/* find a plant */
+var res=$('res');
+if(res){var cat=6,q=$('q'),fs=$('fs'),cats=$('cats'),row=function(p){var f=p[7],o=mem[p[0]];return'<li'+(p[4]?'':' class="out"')+(p[6]?' data-im="'+p[6]+'"':'')+'><details'+(f?'':' class="nof"')+'><summary><span class="rn">'+p[1]+'</span> <i>'+p[2]+'</i></summary><div class="rx">'+(f?'<p>'+f[6]+'</p><p class="rk">'+[f[0],f[1]+(f[2]?' zones '+f[2]:''),f[4],f[3],f[5]].join('&nbsp;&nbsp; ')+'</p>':'')+'<a href="https://companionplants.com/catalog/product_info.php?products_id='+p[0]+'">See it in the store</a></div></details><b>'+money(p[3])+'</b>'+(p[4]?'<button type="button" data-id="'+p[0]+'"'+(o?' class="in"':'')+' aria-label="Add '+p[1].replace(/"/g,'')+'">'+(o?o.q+' on my list':'Add')+'</button>':'<span class="ou">Out now</span>')+'</li>'};
+ CP.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.textContent=g[0];b.setAttribute('aria-pressed',i===cat);b.onclick=function(){cat=i;q.value='';show()};cats.append(b)});
+ var show=function(){var v=q.value.trim().toLowerCase(),L=[],w=v.split(/\s+/);if(v)CP.forEach(function(g){g[1].forEach(function(p){var s=(p[1]+' '+p[2]+' '+g[0]).toLowerCase();if(w.every(function(x){return s.indexOf(x)>-1}))L.push(p)})});else L=CP[cat][1];if(fs.checked)L=L.filter(function(p){return p[4]});
+  all('button',cats).forEach(function(b,i){b.setAttribute('aria-pressed',!v&&i===cat)});$('fc').textContent=L.length?(L.length===1?'1 plant or packet':L.length+(v?' that match':(CP[cat][0]==='Seed packets'?' packets. Most hold 100 to 200 seeds, basil 150 to 300.':' in this group'))):'Nothing by that name here. It may still be in the full store.';res.innerHTML=L.map(row).join('')};
+ q.addEventListener('input',show);fs.addEventListener('change',show);show();
+ var pv=document.createElement('img');pv.className='pv';pv.alt='';pv.src='img/saffron.webp';pv.dataset.i='saffron';pv.width=300;pv.height=225;document.body.append(pv);
+ res.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var l=e.target.closest('li'),i=l&&l.dataset.im;if(i){if(pv.dataset.i!==i){pv.src='img/'+i+'.webp';pv.dataset.i=i}pv.style.transform='translate('+Math.min(innerWidth-330,e.clientX+26)+'px,'+Math.max(10,Math.min(innerHeight-240,e.clientY-110))+'px) rotate(2deg)';pv.classList.add('on')}else pv.classList.remove('on')});res.addEventListener('pointerleave',function(){pv.classList.remove('on')})}
+/* what lives through your winter */
+var zg=$('zg');
+if(zg){var ZP=BED.p.filter(function(p){return p.id}).map(function(p){var d=D[p.id],f=d[7],z=/(\d+) to (\d+)/.exec(f[2]);return{i:p.i,id:p.id,n:d[1].replace(/, .*/,''),a:z?+z[1]:99,b:z?+z[2]:99,t:f[1]==='TP'}});
+ zg.innerHTML=ZP.map(function(p){return'<a href="plants.html#'+p.i+'"><img src="img/'+p.i+'.webp" alt="" width="638" height="478" loading="lazy"><span><b>'+p.n+'</b><i></i></span></a>'}).join('');
+ var zf=function(){var z=+$('zn').value,n=0;all('a',zg).forEach(function(a,i){var p=ZP[i],ok=z>=p.a&&z<=p.b;if(ok)n++;a.classList.toggle('no',!ok);a.querySelector('i').textContent=ok?'Stays outside':p.t?'Bring it in':z<p.a?'Too cold for it':'Too warm for it'});$('zb').textContent=z;$('zs').textContent=n+' of these 13 can stay outside all year'};$('zn').oninput=zf;zf()}
+/* open today? */
+function openText(){var p={};new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',month:'numeric',day:'numeric',hour:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});var m=+p.month,d=+p.day,h=+p.hour%24,w=p.weekday,on=/Thu|Fri|Sat/.test(w),aug=m===8&&d<15;
+ if(m<3||m>10)return'Closed for the winter, except by appointment. Regular hours start again in March.';if(aug)return'Closed August 1 to 14.';if(on&&h>=10&&h<16)return'Open right now, until 4.';if(on&&h<10)return'Open today, 10 to 4.';return'Closed right now. Open Thursday to Saturday, 10 to 4.'}
+if($('opn'))$('opn').textContent=openText();if($('now'))$('now').textContent=openText();
+/* roots */
+var rc=$('rc');
+if(rc){var RB=all('[data-r]',rc),EB=all('[data-e]',rc),pc=10,rf=function(){var n=+$('rq').value,S=RB.filter(function(b){return b.getAttribute('aria-pressed')==='true'}),lo=0,hi=0;S.forEach(function(b){lo+=n*(b.dataset.r==='Ginseng'?3:2);hi+=n*4});$('rqv').textContent=n;$('rm').hidden=!S.length;
+  $('rt').textContent=S.length?'$'+lo+' to $'+hi:'Pick a root';$('rtn').textContent=S.length?S.length*n+' roots, plus '+pc+' percent for shipping. The more you buy, the closer to the low number.':'Everything is $2.00 to $4.00 a root, except ginseng at $3.00 to $4.00.';
+  $('rqn').textContent=n<7?'Three of a kind is the smallest order. The price drops at 7 and again at 50.':n<50?'You’re past 7, so the price per root has dropped once. It drops again at 50.':'You’re past 50, so the price per root is at its lowest.'};
+ RB.forEach(function(b){b.setAttribute('aria-pressed',false);b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');rf()}});EB.forEach(function(b){b.onclick=function(){pc=+b.dataset.e;EB.forEach(function(x){x.setAttribute('aria-pressed',x===b)});rf()}});$('rq').oninput=rf;
+ $('rm').onclick=function(){var n=$('rq').value;mail('Bareroot order','Hello, I would like these dormant roots:\n\n'+RB.filter(function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return n+' x '+b.dataset.r}).join('\n')+'\n\nShipping '+(pc===10?'east':'west')+' of the Mississippi.\n')};
+ RB[5].setAttribute('aria-pressed',true);rf();
+ var M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),mo=new Date().getMonth();$('yr').innerHTML=M.map(function(m,i){return'<span class="'+(((i>0&&i<5)||(i>7&&i<11))?'on':'')+(i===mo?' td':'')+'"><b>'+m+'</b></span>'}).join('')}
+/* read a label */
+var dec=$('dec');
+if(dec){var LP=[];CP.forEach(function(g){g[1].forEach(function(p){if(p[7]&&p[5]==='pot')LP.push(p)})});var ci=0,LF={A:'Annual, one season',B:'Biennial, flowers in its second and last year',HP:'Hardy perennial. We are between zones 5 and 6',TP:'Tender perennial, will not take a freeze'},LI={FS:'Full sun, at least 4 or 5 hours a day',PS:'Part shade most of the day',Sh:'Full shade, like deep woods'},US={A:'Aromatic, for sachets and potpourri',B:'Brings butterflies',C:'Culinary, or a tea',D:'Dye',E:'Everlasting, for wreaths and drying',H:'Honey plant, brings bees',L:'Traditional ceremonial use',M:'Medicinal, believed or known',N:'Native to the eastern U.S.',O:'Ornamental',R:'Repels insects or other pests'};
+ var lab=function(){var p=LP[ci],f=p[7],T=[[f[0],'Our code for this plant.']];f[1].split(' to ').forEach(function(x){T.push([x,LF[x]])});if(f[2])T.push(['zones '+f[2],'The hardiness zones it lives in.']);T.push([f[4],'How tall it gets.']);f[3].split(' to ').forEach(function(x){T.push([x,LI[x]])});f[5].split(' ').forEach(function(x){T.push([x,US[x]])});
+  $('ln').textContent=p[1];$('ll').textContent=p[2];$('lp').innerHTML='';T.forEach(function(t,i){var b=document.createElement('button');b.type='button';b.textContent=t[0];b.onclick=function(){all('button',$('lp')).forEach(function(x){x.setAttribute('aria-pressed',x===b)});$('lx').innerHTML='<b></b> <span></span>';$('lx').firstChild.textContent=t[0];$('lx').lastChild.textContent=t[1]};$('lp').append(b);if(i===1)b.onclick()});var l=dec.querySelector('.labi');l.classList.remove('up');void l.offsetWidth;l.classList.add('up')};$('dn').onclick=function(){ci=(ci+1)%LP.length;lab()};lab()}
+/* the drive */
+var drv=$('drv');
+if(drv){var rt=$('rt1'),ln=rt.getTotalLength(),car=$('car'),LS=all('li',$('ds')),BK=[0,.09,.28,.56,.79,.95],hand=false,df=function(v){var p=rt.getPointAtLength(ln*v),k=0;car.setAttribute('cx',p.x);car.setAttribute('cy',p.y);rt.style.strokeDasharray=ln;rt.style.strokeDashoffset=ln*(1-v);BK.forEach(function(b,i){if(v>=b)k=i});LS.forEach(function(l,i){l.classList.toggle('on',i===k)})};
+ $('dr').oninput=function(){hand=true;df(+this.value/100)};df(0);LS.forEach(function(l,i){l.addEventListener('click',function(){hand=true;$('dr').value=BK[i]*100+2;df(BK[i]+.02)})});
+ if(!calm)new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();var t0=performance.now();(function s(n){if(hand)return;var t=Math.min(1,(n-t0)/14000);$('dr').value=t*100;df(t);if(t<1)requestAnimationFrame(s)})(t0)},{threshold:.35}).observe(drv)}
+/* the order */
+if($('slip')){var draw=function(){var ks=Object.keys(mem),pots=0,seeds=0,sum=0,R=$('rows');R.innerHTML='';ks.forEach(function(k){var x=mem[k],li=document.createElement('li');x.k==='seed'?seeds+=x.q:pots+=x.q;sum+=x.q*x.p;li.innerHTML='<span class="on1"></span><i></i><span class="qq"><button type="button">−</button><output></output><button type="button">+</button></span><b></b>';li.children[0].textContent=x.n;li.children[1].textContent=x.l;var B=all('button',li);li.querySelector('output').textContent=x.q;li.lastChild.textContent=money(x.q*x.p);B[0].setAttribute('aria-label','One less '+x.n);B[1].setAttribute('aria-label','One more '+x.n);B[0].onclick=function(){x.q--;if(!x.q)delete mem[k];put();draw()};B[1].onclick=function(){x.q++;put();draw()};R.append(li)});
+  $('none').hidden=!!ks.length;$('full').hidden=!ks.length;var z=$('zone').value,ps=pots?(z==='e'?12+.5*pots:z==='w'?14+.5*pots:20+pots):0,ss=seeds?(seeds<6?5:seeds<21?6:7):0;
+  $('sub').textContent=money(sum);$('shp').textContent=money(ps+ss);$('all').textContent=money(sum+ps+ss);$('shpn').textContent=[pots?pots+(pots===1?' plant ':' plants ')+money(ps):'',seeds?seeds+(seeds===1?' packet ':' packets ')+money(ss):''].filter(Boolean).join(', ')};
+ $('zone').onchange=draw;draw();
+ $('slip').addEventListener('submit',function(e){e.preventDefault();var L=['Hello, I would like to order:',''];for(var k in mem)L.push(mem[k].q+' x '+mem[k].n+' ('+mem[k].l+') '+money(mem[k].p)+' each');L.push('','Plants and seeds '+$('sub').textContent+', shipping about '+$('shp').textContent+', total '+$('all').textContent,'Ship to: '+$('zone').selectedOptions[0].text,'Preferred shipping date: '+($('when').value||'any'),'If something is out: '+$('subst').value,'','Name: '+$('who').value,'Street address: '+$('addr').value);mail('Plant order',L.join('\n'))})}
+if($('ask'))$('ask').addEventListener('submit',function(e){e.preventDefault();mail('Question from '+$('n').value,$('m').value+'\n\n'+$('n').value)});
+})();
