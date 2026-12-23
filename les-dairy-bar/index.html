@@ -1,81 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les' Dairy Bar, soft serve in Meriden since 1952</title><meta name="description" content="A walk-up soft serve stand at 654 East Main Street in Meriden, Connecticut. Open every day March to October, noon to 9."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
-<body class="home">
-<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#15326E;color:#FBFCF7;font:15px/1.4 Asap,sans-serif">Design concept for Les' Dairy Bar. This is not their official website, which is <a style="color:inherit" href="https://www.lesdairybar.com">www.lesdairybar.com</a>.</div>
-
-<div class="roof"><img src="img/opening-sign.webp" width="1198" height="498" alt="The Dari-Delite sign on the roof of the stand on opening day in 1952"></div>
-<div class="book">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Les' Dairy Bar, soft serve in Meriden since 1952</title><meta name="description" content="A walk-up soft serve stand at 654 East Main Street in Meriden, Connecticut. Open every day March to October, noon to 9."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<body class="home"><div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#15326E;color:#FFF6E0">Design concept for Les' Dairy Bar. This is not their official website, which is <a style="color:inherit" href="https://www.lesdairybar.com">www.lesdairybar.com</a>.</div>
+<header><a class="who" href="index.html" aria-current="page">Les’ Dairy Bar</a>
+<nav aria-label="Pages"><a href="menu.html">Menu</a><a href="order.html">Your order</a><a href="family.html">Who runs it</a><a href="visit.html">Hours<span>&nbsp;and directions</span></a></nav></header>
 <main>
-<div class="name"><img src="img/logo.png" width="760" height="418" alt=""><h1>A soft serve stand on East Main Street in Meriden, open since 1952</h1></div>
-<div class="quick"><p>Closed for the winter. Open every day, March to October, noon to 9&nbsp;pm.</p><nav aria-label="Quick links"><a href="menu.html">The menu</a><a href="order.html">Write your order</a><a href="visit.html">Hours and directions</a><a href="tel:+18603989640">860-398-9640</a></nav></div>
-
-<section class="y52"><h2>1952</h2>
-<div><p>That’s our roof on opening day. Tony Fontanella and Ray Dubuc went in together on a Dari-Delite franchise, back when soft serve stands were the new thing. A painted board out front showed people what a hot fudge sundae was.</p></div>
-<figure class="print bd"><img src="img/sundae-board.webp" width="308" height="396" alt="Painted Dari-Delite board showing a hot fudge sundae in a paper cup"><figcaption>The board out front, opening day</figcaption></figure>
+<section class="stand" id="stand">
+<img class="still" src="img/still.webp" width="480" height="780" alt="A vanilla soft serve swirl in a cake cone">
+<canvas id="gl" aria-label="A soft serve cone being filled at the machine"></canvas>
+<img class="sign" id="sign" src="img/logo.png" width="760" height="418" alt="Les’ Dairy Bar, a Meriden tradition since 1952">
+<div class="wd"><h1>Real soft serve on East Main Street in Meriden, since 1952</h1><p class="st" data-status>Open every day, March to October, noon to 9 pm.</p></div>
+<div class="mach" id="mach"><svg viewBox="0 0 520 200" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="s1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#C9CFD2"/><stop offset=".45" stop-color="#F4F7F7"/><stop offset=".62" stop-color="#DDE3E5"/><stop offset="1" stop-color="#98A3A8"/></linearGradient><linearGradient id="s2" x1="0" x2="1"><stop offset="0" stop-color="#7F8A90"/><stop offset=".2" stop-color="#F6F9F9"/><stop offset=".45" stop-color="#C3CACD"/><stop offset=".78" stop-color="#EEF2F2"/><stop offset="1" stop-color="#7A858B"/></linearGradient></defs><rect x="-36" width="592" height="124" y="-14" rx="12" fill="url(#s1)"/><path d="M-30 100h580" stroke="#8C979C" stroke-width="5"/><path d="M-30 24h580" stroke="#fff" stroke-width="3" opacity=".8"/><path d="M168 112h184l-16 34H184z" fill="url(#s2)"/><path d="M196 146h128v26H196z" fill="url(#s2)"/><path d="M206 172h108l-8 28H214z" fill="url(#s2)"/><path d="M214 200l9-12 9 12 9-12 9 12 9-12 9 12 9-12 9 12 9-12 9 12 2 0-2-6H216z" fill="#5E6A70"/><circle cx="60" cy="56" r="9" fill="#8F9AA0"/><circle cx="60" cy="56" r="5" fill="#E8EDEE"/><circle cx="460" cy="56" r="9" fill="#8F9AA0"/><circle cx="460" cy="56" r="5" fill="#E8EDEE"/></svg>
+<button type="button" class="lever" id="lever" aria-pressed="false" aria-label="Hold the handle to pour"><svg viewBox="0 0 120 260" aria-hidden="true"><defs><linearGradient id="r1" x1="0" x2="1"><stop offset="0" stop-color="#6B757A"/><stop offset=".35" stop-color="#F7FAFA"/><stop offset="1" stop-color="#77828A"/></linearGradient><radialGradient id="k1" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#FF8A96"/><stop offset=".3" stop-color="#E0293F"/><stop offset="1" stop-color="#8E0D20"/></radialGradient></defs><rect x="50" y="0" width="20" height="150" rx="8" fill="url(#r1)"/><rect x="42" y="136" width="36" height="26" rx="6" fill="#56616A"/><rect x="32" y="154" width="56" height="102" rx="28" fill="url(#k1)"/><rect x="43" y="170" width="9" height="56" rx="4.5" fill="#fff" opacity=".5"/></svg></button></div>
+<div class="optc"><p id="say" role="status">Hold the handle down.</p>
+<div id="ice" class="ch seg" role="group" aria-label="Ice cream"><button type="button" aria-pressed="true">Vanilla</button><button type="button" aria-pressed="false">Chocolate</button><button type="button" aria-pressed="false">Twist</button></div>
+<p class="lb">Dip it, 30 cents</p><div id="dip" class="ch" role="group" aria-label="Dips"><button type="button" aria-pressed="false" data-v="Chocolate dip" style="--c:#4A2413">Chocolate</button><button type="button" aria-pressed="false" data-v="Cherry dip" style="--c:#C21D33">Cherry</button><button type="button" aria-pressed="false" data-v="Butterscotch dip" style="--c:#D98B2B">Butterscotch</button><button type="button" aria-pressed="false" data-v="Birthday cake dip" style="--c:#F3AFC4">Birthday cake</button><button type="button" aria-pressed="false" data-v="Toasted coconut dip" style="--c:#E2BE86">Toasted coconut</button></div>
+<p class="lb">Roll it, 30 cents</p><div id="bit" class="ch" role="group" aria-label="Shots and nuts"><button type="button" aria-pressed="false">Rainbow shots</button><button type="button" aria-pressed="false">Chocolate shots</button><button type="button" aria-pressed="false">Walnuts</button><button type="button" aria-pressed="false">Peanuts</button><button type="button" aria-pressed="false">Peanut brittle</button><button type="button" aria-pressed="false">Toasted almond</button><button type="button" aria-pressed="false">Coconut flakes</button><button type="button" aria-pressed="false">Graham cracker crumbs</button><button type="button" aria-pressed="false">Chocolate cookie crunch</button></div>
+<button type="button" class="btn" id="addc">Put it on my order</button></div>
 </section>
-
-<section class="ylater"><h2>A few years later</h2>
-<div><p>Les Anderson bought the stand and put his own name on it. We’ve heard that he gave the cone away when a kid forgot his nickel, that he sold Christmas trees in the parking lot, and that a good little league game ended with a walk down the block for ice cream.</p></div>
-</section>
-
-<section class="y76"><h2>1976</h2>
-<figure class="print hs"><img src="img/les-and-jim.webp" width="813" height="794" alt="Les Anderson in a striped shirt shaking hands with Jim Bowman in a white apron and paper hat"><figcaption>Les Anderson and Jim Bowman shake on it</figcaption></figure>
-<div><p>Rose and Albert DiGiandomenico bought it from there. Jim Bowman and his wife Margot ran it day to day.</p></div>
-<figure class="print jm"><img src="img/jim-1976.webp" width="650" height="797" alt="Jim Bowman in a paper hat, leaning on the counter and smiling"><figcaption>Jim Bowman, 1976</figcaption></figure>
-<figure class="print mj"><img src="img/margot-and-jim.webp" width="813" height="798" alt="Margot and Jim Bowman leaning out of the serving window with an empty cone, handwritten menus taped up all around them"><figcaption>Margot and Jim at the window. Look at the prices.</figcaption></figure>
-</section>
-
-<section class="y80"><h2>The 1980s</h2>
-<figure class="print ww"><img src="img/walk-up-window.webp" width="311" height="569" alt="A man in blue work clothes waiting at the walk-up window in the 1970s"><figcaption>The window in the 1970s</figcaption></figure>
-<div><p>Deb DiGiandomenico took over. The building is tiny, and she still found room for more machines, because the line kept getting longer.</p>
-<p>She ran it for almost forty years. Every week she lifted five gallon buckets of real peanut butter, and she took the machines apart, cleaned them and put them back together. People who worked for her remember that the floor had to be clean enough to eat off.</p></div>
-</section>
-
-<section class="y20"><h2>2020</h2>
-<div><p>Deb was ready to retire and opened for one more season while she looked for the right buyer. That was us, a young family that had come to Connecticut for a few weeks. <a href="family.html">Here’s how that went.</a></p></div>
-</section>
-
-<section class="now"><h2>Today</h2>
-<figure class="big"><img src="img/toasted-almond.webp" width="1000" height="1136" alt="A cone rolled in toasted almond held up in front of the painted wall that reads Les’ Dairy Bar, a Meriden tradition since 1952"><figcaption>Vanilla rolled in toasted almond, in front of our wall</figcaption></figure>
-<div><p>It’s all still soft serve, and it’s all real ice cream. We buy the best mix we can find and fill the machines every day. A lot of the sundae toppings are made here. The shakes are made to order with real fruit.</p>
-<p>If you want something that isn’t on the menu, ask. We can make just about any ice cream treat you can think of.</p></div>
-</section>
+<section class="wrds"><p class="st2" data-status>Open every day, March to October, noon to 9 pm.</p><p class="ld">It’s all soft serve, and it’s all real ice cream. We buy the best mix we can find and fill the machines every day.</p>
+<ul><li><a href="menu.html#cones">Cones</a></li><li><a href="menu.html#sundaes">Sundaes</a></li><li><a href="menu.html#parfaits">Parfaits</a></li><li><a href="menu.html#flurries">Flurries</a></li><li><a href="menu.html#shakes">Shakes</a></li><li><a href="menu.html#shakes">Lizzards</a></li><li><a href="menu.html#slush">Slush</a></li></ul>
+<p class="act"><a class="btn" href="menu.html">The whole menu</a></p></section>
+<section class="liz" id="liz" data-k="2"><div class="lt"><h2>What’s a Lizzard?</h2><div class="lp" role="group" aria-label="Pick a drink"><button type="button" aria-pressed="false">Shake</button><button type="button" aria-pressed="false">Milk float</button><button type="button" aria-pressed="true">Lizzard</button><button type="button" aria-pressed="false">Ice cream soda</button></div><p id="lx" role="status">An extra thick milkshake with ice cream floating on top.</p><p class="sm">Small is 16 ounces, large is 24.</p></div>
+<svg viewBox="0 0 420 560" role="img" aria-label="A cup with a drink in it"><defs><clipPath id="cup"><path d="M78 110h264l-34 420q-2 14-16 14H128q-14 0-16-14z"/></clipPath></defs><g class="flo"><circle cx="210" cy="118" r="78" fill="#FFF6E0"/><path d="M134 128q38-30 76-6t78-4" fill="none" stroke="#EAD9B4" stroke-width="9" stroke-linecap="round"/><path d="M150 88q40-26 104-8" fill="none" stroke="#EAD9B4" stroke-width="8" stroke-linecap="round"/></g><path d="M78 110h264l-34 420q-2 14-16 14H128q-14 0-16-14z" fill="#ffffff" opacity=".22"/><g clip-path="url(#cup)"><g id="lq"><path id="wv" fill="#F7B8C6"/></g><g id="bb"></g></g><path d="M78 110h264l-34 420q-2 14-16 14H128q-14 0-16-14z" fill="none" stroke="#fff" stroke-width="9"/><path d="M62 96h296" stroke="#fff" stroke-width="16" stroke-linecap="round"/><g id="str"><path d="M276 6l-46 480" stroke="#15326E" stroke-width="22" stroke-linecap="round"/><path d="M276 6l-46 480" stroke="#fff" stroke-width="22" stroke-dasharray="16 26"/></g></svg></section>
+<section class="yrs" id="yrs" data-i="0"><h2 class="vh">The people at the window</h2><div class="yb" role="group" aria-label="Choose a time"><button type="button" aria-pressed="true" data-y="1952">1952</button><button type="button" aria-pressed="false" data-y="Les">Les</button><button type="button" aria-pressed="false" data-y="1976">1976</button><button type="button" aria-pressed="false" data-y="Deb">Deb</button></div><div class="yp"><div class="yi on"><img src="img/opening-sign.webp" width="1198" height="498" alt="The Dari-Delite sign on the roof of the stand on opening day in 1952" loading="lazy"></div><div class="yi"><img src="img/les-and-jim.webp" width="813" height="794" alt="Les Anderson in a striped shirt shaking hands with Jim Bowman in a white apron and paper hat" loading="lazy"></div><div class="yi"><img src="img/margot-and-jim.webp" width="813" height="798" alt="Margot and Jim Bowman leaning out of the serving window with an empty cone, handwritten menus taped up all around them" loading="lazy"></div><div class="yi"><img src="img/walk-up-window.webp" width="311" height="569" alt="A man in blue work clothes waiting at the walk-up window in the 1970s" loading="lazy"></div></div>
+<div class="yt"><div class="yx" aria-live="polite"><p>That’s our roof on opening day. Tony Fontanella and Ray Dubuc went in together on a Dari-Delite franchise, back when soft serve stands were the new thing.</p><p hidden>Les Anderson bought the stand a few years after it opened and put his own name on it. We’ve heard that he gave the cone away when a kid forgot his nickel, that he sold Christmas trees in the parking lot, and that a good little league game ended with a walk down the block for ice cream. Here he shakes hands with Jim Bowman in 1976.</p><p hidden>Rose and Albert DiGiandomenico bought it from Les. Jim Bowman and his wife Margot ran it day to day. Look at the prices around the window.</p><p hidden>Deb DiGiandomenico took over in the 1980s and ran it for almost forty years. Every week she lifted five gallon buckets of real peanut butter. The building is tiny, and she still found room for more machines, because the line kept getting longer. The photo is the window in the 1970s.</p></div>
+</div></section>
+<section class="tod"><img src="img/toasted-almond.webp" width="1000" height="1136" alt="A cone rolled in toasted almond held up in front of the painted wall that reads Les’ Dairy Bar, a Meriden tradition since 1952" loading="lazy"><div><h2>And now it’s us</h2><p>In 2020 Deb was ready to retire and looked for the right buyer. We were a young family that had come to Connecticut for a few weeks.</p><p class="act"><a class="btn" href="family.html">How that went</a></p></div></section>
+<section class="car"><div><h2>Write it in the car, read it at the window</h2><p>Everybody picks one, and the list stays on your phone.</p><p class="act"><a class="btn" href="order.html">Start the order</a></p></div><div class="slip"><h3>Our order</h3><ol id="peek"><li>Vanilla in a cake cone, toasted almond</li><li>Peanut Butter parfait</li><li>Large twist flurry with Oreo</li></ol></div></section>
 </main>
-
-<aside><div class="paper">
-<h2>In the window now</h2>
-<p class="st">Closed for the winter. Open every day, March to October, noon to 9&nbsp;pm.</p>
-<ul>
-<li>Vanilla, chocolate, twist</li>
-<li>Flavor Burst</li>
-<li>Dips and shots <b>30 cents</b></li>
-<li>Sundaes</li>
-<li>Parfaits</li>
-<li>Flurries</li>
-<li>Shakes, floats, ice cream sodas</li>
-<li>Lizzards</li>
-<li>Slush and freezes</li>
-<li>Sugar free, fat free and vegan, changes weekly</li>
-</ul>
-<p><a href="menu.html">The whole menu</a></p>
-<p><a href="order.html">Write your order</a></p>
-<p><a href="visit.html">654 East Main Street</a></p>
-<p><a href="tel:+18603989640">860-398-9640</a></p>
-</div></aside>
-</div>
-
-<footer>
-  <nav aria-label="Pages">
-    <a href="index.html" aria-current="page">The album</a>
-    <a href="menu.html">The menu</a>
-    <a href="order.html">Write your order</a>
-    <a href="family.html">Who runs it now</a>
-    <a href="visit.html">Hours and directions</a>
-  </nav>
-  <p>654 East Main Street, Meriden, CT 06450<br><a href="tel:+18603989640">860-398-9640</a><br><a href="mailto:lesdairybar@gmail.com">lesdairybar@gmail.com</a></p>
-  <p>Open every day, March to October, noon to 9&nbsp;pm<br><a href="https://www.instagram.com/lesdairybar/">Instagram</a><br><a href="https://www.facebook.com/lesdairybar">Facebook</a></p>
-</footer>
-<script src="site.js"></script>
-</body>
-</html>
+<footer><p class="fb">Noon to 9, every day, March to October</p><p>654 East Main Street<br>Meriden, CT 06450</p><p><a href="tel:+18603989640">860-398-9640</a><br><a href="mailto:lesdairybar@gmail.com">lesdairybar@gmail.com</a></p><p><a href="https://www.instagram.com/lesdairybar/">Instagram</a><br><a href="https://www.facebook.com/lesdairybar">Facebook</a></p></footer>
+<script src="cone.js"></script><script src="site.js"></script></body></html>

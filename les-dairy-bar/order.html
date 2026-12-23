@@ -1,34 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Write your order</title><meta name="description" content="Put together an ice cream order for everyone in the car, then read it off at the window at Les' Dairy Bar."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
-<body class="order">
-<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#15326E;color:#FBFCF7;font:15px/1.4 Asap,sans-serif">Design concept for Les' Dairy Bar. This is not their official website, which is <a style="color:inherit" href="https://www.lesdairybar.com">www.lesdairybar.com</a>.</div>
-
-<header class="in"><a class="logo" href="index.html"><img src="img/logo.png" width="760" height="418" alt="Les’ Dairy Bar, back to the album"></a><nav aria-label="Main pages"><a href="menu.html">The menu</a> <a href="order.html" aria-current="page">Write your order</a> <a href="family.html">Who runs it now</a> <a href="visit.html">Hours and directions</a></nav></header>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Write your order</title><meta name="description" content="Put together an ice cream order for everyone in the car, then read it off at the window at Les' Dairy Bar."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<body class="order"><div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#15326E;color:#FFF6E0">Design concept for Les' Dairy Bar. This is not their official website, which is <a style="color:inherit" href="https://www.lesdairybar.com">www.lesdairybar.com</a>.</div>
+<header><a class="who" href="index.html">Les’ Dairy Bar</a>
+<nav aria-label="Pages"><a href="menu.html">Menu</a><a href="order.html" aria-current="page">Your order</a><a href="family.html">Who runs it</a><a href="visit.html">Hours<span>&nbsp;and directions</span></a></nav></header>
 <main>
-<h1>Write the order in the car, read it at the window</h1>
-<div class="work">
-<form id="pick" aria-label="Pick one thing at a time">
-<label class="who">Who’s it for?<input name="who" autocomplete="off" maxlength="24"></label>
-<div id="groups"><p>This page needs JavaScript to write the list. <a href="menu.html">The whole menu is here.</a></p></div>
-<button class="add" type="submit">Add it to the list</button>
-</form>
-<section class="paper slip" aria-live="polite"><h2>Our order</h2><ol id="list"></ol><p id="empty">Nothing on it yet.</p><button type="button" id="clear">Start over</button></section>
-</div>
+<section class="oh"><h1>Write the order in the car, read it at the window</h1></section>
+<div class="work"><form id="pick" aria-label="Pick one thing at a time"><div id="groups"><p>This page needs JavaScript to write the list. <a href="menu.html">The whole menu is here.</a></p></div><div class="adr"><label>Who’s it for?<input name="who" autocomplete="off" maxlength="24" placeholder="Name, if you like"></label><button class="btn" type="submit">Add it to the list</button></div></form>
+<section class="slip" aria-live="polite"><h2>Our order</h2><ol id="list"></ol><p id="empty">Nothing on it yet.</p><p class="act" id="acts" hidden><button type="button" class="btn n" id="atw">We’re at the window</button><button type="button" class="tx" id="clear">Start over</button></p></section></div>
 <p class="note">The list stays on your phone until you clear it. Nothing is sent to us, so tell the person at the window. For prices, see the board when you get here.</p>
+<div class="read" id="read" role="dialog" aria-label="Read the order" hidden><button type="button" class="btn" id="rx">Close</button><p>Tap each one after you’ve said it.</p><ol id="rl"></ol></div>
 </main>
-
-<footer>
-  <nav aria-label="Pages">
-    <a href="index.html">The album</a>
-    <a href="menu.html">The menu</a>
-    <a href="order.html" aria-current="page">Write your order</a>
-    <a href="family.html">Who runs it now</a>
-    <a href="visit.html">Hours and directions</a>
-  </nav>
-  <p>654 East Main Street, Meriden, CT 06450<br><a href="tel:+18603989640">860-398-9640</a><br><a href="mailto:lesdairybar@gmail.com">lesdairybar@gmail.com</a></p>
-  <p>Open every day, March to October, noon to 9&nbsp;pm<br><a href="https://www.instagram.com/lesdairybar/">Instagram</a><br><a href="https://www.facebook.com/lesdairybar">Facebook</a></p>
-</footer>
-<script src="site.js"></script>
-</body>
-</html>
+<footer><p class="fb">Noon to 9, every day, March to October</p><p>654 East Main Street<br>Meriden, CT 06450</p><p><a href="tel:+18603989640">860-398-9640</a><br><a href="mailto:lesdairybar@gmail.com">lesdairybar@gmail.com</a></p><p><a href="https://www.instagram.com/lesdairybar/">Instagram</a><br><a href="https://www.facebook.com/lesdairybar">Facebook</a></p></footer>
+<script src="cone.js"></script><script src="site.js"></script></body></html>
