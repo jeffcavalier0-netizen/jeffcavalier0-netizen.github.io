@@ -197,8 +197,8 @@ class Carousel{
   const a=[];const O=[p[0],p[1],p[2],"pelican",p[3],p[4],p[5]],I=[p[6],"swing","swing","swing",p[7],"swing","swing"];O.forEach((k,i)=>a.push(mk(k,9.7,i,KIDS[i%4])));I.forEach((k,i)=>a.push(mk(k,5.9,i,KIDS[(i+2)%4])));this.items=a.filter(e=>e.k);if(ready)this.draw()}
  size(){const r=this.cv.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,1.75);this.W=r.width;this.H=r.height;this.d=d;this.cv.width=r.width*d;this.cv.height=r.height*d;const f=this.o.fit(this.W,this.H);this.S=f.S;this.cx=f.cx;this.cy=f.cy;this.draw();this.go()}
  P(x,y,z){return[this.cx+this.S*x,this.cy+this.S*(-y*CE+z*SE)]}
- go(){if(this.raf||REDUCE||!ready)return;this.last=0;const f=t=>{if(!this.vis||!this.W){this.raf=0;return}const dt=this.last?Math.min(.04,(t-this.last)/1000):.016;this.last=t;this.step(dt);this.draw();this.raf=requestAnimationFrame(f)};this.raf=requestAnimationFrame(f)}
- step(dt){this.t+=dt;const base=this.o.power=="motor"?.62:this.touched?this.o.floor:this.o.w0;
+ go(){if(this.raf||REDUCE||!ready)return;this.last=0;const f=t=>{if(!this.vis||!this.W){this.raf=0;return}const dt=this.last?Math.max(0,Math.min(.04,(t-this.last)/1000)):.016;this.last=t;if(dt<.0005){this.raf=requestAnimationFrame(f);return}this.step(dt);this.draw();this.raf=requestAnimationFrame(f)};this.raf=requestAnimationFrame(f)}
+ step(dt){if(!(dt>0))return;this.t+=dt;const base=this.o.power=="motor"?.62:this.touched?this.o.floor:this.o.w0;
   if(!this.drag)this.w+=(base-this.w)*dt*(this.touched?.17:.8);const a0=this.w;this.th+=this.w*dt;if(!this.drag)this.al+=this.w*dt*5;
   const acc=(this.w-(this.pw||a0))/dt;this.pw=this.w;
   for(const e of this.items){const T=Math.atan(this.w*this.w*(e.R+1)/32.2);e.pv+=((T-e.ph)*9-e.pv*2.2)*dt;e.ph+=e.pv*dt;e.sv+=((-acc*.05-e.sw)*14-e.sv*1.6)*dt;e.sw+=e.sv*dt;if(e.drop||e.dv){e.dv+=(-e.drop*70-e.dv*7)*dt;e.drop+=e.dv*dt;if(Math.abs(e.drop)<.002&&Math.abs(e.dv)<.01)e.drop=e.dv=0}}
