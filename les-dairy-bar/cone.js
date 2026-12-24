@@ -6,13 +6,15 @@ var NM=8.2;
 var ROPE=`uniform float S,E,DF,W;const float TAU=6.2831853;
 float hgt(float n){return .15+.590*(n-.040*n*n);}
 float dipz(float th,float n){return DF+.10*sin(th*3.+1.)+.07*sin(th*7.+n)+.05*sin(th*13.);}
+vec3 SV;
 vec3 P(float n,float ph,out float lobe,out float kk){float f=clamp((S-n)/W,0.,1.),g1=sqrt(max(f*(2.-f),0.));
  float a0=.455*(1.-.074*n),a=a0*g1*smoothstep(-.12,.30,n),R=max(1.19-.128*n-a0,.0),q=mix(1.,f*f*(3.-2.*f),E);
  float th=TAU*n,y=hgt(n);R*=q;float up=E*(1.-f)*(1.-f);y+=up*.30;
  kk=smoothstep(-.02,.02,y-dipz(th,n));
  float ps=ph+4.3*n;lobe=pow(abs(cos(3.*ps)),.70);float rho=(.70+.34*lobe*(1.-.34*kk)+.07*kk);
  vec3 d=vec3(cos(th),0.,sin(th));float co=cos(ph),si=sin(ph);float ra=co<0.?mix(a*rho,max(a,R),smoothstep(.05,.6,S-n)):a*rho;
- return d*(R+co*ra)+vec3(0.,y+si*a*rho*.93,0.)+vec3(.10,0.,.05)*up*up;}`;
+ float fi=E*(1.-smoothstep(.45,.95,f))*atan(.59+.60*E*(1.-f)/W,TAU*max(R,.0001));SV=vec3(0.,cos(fi)*.93,0.)-vec3(-sin(th),0.,cos(th))*sin(fi);
+ return d*(R+co*ra)+vec3(0.,y,0.)+SV*si*a*rho+vec3(.10,0.,.05)*up*up;}`;
 var HEAD='precision highp float;uniform vec3 G;uniform vec4 V;uniform float ROT,SHD,Z;varying vec3 vN,vW,vQ;varying vec4 vC;\n'+
 'vec3 ry(vec3 p){float c=cos(ROT),s=sin(ROT);return vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);}\n'+
 'void put(vec3 p){vW=p;const float ca=.990,sa=.141;if(SHD>.5){float k=p.z+1.5;p.x+=k*.62;p.y-=k*.50;p.z=0.;}vec3 q=vec3(p.x,p.y*ca-p.z*sa,p.z*ca+p.y*sa);float d=12.5,w=(d-q.z)/d;gl_Position=vec4(q.x*V.x+V.z*w,q.y*V.y+V.w*w,-q.z*.05*w,w);}\n';
@@ -20,8 +22,8 @@ var VR=HEAD+ROPE+`attribute vec2 a;uniform float MODE,T0,TM;uniform vec3 A0,B0;
 vec3 Q(float t,float ph,out float lobe){float r=.285*(1.-.10*t)*smoothstep(-.02,.05,1.02-t)*smoothstep(T0-.001,T0+.05,t);vec3 c=mix(mix(A0,vec3(A0.x,B0.y+.6,A0.z),t),mix(vec3(A0.x,B0.y+.9,A0.z),B0,t),t);lobe=pow(abs(cos(3.*(ph+t*3.4-TM*1.5))),.62);float rho=.72+.32*lobe;return c+r*rho*vec3(cos(ph),0.,sin(ph));}
 void main(){float n=a.x,ph=a.y,l,l2,k,k2,e=.012;
  if(MODE>.5){float t=a.x/${NM};vec3 p=Q(t,ph,l),dn=Q(t+.01,ph,l2)-Q(t-.01,ph,l2),dp=Q(t,ph+e,l2)-Q(t,ph-e,l2);vec3 N=normalize(cross(dp,dn));vec3 o=vec3(cos(ph),0.,sin(ph));if(dot(N,o)<0.)N=-N;vN=N;vQ=vec3(9.,9.,9.);vC=vec4(l,1.,ph+t*3.4-TM*1.5,0.);put(p);return;}
- n=min(n,S);vec3 p=P(n,ph,l,k),dn=P(n+e,ph,l2,k2)-P(n-e,ph,l2,k2),dp=P(n,ph+e,l2,k2)-P(n,ph-e,l2,k2);
- float th=TAU*n;vec3 o=vec3(cos(th)*cos(ph),sin(ph),sin(th)*cos(ph));vec3 N=cross(dp,dn);N=dot(N,N)<1e-12?o:normalize(N);if(dot(N,o)<0.)N=-N;
+ n=min(n,S);vec3 p=P(n,ph,l,k),sv=SV,dn=P(n+e,ph,l2,k2)-P(n-e,ph,l2,k2),dp=P(n,ph+e,l2,k2)-P(n,ph-e,l2,k2);
+ float th=TAU*n;vec3 o=vec3(cos(th),0.,sin(th))*cos(ph)+sv*sin(ph);vec3 N=cross(dp,dn);N=dot(N,N)<1e-12?o:normalize(N);if(dot(N,o)<0.)N=-N;
  float si=sin(ph),lo=smoothstep(-1.,-.15,si),hi=n+1.<S?smoothstep(1.02,.40,si):1.,ao=mix(.36,1.,lo)*mix(.52,1.,hi)*mix(.50,1.,smoothstep(0.,.75,l));
  vN=ry(N);vQ=vec3(p.y-dipz(th,n),n,ph);vC=vec4(l,ao,ph+.35*sin(n*2.1)+.1,k);put(ry(p)+G);}`;
 var LIT=`const vec3 L=vec3(-.52,.62,.59);

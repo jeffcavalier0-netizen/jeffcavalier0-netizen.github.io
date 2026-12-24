@@ -21,7 +21,7 @@ footer{background:var(--bk);color:var(--sd);padding:clamp(3rem,6vw,5rem) var(--x
 /* first screen */
 .home .top{padding-top:.35rem;padding-bottom:.35rem}
 .mill{position:relative;height:calc(100svh - var(--bar,34px) - 58px);min-height:560px;overflow:hidden;background:#8E9BB0}
-.view{position:absolute;inset:0;overflow:hidden}.view img{position:absolute;left:0;top:0;width:100%;max-width:none;height:auto}body:not(.on) .view img{height:100%;object-fit:cover;object-position:0 0}.view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;opacity:0}.on .view canvas{opacity:1}
+.view{position:absolute;inset:0;overflow:hidden}.view img{position:absolute;left:0;top:0;width:100%;max-width:none;height:auto}body:not(.on) .view img{height:100%;object-fit:cover;object-position:0 22%}.view canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;opacity:0}.on .view canvas{opacity:1}
 .words{position:absolute;inset:0;z-index:1;pointer-events:none}
 .on .view canvas{z-index:2}
 .words h1,.nm{font-size:clamp(4rem,min(7.4vw,14svh),8rem);line-height:.88}

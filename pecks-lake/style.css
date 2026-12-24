@@ -19,7 +19,7 @@ footer:not(blockquote footer){background:var(--dk);color:#DCEBEA;padding:clamp(3
 .home header{position:absolute;top:auto;left:0;right:0;background:none;color:#fff}.home .name{font-size:2.3rem}
 .lake{position:relative;height:calc(100vh - var(--bar,35px));height:calc(100svh - var(--bar,35px));min-height:620px;overflow:hidden;background:var(--dk);color:#fff}
 .lake canvas,.still{position:absolute;inset:0;width:100%;height:100%;max-width:none}.still{object-fit:cover;object-position:50% 70%}.lake canvas{opacity:0;touch-action:pan-y}.on .lake canvas{opacity:1}
-body:not(.on) .lake::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,#04141Ce0,#04141C00 62%)}
+body:not(.on) .lake::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#04141Ccc,#04141C00 150px),linear-gradient(100deg,#04141Ce0,#04141C00 62%)}
 .say{position:absolute;left:var(--x);top:clamp(112px,19vh,190px);width:min(41rem,46vw);z-index:2;pointer-events:none;transition:color .5s}.say a{pointer-events:auto}
 .say h1{font-size:clamp(2.6rem,4.9vw,5rem)}.say p{margin-top:1.1rem;font-size:1.2rem;font-weight:600}
 .cap{position:absolute;right:var(--x);bottom:calc(var(--rh,150px) + 6px);margin:0!important;font-weight:600;font-size:1.06rem;z-index:2;pointer-events:none;transition:color .5s;text-shadow:0 1px 10px #04141Ca0}
