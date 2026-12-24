@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aurora Borealis Lodge, north of Fairbanks, Alaska</title><meta name="description" content="Rooms, a log chalet and evening northern lights tours on a ridge 20 miles north of downtown Fairbanks, Alaska."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<body class="home">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#14111b;color:#e9e4ef">Design concept for Aurora Borealis Lodge. This is not their official website, which is <a style="color:inherit" href="https://auroracabin.com">auroracabin.com</a>.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="brand" href="index.html" aria-current="page">Aurora Borealis Lodge</a>
+<nav aria-label="Main"><a href="stay.html">Stay</a><a href="tours.html">Tours</a><a href="lights.html"><i>The </i>Lights</a><a href="faq.html">Questions</a><a href="story.html"><i>Our </i>Story</a><a href="contact.html">Contact</a></nav></header>
+<main id="main">
+
+<section class="first">
+<div class="hero"><h1>The northern lights, seen from our deck</h1><p>We’re on a ridge 20 miles north of downtown Fairbanks, away from the city light. Sleep here, or come up for the evening.</p>
+<p class="cta"><a class="btn" href="stay.html">Stay the night</a><a class="btn line" href="tours.html">Come for an evening</a></p></div>
+<div class="sky" data-sky="img/sky.jpg" data-fg="img/fg.webp" data-aurora="img/aurora.jpg">
+<img class="still" src="img/hero.jpg" width="1904" height="990" alt="Our log lodge at night with orange windows and a green ribbon of northern lights across the sky">
+<canvas aria-hidden="true"></canvas>
+<div class="play"><span class="hint"><b class="m">Move across the sky to paint it</b><b class="t">Drag across the sky to paint it</b></span><button type="button" id="lightit">Light the sky</button><button type="button" id="keepit">Keep this picture</button></div></div>
+</section>
+
+<section class="odds" id="nights">
+<div class="wrap oh"><h2>Why we say stay four nights</h2><p>On a clear or partly clear night up here, the chance of seeing some aurora is about 90 percent. The question is the clouds. So each night is a bit like an at-bat in baseball: the more you get, the better.</p></div>
+<div class="wrap">
+<div class="mpick" role="group" aria-label="Month"><button type="button" data-m="Jan" data-c="20" data-d="31" aria-pressed="true">January</button><button type="button" data-m="Feb" data-c="20" data-d="28">February</button><button type="button" data-m="Mar" data-c="20" data-d="31">March</button><button type="button" data-m="Apr" data-c="20" data-d="15">April</button><button type="button" data-m="Oct" data-c="17" data-d="31">October</button><button type="button" data-m="Nov" data-c="17" data-d="30">November</button></div>
+<div class="month" id="month" tabindex="0" role="slider" aria-label="First night of your stay" aria-valuemin="1" aria-valuemax="28" aria-valuenow="6"></div>
+<div class="mrow"><div class="nn"><button type="button" id="nless" aria-label="One night less">−</button><output id="nout">4 nights</output><button type="button" id="nmore" aria-label="One night more">+</button></div><p id="msay" aria-live="polite"></p><button type="button" class="tx" id="again">Deal the clouds again</button></div>
+<p class="small">The clouds are dealt at random each time, using our average: about 20 clear nights a month from January to April, and 17 in October and November.</p>
+</div></section>
+
+<section class="ways">
+<div class="wphoto"><img src="img/deck.jpg" width="507" height="473" alt="A couple on our deck at night under bright green northern lights" loading="lazy"></div>
+<div class="wt"><h2>One evening here, hour by hour</h2><p>The lights are usually most active between 10:30 pm and 2:00 am. Slide the clock to see where you’d be.</p>
+<div class="clock" id="clock"><output id="ctime">10:30 pm</output>
+<input type="range" min="0" max="295" step="5" value="55" aria-label="Time of night" id="crange">
+<div class="lanes"><div class="lane" data-l="tour"><b>Tour with pick up</b><span class="bar"><i style="--a:0;--b:35" class="s1"></i><i style="--a:35;--b:55" class="s2"></i><i style="--a:55;--b:265" class="s3"></i><i style="--a:265;--b:295" class="s2"></i></span><p></p></div>
+<div class="lane" data-l="self"><b>You drive up</b><span class="bar"><i style="--a:55;--b:265" class="s3"></i></span><p></p></div>
+<div class="lane" data-l="stay"><b>Sleeping here</b><span class="bar"><i style="--a:0;--b:295" class="s3"></i></span><p></p></div></div></div>
+<p class="wl"><a href="tours.html">Tours from $115, or $45 if you drive</a></p></div>
+</section>
+
+<section class="rooms"><div class="wrap"><h2>Five places to sleep on the ridge</h2></div>
+<div class="rgrid"><a class="r1" href="stay.html#cedar"><img src="img/cedar-room.jpg" width="898" height="673" alt="Cedar Lodge room with two queen beds and a sofa in front of the north windows" loading="lazy"><span><b>Cedar Lodge</b>Four rooms with north windows, two queen beds and a private kitchen. From $209 a night.</span></a>
+<a class="r2" href="stay.html#logan"><img src="img/chalet.jpg" width="898" height="435" alt="Logan’s Chalet and its viewing platform on a clear day" loading="lazy"><span><b>Logan’s Chalet</b>A whole log house for up to six, with its own 15 foot viewing platform. From $359 a night.</span></a></div>
+</section>
+
+<section class="open"><div class="wrap oflex"><div><h2>Rooms still open this winter</h2><p>As of December 21, 2026. Something may have gone since, so check the calendar or ask us.</p><p><a class="btn" href="https://auroraborealislodge.client.innroad.com/">Check the calendar</a></p></div><ul class="olist" data-open="5"></ul></div></section>
+
+<section class="napkin"><img src="img/snow-trees.jpg" width="1083" height="359" alt="Snow covered spruce trees under pink and green northern lights" loading="lazy"><div><h2>It started on bar napkins</h2><p>Mok met Logan at the ski hill next door in January 1996. The first plans for the lodge were drawn on napkins at the bar. We opened the main lodge in February 2003 and we’ve been family owned ever since.</p><p><a href="story.html">Read how we built it</a></p></div></section>
+
+</main>
+<footer class="foot"><div class="fa"><p class="fbig">Look north.</p><p>1906 Ridge Run Rd, Fairbanks, Alaska<br>Mail: PO Box 72422, Fairbanks, AK 99707</p></div>
+<div class="fb"><p>Call, text or WhatsApp<br><a class="ftel" href="tel:+19075909489">907-590-9489</a></p><p><a href="mailto:info@auroracabin.com">info@auroracabin.com</a></p></div>
+<div class="fc"><p><a href="https://auroraborealislodge.client.innroad.com/">Book a room</a></p><p><a href="https://fareharbor.com/embeds/book/auroraborealislodge/items/219454/?full-items=yes&amp;flow=371208">Book a tour</a></p><p><a href="https://www.facebook.com/AuroraBorealisLodgeandChalet/">Facebook</a></p></div></footer>
+<script src="aurora.js"></script><script src="site.js"></script>
+</body>
+</html>
