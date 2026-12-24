@@ -1,0 +1,17 @@
+(function(){
+// One yard, 57 x 36 inches: tear every 12, tear every 3, then through the cutter
+var r=document.querySelector('[data-tear]');if(!r)return;var c=r.querySelector('canvas'),g=c.getContext('2d'),q=r.querySelector('input[type=range]'),t=r.querySelector('.ts'),B=[].slice.call(r.querySelectorAll('input[type=radio]')),im=new Image(),pt=null,moved=false;
+function rn(i){var v=Math.sin(i*91.3+3.7)*43758.5453;return v-Math.floor(v)}
+function cl(x){return x<0?0:x>1?1:x}function es(x){x=cl(x);return x*x*(3-2*x)}
+function rough(x,y,w,h,s,a){g.beginPath();var n=Math.max(4,Math.round(w/9)),m=Math.max(3,Math.round(h/9)),i;for(i=0;i<=n;i++)g.lineTo(x+w*i/n,y+(rn(s+i)-.5)*a);for(i=1;i<=m;i++)g.lineTo(x+w+(rn(s+50+i)-.5)*a,y+h*i/m);for(i=1;i<=n;i++)g.lineTo(x+w-w*i/n,y+h+(rn(s+90+i)-.5)*a);for(i=1;i<m;i++)g.lineTo(x+(rn(s+140+i)-.5)*a,y+h-h*i/m);g.closePath()}
+function piece(x,y,w,h,ox,oy,s,P){rough(x,y,w,h,s,2.4);g.save();g.shadowColor='rgba(20,10,5,.42)';g.shadowBlur=7;g.shadowOffsetY=3;g.fillStyle='#7c2a35';g.fill();g.restore();if(pt){g.save();g.clip();g.translate(x-ox,y-oy);g.scale(P/9,P/9);g.fillStyle=pt;g.fillRect(ox/P*9,oy/P*9,w/P*9+2,h/P*9+2);g.restore()}
+ g.strokeStyle='rgba(255,225,205,.35)';g.lineWidth=1;g.beginPath();for(var i=0;i<w/5;i++){var a=x+i*5+rn(s+i)*3;g.moveTo(a,y+h);g.lineTo(a+(rn(s+i*3)-.5)*4,y+h+3+rn(s+i*7)*3)}g.stroke()}
+function draw(){var w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,1.5);if(!w)return;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);var v=+q.value,a=v/100,b=v/100-1,k=es(v/100-2),n=+B.filter(function(x){return x.checked})[0].value,P=Math.min((w-60)/66,(h-60)/43),x0=(w-57*P)/2,y0=(h-36*P)/2;
+ g.save();g.globalAlpha=1-k;
+ if(k<1)for(var j=0;j<3;j++){var sep=es((a-j*.25)*1.6)*3*P,yy=y0+j*12*P+(j-1)*sep;if(b<=0){var pr=cl((a-(j-0)*.28)*1.9);piece(x0,yy,57*P,12*P,x0,y0+j*12*P,j*300,P)}else for(var i=0;i<19;i++){var e=es((b-i*.035)*2.6),xx=x0+i*3*P+(i-9)*e*.42*P;piece(xx,yy+(rn(i+j*20)-.5)*e*3*P*.3,3*P-(e>.02?.4:-.6),12*P,x0+i*3*P,y0+j*12*P,i*17+j*300,P)}}
+ g.restore();
+ if(k>0){g.save();g.globalAlpha=k;var m=Math.round(96/n),Q=Math.min((w-50)/(3*2.35),(h-50)/12),pw=3*Q,sw=pw/m,gap=Math.min(sw*.9,(w-50-pw)/m)*es((v-225)/60),tot=pw+gap*(m-1),X=(w-tot)/2,Y=(h-12*Q)/2;for(i=0;i<m;i++){var wob=es((v-240)/60)*(rn(i*5)-.5)*8;piece(X+i*(sw+gap),Y+wob,sw,12*Q,X,Y,i*23,Q)}g.restore()}
+ q.style.setProperty('--p',v/3+'%');var fr={3:'3/32',4:'1/8',6:'3/16',8:'1/4'}[n];t.textContent=v<12?'Start with a yard. It’s 57 inches wide. Notch the edge every 12 inches.':v<=100?'Tear at each notch. That gives three pieces, 12 x 57 inches.':v<=200?'Now notch and tear every 3 inches. One yard makes 57 pieces, 3 x 12 inches each.':'Run a piece through the cutter. A #'+n+' blade cuts strips '+fr+' inch wide, about '+Math.round(96/n)+' from each piece. Keep it straight, because strips on the bias break.'}
+q.oninput=function(){moved=true;draw()};B.forEach(function(x){x.onchange=function(){moved=true;if(+q.value<260){q.value=290}draw()}});addEventListener('resize',draw);im.onload=function(){pt=g.createPattern(im,'repeat');draw()};im.src='img/'+(r.dataset.tear||'ruby')+'.webp';draw();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window)new IntersectionObserver(function(e,ob){if(!e[0].isIntersecting)return;ob.disconnect();var t0=performance.now();(function f(n){if(moved)return;var k=Math.min(1,(n-t0)/3200);q.value=Math.round(95*k);draw();if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.4}).observe(c);
+})();
