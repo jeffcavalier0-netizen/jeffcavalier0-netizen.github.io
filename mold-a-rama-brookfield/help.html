@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Help, Mold-A-Rama</title><meta name="description" content="A stuck machine, a return, an overseas order or a machine for your place."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="molds.js" defer></script><script src="site.js" defer></script></head>
+<body class="help">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#ffd400;color:#14163a">Design concept for Mold-A-Rama. This is not their official website, which is <a style="color:inherit" href="https://mold-a-rama.com">mold-a-rama.com</a>.</div>
+<header class="top">
+<a class="logo" href="index.html" aria-label="Mold-A-Rama, home"><span>Mold</span><span>A</span><span>Rama</span></a>
+<nav aria-label="Pages"><a href="find.html">Find</a><a href="machine.html">The machine</a><a href="shop.html">Shop</a><a href="story.html">Story</a><a href="help.html" aria-current="page">Help</a></nav>
+</header>
+<main id="main">
+
+<section class="hhead"><h1>What happened?</h1><div class="chips" id="help"><button type="button" aria-pressed="true">A machine or figure went wrong</button><button type="button" aria-pressed="false">I want to return an order</button><button type="button" aria-pressed="false">I live outside the USA</button><button type="button" aria-pressed="false">Something else</button></div></section>
+<section class="hpan" id="hpan">
+<div data-p><h2>Still there? Go here</h2><label class="sel">Where are you?<select id="desk"></select></label><p class="wallsay" id="desksay" aria-live="polite"></p><p>They can help right away or they’ll tell us. Already home? Write to us and add pictures, it speeds up a refund or exchange.</p></div>
+<div data-p hidden><h2>14 days to send it back</h2><label class="sel">When did you buy it?<input type="date" id="bd"></label><p class="wallsay" id="bsay" aria-live="polite">Pick the day.</p><ol><li>Put in a copy of the invoice if you have it.</li><li>Use any mail carrier. You pay the postage.</li><li>Send it to Mold-A-Rama Inc., 9106 31st Street, Brookfield, Illinois 60513.</li><li>We check it, then refund it. Mailing costs aren’t refunded.</li></ol></div>
+<div data-p hidden><h2>Write before you order</h2><p>Checkout has no overseas mailing, because we work it out for each order. Send us your address and what you’d like. Once you say yes to the final price we send a PayPal invoice, so there are no surprises. Duties are up to your government.</p></div>
+<div data-p hidden><h2>Quick answers</h2><dl class="qa"><div><dt>Can I buy a machine?</dt><dd>No. We own and run ours.</dd></div><div><dt>Can I rent one for an event?</dt><dd>Not at the moment.</dd></div><div><dt>Can I tour the workshop?</dt><dd>Our insurance doesn’t allow it.</dd></div></dl></div>
+</section>
+<section class="write"><h2>Write to us</h2><form id="wf"><label>Your name<input name="n" autocomplete="name" required></label><label>Phone, if it’s urgent<input name="t" type="tel" autocomplete="tel"></label><label>Where<select name="v" id="wv"></select></label><label>Date it happened<input name="d" type="date"></label><label class="wide">What happened<textarea name="m" rows="4" required></textarea></label><button class="btn" type="submit">Put it in an email</button><p class="fine">This opens in your email app. Nothing goes out until you send it.</p></form></section>
+<section class="place" id="place"><h2>A machine at your place</h2><form id="pf"><label>Your place and town<input name="p" required></label><label>Visitors in a year<input name="y" type="number" min="0" step="1000"></label><label>Machines you’d like <output id="mo">2</output><input id="mm" name="k" type="range" min="1" max="12" value="2"></label><div class="mrow" id="mrow" aria-hidden="true"></div><button class="btn" type="submit">Put it in an email</button><p class="fine">This opens in your email app. Nothing goes out until you send it.</p></form></section>
+
+</main>
+<footer>
+<p class="fbig">Take one home.</p>
+<div class="fcols">
+<p>Mold-A-Rama Inc.<br>9106 31st Street<br>Brookfield, Illinois 60513</p>
+<p><a class="mail" href="mailto:moldman@mold-a-rama.com">moldman@mold-a-rama.com</a><br>Give us 72 hours to answer.</p>
+<p>Our office and workshop aren’t open to the public. The machines are, at 7 zoos and museums.</p>
+<p><a href="https://www.facebook.com/MoldARamaInc">Facebook</a><br><a href="https://www.instagram.com/mold_a_rama_inc/">Instagram</a></p>
+</div>
+</footer>
+</body>
+</html>
