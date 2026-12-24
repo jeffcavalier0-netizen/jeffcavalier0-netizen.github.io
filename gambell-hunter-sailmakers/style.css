@@ -99,3 +99,4 @@ header{padding:10px 18px;gap:0}nav{gap:0 12px;width:100%;justify-content:space-b
 }
 @media print{body *{visibility:hidden}.card,.card *{visibility:visible}.card{position:fixed;left:40px;top:40px;width:420px;transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(min-width:601px) and (max-width:972px) and (max-aspect-ratio:19/20){.hero h1{max-width:430px!important;font-size:44px!important}.hero h1 br{display:none}}

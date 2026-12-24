@@ -35,11 +35,11 @@ if(cv&&cv.getContext){(function(){
  function size(){var r=hero.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(cap,W.devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
   P.W=w<700?w*.8:Math.min(w*.48,h*.98,800);var a=txt.getBoundingClientRect();box={l:a.left-r.left+txt.querySelector('h1').offsetWidth*.9,t:a.top-r.top,b:a.bottom-r.top};
   if(!P.x){P.x=w+P.W*.35;P.y=h*.32}}
- function clamp(){var H=P.W*.43,nav=w<700?116:w<1181?100:74,lo=nav+H*.52,over=box.t-H*.5,hi=h-H*.55-(w<900?0:80);P.tx=Math.min(w-P.W*(w<700?.47:.4),P.tx);
+ function clamp(){var H=P.W*.43,nav=w<700?116:w<1181?100:74,lo=nav+H*.52,over=box.t-H*.5,hi=h-H*.55-(w<900?0:80);P.tx=Math.min(w-P.W*(w<700?.47:w<1150?.5:.4),P.tx);
   if(w<900){P.tx=Math.max(P.W*.48,P.tx);hi=Math.max(lo,over)}
   else if(P.ty>over)P.tx=Math.max(P.tx,Math.min(w-P.W*.4,box.l+P.W*.45));else P.tx=Math.max(P.W*.48,P.tx);
   P.ty=Math.max(lo,Math.min(hi,P.ty))}
- function auto(){P.tx=w<700?w*.51+Math.sin(t*.5)*w*.03:w*.68+Math.sin(t*.42)*w*.1;P.ty=(w<700?box.t*.62:h*.4)+Math.sin(t*.8+.6)*h*.075}
+ function auto(){P.tx=w<700?w*.51+Math.sin(t*.5)*w*.03:(w<1150?w*.64+Math.sin(t*.42)*w*.05:w*.68+Math.sin(t*.42)*w*.1);P.ty=(w<700?box.t*.62:h*.4)+Math.sin(t*.8+.6)*h*.075}
  function step(d){t+=d;if(t-user>4||!user)auto();clamp();
   P.vx+=((P.tx-P.x)*5.2-P.vx*3.6)*d;P.vy+=((P.ty-P.y)*5.2-P.vy*3.6)*d;P.x+=P.vx*d;P.y+=P.vy*d;P.prop+=d*21;
   var want=Math.max(-.34,Math.min(.34,-P.vy/520-P.vx/2600));P.rot+=(want-P.rot)*Math.min(1,d*5);

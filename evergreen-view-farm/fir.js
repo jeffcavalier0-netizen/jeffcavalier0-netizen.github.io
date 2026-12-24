@@ -24,7 +24,7 @@ var ZW=20,ZH=26,zd=new Uint8Array(ZW*ZH*4),Z=[],tz,tS,tN,tP,D=1,W=0,H=0,ph=false
 function rnd(a,b){return a+Math.random()*(b-a)}
 function half(v){return v<.1?.03:v<.2?.03+(v-.1)*1.1:.14+(v-.2)*.42}
 for(var y=0;y<ZH;y++)for(var x=0;x<ZW;x++){var vx=(x+.5)/ZW,vy=(y+.5)/ZH;Z.push({r:1,g:0,gv:0,b:0,x:vx,y:vy,on:Math.abs(vx-.5)<half(vy)+.03&&vy>.08&&vy<.97})}
-function size(){var r=box.getBoundingClientRect();if(!r.width)return;D=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;ph=W<760;cv.width=W*D;cv.height=H*D;TH=ph?Math.min(H*.555,W*1.2):Math.min(H*.90,W*.62);TW=TH*AR;X=ph?W*.5:W*.69;Y=ph?H*.90:H*.975;while(fl.length<(ph?70:150))fl.push({x:Math.random()*2,y:Math.random(),s:rnd(1.8,6.5),w:rnd(0,6),k:Math.random()})}
+function size(){var r=box.getBoundingClientRect();if(!r.width)return;D=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;ph=W<760||W<H*.86;cv.width=W*D;cv.height=H*D;TH=ph?Math.min(H*.555,W*1.2):Math.min(H*.90,W*.62);TW=TH*AR;X=ph?W*.5:W*.69;Y=ph?H*.90:H*.975;while(fl.length<(ph?70:150))fl.push({x:Math.random()*2,y:Math.random(),s:rnd(1.8,6.5),w:rnd(0,6),k:Math.random()})}
 function px(z){return[X+(z.x-.5)*TW,Y+(z.y-1)*TH]}
 function drop(z,pw){if(!z||!z.on||z.r<.28)return;var p=px(z),m=z.r;z.r=0;z.gv+=rnd(5,9)*(pw||1);var n=1+Math.round(rnd(1,2.6)*m);for(var i=0;i<n&&cl.length<330;i++)cl.push({x:p[0]+rnd(-.03,.03)*TW,y:p[1]+rnd(-.02,.02)*TH,vx:rnd(-40,40)+bv*TH*.25*(1-z.y),vy:rnd(0,60),s:rnd(.014,.044)*TH*(.6+m*.4),t:rnd(0,60),gy:Y-TH*rnd(-.012,.10)});if(pf.length<150)pf.push({x:p[0],y:p[1],vx:rnd(-26,26),vy:rnd(14,60),s:rnd(.09,.19)*TH,l:1,t:rnd(91,160),a:.23});
 // what falls knocks the branch under it
