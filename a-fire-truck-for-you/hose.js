@@ -13,7 +13,7 @@ function size(){var r=box.getBoundingClientRect(),keep=B.length?B.map(function(b
  var foot=phone?box.querySelector('.ctl').offsetHeight+66:H>W*.75?130:0;
  S=Math.min(Math.max(W/IW,(H-foot)/IH),W/(phone?810:1130));if(S<W/IW)S=W/IW;
  ox=Math.min(0,Math.max(W-IW*S,W/2-(phone?690:790)*S));oy=H-foot-IH*S;k=phone?.56:Math.max(.86,Math.min(1.05,W/1440));
- turn.style.bottom='auto';turn.style.top=Math.round(oy+(phone?214:H<660?226:222)*S)+'px';turn.style.left=Math.round(Math.max(turn.offsetWidth/2+12,Math.min(W-turn.offsetWidth/2-12,ox+(phone?690:770)*S)))+'px';
+ turn.style.bottom='auto';turn.style.top=Math.round(oy+(phone?214:H<660?258:246)*S)+'px';turn.style.left=Math.round(Math.max(turn.offsetWidth/2+12,Math.min(W-turn.offsetWidth/2-12,ox+(phone?690:770)*S)))+'px';
  piv={x:W*(phone?.5:W<=960?.40:W<1100?.47:.565),y:H+(phone?-foot+104:14*k)};
  var sp=phone?[[972,444,150,1],[508,455,108,1],[405,806,150,0],[985,806,150,0]]:foot?[[1015,444,150,1],[508,455,104,1],[330,786,158,0],[1165,790,158,0],[640,752,160,0]]:SPOTS;
  B=sp.filter(function(s){var x=ox+s[0]*S,w=s[2]*S/2;return x-w>4&&x+w<W-4&&!(s[2]<95&&(phone||W<1300))}).map(function(s,i){return{x:ox+s[0]*S,y:oy+s[1]*S,w:s[2]*S*(phone?1.12:1),b:s[3],hp:keep&&keep[i]!=null?keep[i]:1,up:calm?1:0,a:keep&&keep[i]<=0?1:0,sh:0,d:.25+i*.16}});count()}
