@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gambell & Hunter Sailmakers, Rockport, Maine</title><meta name="description" content="Cross-cut and vertical cut sails, repairs, winter washing and storage, small boat rigging and canvas bags from an independent loft in Rockport, Maine."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<body class="home">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0b2136;color:#dfe9f3">Design concept for Gambell and Hunter Sailmakers. This is not their official website, which is <a style="color:inherit" href="https://www.gambellandhunter.net">www.gambellandhunter.net</a>.</div>
+<header>
+<a class="brand" href="index.html" aria-current="page">Gambell &amp; Hunter <span>Sailmakers</span></a>
+<nav aria-label="Pages"><a href="sails.html">Sails</a><a href="care.html">Repairs</a><a href="rigging.html">Rigging</a><a href="store.html">Bags</a><a href="loft.html">Loft</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero" aria-label="Mend the sail">
+<img class="still" src="img/still.webp" width="1440" height="772" alt="A tanbark red sail with a long rip, half sewn shut, blue sky and sea showing through">
+<canvas aria-hidden="true"></canvas>
+<div class="words">
+<h1>We make your sails, then we look after them.</h1>
+</div>
+<div class="acts"><button class="sew" type="button">Hold to sew</button><button class="again" type="button" hidden>Rip it open again</button><a class="plain" href="care.html">Send us a torn one</a></div>
+<p class="say" aria-hidden="true">Drag the needle</p>
+<div class="grip" tabindex="0" role="slider" aria-label="Needle. Move right to sew the rip shut" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+</section>
+<script src="sew.js" defer></script>
+
+<section class="people">
+<div class="t"><h2>The people who answer the phone are the people who sew your sail.</h2>
+<p>We are a small independent loft. When you call or write, you deal directly with the ones who will be making your sails, from start to finish.</p>
+<a class="btn dark" href="loft.html">Meet the loft</a></div>
+<figure><img src="img/jenny-steve.webp" width="846" height="612" alt="Steve and Jenny smiling under the blue and white Gambell and Hunter Sailmakers sign"><figcaption>Steve and Jenny outside the loft in Rockport</figcaption></figure>
+</section>
+
+<section class="sizer" id="size">
+<div class="draw"><svg viewBox="0 0 520 620" role="img" aria-label="Your sail, drawn to the size you set"><defs><pattern id="pn" width="60" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><path d="M0 43h60" stroke="rgba(0,0,0,.22)" stroke-width="2"/></pattern></defs><path id="sl"/><path id="sp"/><path id="mast" d="M70 20V600"/><path id="boom"/><circle class="rg" r="9" id="c1"/><circle class="rg" r="9" id="c2"/><circle class="rg" r="9" id="c3"/><text id="tl"></text><text id="tf"></text></svg></div>
+<form class="set" id="sizer">
+<h2>How big is your sail?</h2>
+<p>A quote starts with square footage and the finish you want. Set both here.</p>
+<label>Up the mast <output id="ol"></output><input type="range" id="luff" min="6" max="60" value="22" step=".5"></label>
+<label>Along the boom <output id="of"></output><input type="range" id="foot" min="3" max="30" value="10" step=".5"></label>
+<p class="area"><strong id="sq"></strong> square feet</p>
+<fieldset><legend>Cloth</legend><div class="sw"><label><input type="radio" name="cl" value="white" checked><i style="--c:#f7f3ea"></i>White</label><label><input type="radio" name="cl" value="tanbark red"><i style="--c:#8f2426"></i>Tanbark</label><label><input type="radio" name="cl" value="storm orange"><i style="--c:#ff5a1f"></i>Storm orange</label><label><input type="radio" name="cl" value="blue"><i style="--c:#1d56d6"></i>Blue</label></div></fieldset>
+<fieldset><legend>Corners</legend><div class="pick"><label><input type="radio" name="fi" value="pressed stainless corner rings" checked><span>Pressed stainless rings</span></label><label><input type="radio" name="fi" value="hand sewn rings and hand sewn bolt rope"><span>Hand sewn rings and bolt rope</span></label></div></fieldset>
+<a class="btn orange" id="send" href="mailto:info@gambellandhunter.net">Email this to the loft</a>
+<p class="fine">This opens in your email app. Nothing goes out until you send it. The number is a plain straight-sided triangle, enough to start the talk.</p>
+</form>
+</section>
+
+<section class="corner">
+<img src="img/red-corner.webp" width="1242" height="934" alt="Corner of a deep red sail with a leather patch, white hand stitching and a steel ring">
+<div><h2>A corner takes all the pull.</h2><p>So it gets leather, a ring, and stitches you can count.</p></div>
+</section>
+
+<section class="fix">
+<h2>What’s wrong with it?</h2>
+<div class="tabs" role="tablist" aria-label="What is wrong with your sail"><button role="tab" aria-selected="true" aria-controls="fx" id="t0">It’s dirty</button><button role="tab" aria-selected="false" aria-controls="fx" id="t1" tabindex="-1">It’s torn</button><button role="tab" aria-selected="false" aria-controls="fx" id="t2" tabindex="-1">The boat is put away</button></div>
+<div class="ans" id="fx" role="tabpanel" aria-labelledby="t0" tabindex="0"><img src="img/label.webp" width="697" height="934" alt=""><div><h3></h3><p></p><a class="btn dark" href="care.html">How it works</a></div></div>
+</section>
+
+<section class="bags">
+<div class="pic"><canvas id="bag" width="1000" height="1000" role="img" aria-label="Cotton duck rigging bags on a workbench, front bag shown with the strap color you pick"></canvas></div>
+<div class="t"><h2>Pick a strap.</h2><p>The rigging bag is cotton duck, 11 inches high, with pockets and a solid brass snap. People use it for tools, for the garden and for lunch.</p>
+<div class="straps" id="straps" role="group" aria-label="Strap color"></div>
+<p class="now"><strong id="sname">Navy</strong> $100</p>
+<a class="btn gold" href="store.html">All the bags</a></div>
+</section>
+
+<section class="water"><img src="img/catboat.webp" width="1250" height="934" alt="A small green boat under three white sails on blue water"><div><h2>Dinghy, cruiser or classic schooner.</h2><p>Over 40 years of sails for New England and beyond. No project is too big or too small.</p><a class="btn" href="sails.html">How we build a sail</a></div></section>
+
+</main>
+<footer>
+<p class="big">Call before you drive over. Errands can take us out of the shop.</p>
+<div class="cols">
+<p>519 West Street<br>Rockport, Maine 04856<br>East side of the building, across from the three bay garage</p>
+<p><a href="tel:+12072363561">207-236-3561</a><br><a href="mailto:info@gambellandhunter.net">info@gambellandhunter.net</a><br><a href="https://www.instagram.com/gambellandhunter/">Instagram</a></p>
+<p>Monday to Friday, 9 to 4<br><span class="open" aria-live="polite"></span></p>
+</div>
+</footer>
+</body>
+</html>
