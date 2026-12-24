@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Root Beer Stand, Sharonville, Ohio</title><meta name="description" content="Root beer made on site since 1957 with water from our own well, footlong cheese coneys, burgers and floats on Reading Road in Sharonville, Ohio."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<body class="home">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#2b1408;color:#ffe9c4">Design concept for The Root Beer Stand. This is not their official website, which is <a style="color:inherit" href="https://therootbeerstand.com">therootbeerstand.com</a>.</div>
+<header class="top">
+<a class="logo" href="index.html" aria-current="page">The Root Beer Stand</a>
+<nav aria-label="Pages"><a href="menu.html">Menu</a><a href="story.html">Story</a><a href="hats.html">Hats</a><a href="jobs.html">Jobs</a><a href="visit.html">Visit</a></nav>
+<a class="tel" href="tel:+15137694349">513-769-4349</a>
+</header>
+<main id="main">
+
+<section class="hero" id="hero" aria-label="Pour a root beer">
+<div class="scene" id="scene">
+<picture><source media="(max-aspect-ratio:159/100)" srcset="img/hero-m.jpg" width="1170" height="929"><img class="heroimg" src="img/hero.jpg" width="1900" height="949" alt="Our black mug and our white mug on the bar, under the hats"></picture>
+<canvas id="tap" aria-hidden="true"></canvas>
+</div>
+<div class="herotext">
+<h1>Root beer, made right here since 1957</h1>
+<p id="say">Hold to pour. Move it over a mug.</p>
+</div>
+<button id="pour" class="pour" type="button">Hold to pour</button>
+</section>
+<section class="now">
+<p class="nowline" data-open>Closed for the season</p>
+<p data-next>We open in the middle of March. Call or check Facebook for the day.</p>
+<a class="btn" href="visit.html">Find us</a>
+</section>
+<section class="well" id="well">
+<div class="shaft"><div class="sky"></div><div class="dirt"></div><div class="rock"></div><div class="water"></div></div>
+<div class="wellcard">
+<h2><span id="feet">0</span> feet down</h2>
+<p id="wellnote">This is the ground under Reading Road.</p>
+</div>
+</section>
+<section class="day">
+<h2>One summer day at the counter</h2>
+<canvas id="dogs" role="img" aria-label="Five hundred little hot dogs, the number we serve on a typical summer day"></canvas>
+<p class="daynote"><b>More than 500 hot dogs</b> and <b>more than 100 gallons of root beer</b> on a typical day. Run your hand over them, they jump.</p>
+</section>
+<section class="coney">
+<img src="img/coney.jpg" width="814" height="611" alt="A footlong under a pile of shredded cheddar" loading="lazy">
+<div>
+<h2>The footlong everybody asks for</h2>
+<p>Twelve inches of hot dog, Catherine Clark’s chili from 1957, cheese, mustard and onion. The chili recipe is still a secret.</p>
+<ul class="three"><li><b>$3.75</b> to $5.75, 12 inch footlong</li><li><b>$2.75</b> to $4.25, 6 inch hot dog</li><li><b>$6.00</b> to $7.50, the Timmy Dog with everything we have</li></ul>
+<a class="btn dark" href="menu.html">See the menu and fill a tray</a>
+</div>
+</section>
+<section class="lid">
+<img src="img/hats.jpg" width="1266" height="949" alt="Our covered bar with its leather stools, a fan and caps hanging from the orange ceiling" loading="lazy">
+<div class="lidtext"><h2>Look up</h2><p>A truck driver left his hat on the counter in the sixties. We hung it up so he’d remember it. Then a driver from the other company wanted his up there too.</p><a class="btn" href="hats.html">How the ceiling filled up</a></div>
+</section>
+<section class="crowd">
+<div>
+<h2>Root beer for a crowd</h2>
+<p>We sell it by the gallon and half gallon, $4.00 to $7.50. Work out how much to pick up.</p>
+</div>
+<form id="crowd" onsubmit="return false">
+<label>How many people <input id="cp" type="range" min="2" max="60" value="12"><output id="cpo">12</output></label>
+<fieldset><legend>Cup size</legend>
+<label><input type="radio" name="oz" value="12" checked> 12 oz, our small</label>
+<label><input type="radio" name="oz" value="20"> 20 oz, our large</label></fieldset>
+<label>Cups each <input id="ce" type="range" min="1" max="4" value="1"><output id="ceo">1</output></label>
+<p class="jugs" id="jugs" aria-hidden="true"></p>
+<p class="answer" id="cans" aria-live="polite">Bring home 1 and a half gallons.</p>
+</form>
+</section>
+<section class="press">
+<p><b>Number 12</b> of the Top 100 Places in Cincinnati and the best place to quaff a root beer in town, says Cincinnati Magazine.</p>
+<p>Our quarter pounder made the list of the <b>top 45 burgers</b> in Cincy in 2015.</p>
+</section>
+<script src="tap.js" defer></script>
+
+</main>
+<footer>
+<p class="big">Where friends meet and eat!</p>
+<div class="cols">
+<p>11566 Reading Rd.<br>Sharonville, Ohio 45241</p>
+<p><a href="tel:+15137694349">513-769-4349</a><br><a class="mail" href="mailto:rbstand@gmail.com">rbstand@gmail.com</a></p>
+<p>In season, 11 am to 8 pm daily<br><span data-open>Closed for the season</span></p>
+<p><a href="https://www.facebook.com/therootbeerstand">Facebook</a><br><a href="https://www.instagram.com/therootbeerstand/">Instagram</a></p>
+</div>
+</footer>
+</body>
+</html>
