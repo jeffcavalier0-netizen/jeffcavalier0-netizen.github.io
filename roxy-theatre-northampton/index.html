@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Roxy Theatre, Northampton, Pennsylvania</title><meta name="description" content="Movies for $5 in a restored 1933 art deco theatre on Main Street in Northampton, PA. Free parking behind the building, tickets at the box office."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<body class="home">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#ffc94a;color:#1a0d26">Design concept for Roxy Theatre. This is not their official website, which is <a style="color:inherit" href="https://roxytheaternorthampton.com">roxytheaternorthampton.com</a>.</div>
+<header class="top">
+<a class="logo" href="index.html" aria-current="page">Roxy <span>Northampton, Pennsylvania</span></a>
+<nav aria-label="Pages"><a href="tickets.html">Tickets</a><a href="house.html">The house</a><a href="history.html">History</a><a href="organ.html">Organ</a><a href="visit.html">Visit</a></nav>
+<a class="tel" href="tel:+16102627699">610-262-ROXY</a>
+</header>
+<main id="main">
+
+<section class="hero" id="hero" aria-label="The marquee at night">
+<div class="scene" id="scene">
+<picture><source media="(max-aspect-ratio:159/100)" srcset="img/hero-m.jpg" width="1185" height="771"><img class="heroimg" src="img/hero.jpg" width="1900" height="771" alt="Our marquee on Main Street at night with its rows of yellow bulbs, blue tubes and neon music notes"></picture>
+<canvas id="bulbs" aria-hidden="true"></canvas>
+</div>
+<div class="herotext"><h1>Movies on Main Street for $5</h1></div>
+<div class="heroctl">
+<button id="switch" class="switch" type="button" aria-pressed="true"><i></i><span>Lights</span></button>
+<label class="board">Put your words on our board<input id="words" maxlength="20" value="SEE YOU AT THE ROXY" autocomplete="off" spellcheck="false"></label>
+</div>
+</section>
+<section class="roll">
+<div class="rolltext"><h2>Five dollars</h2>
+<p>That’s admission. Buy tickets on your way in, at the box office. We don’t sell them ahead.</p>
+<div class="step"><button type="button" data-n="-1" aria-label="One less">&minus;</button><output id="many">2</output><button type="button" data-n="1" aria-label="One more">+</button></div>
+<p class="sum" id="sum" aria-live="polite">2 tickets, $10</p>
+<a class="btn" href="tickets.html">Add popcorn and drinks</a></div>
+<div class="strip" id="strip" aria-hidden="true"></div>
+</section>
+<section class="doors">
+<h2>When do the doors open?</h2>
+<p>Box office and doors open 25 minutes before every showtime.</p>
+<div class="times" id="times"><button type="button" data-t="13:00">1:00 show</button><button type="button" data-t="14:00">2:00 show</button><button type="button" data-t="19:00" aria-pressed="true">7:00 show</button></div>
+<div class="clock"><svg viewBox="0 0 400 400" role="img" aria-label="Clock"><circle cx="200" cy="200" r="190"/><g id="ticks"></g><path id="wedge"/><line id="hh" x1="200" y1="200" x2="200" y2="100"/><line id="mh" x1="200" y1="200" x2="200" y2="50"/><circle class="pin" cx="200" cy="200" r="12"/></svg>
+<p class="big" id="dt" aria-live="polite">6:35</p></div>
+<p class="fine">For this week’s picture and times call <a href="tel:+16102627699">610-262-7699</a>.</p>
+</section>
+<section class="acts">
+<h2>Before it was a quiet night at the movies</h2>
+<p>In the 1970s these people played our stage.</p>
+<ul id="acts"><li>Bruce Springsteen</li><li>Billy Joel</li><li>John Belushi</li><li>Blood, Sweat &amp; Tears</li><li>Martin Mull</li><li>Gilda Radner</li><li>KISS</li><li>Golden Earring</li><li>Melissa Manchester</li><li>The Sensational Alex Harvey Band</li></ul>
+<a class="btn" href="history.html">A hundred years on this corner</a>
+</section>
+<section class="inside">
+<img src="img/foyer.jpg" width="1190" height="896" alt="The foyer with a velvet rope, looking through open doors to the lit concession stand" loading="lazy">
+<img src="img/sconce.jpg" width="544" height="814" alt="A fan shaped glass wall lamp glowing on a red wall" loading="lazy">
+<div><h2>1933, looked after</h2><p>Architect David Supowitz gave the house its art deco look in the summer of 1933. In 2010 we repainted the auditorium, hung new curtains and put in new seats and carpet.</p><a class="btn" href="house.html">Walk through</a></div>
+</section>
+<section class="hundred">
+<p>Sorry, we can’t take $100 bills. Everything here costs less than a five or right at it.</p>
+</section>
+<script src="bulbdata.js" defer></script>
+<script src="bulbs.js" defer></script>
+
+</main>
+<footer>
+<p class="fname">Roxy Theatre</p>
+<div class="fcols">
+<p>2004 Main Street<br>Northampton, PA 18067</p>
+<p><a href="tel:+16102627699">610-262-7699</a><br><a class="mail" href="mailto:roxy1933@aol.com">roxy1933@aol.com</a></p>
+<p>Free parking behind the theatre<br><a href="https://www.facebook.com/Roxy-Theatre-113956681968116/">Facebook</a></p>
+<p>Roxy Management Company, Inc.</p>
+</div>
+</footer>
+</body>
+</html>
