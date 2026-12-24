@@ -58,7 +58,7 @@ const top=()=>{if(im.lid.naturalWidth){g.save();g.translate(B.x+B.w*.5+lid.x,B.y
 if(lid.t>.45)top();if(im.body.naturalWidth)g.drawImage(im.body,B.x,B.y,B.w,B.h);if(lid.t<=.45)top();
 ribbon();for(const f of flies)if(f.z>=.6&&!f.from)f.draw(g,U)}
 function loop(t){if(!run)return;const dt=Math.min(.05,(t-last)/1000||.016);last=t;step(dt);paint();requestAnimationFrame(loop)}
-function kick(){if(calm){for(let i=0;i<150;i++)step(.05);paint();return}if(run||!vis||document.hidden)return;run=true;last=performance.now();requestAnimationFrame(loop)}
+function kick(){if(!rope.length)return;if(calm){for(let i=0;i<150;i++)step(.05);paint();return}if(run||!vis||document.hidden)return;run=true;last=performance.now();requestAnimationFrame(loop)}
 new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis){if(!calm)kick()}else run=false}).observe(H);document.addEventListener('visibilitychange',()=>{if(document.hidden)run=false;else if(!calm)kick()});
 // hand
 const at=e=>{const b=H.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};let moved=0,s0=null;
