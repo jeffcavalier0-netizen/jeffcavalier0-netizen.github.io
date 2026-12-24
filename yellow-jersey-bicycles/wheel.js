@@ -1,0 +1,55 @@
+/* A bicycle wheel in three dimensions. The rim and tire skin is unwrapped from a photo of a wheel built in the shop. */
+(function(){'use strict';
+var V='attribute vec3 p;attribute vec3 n;attribute vec2 t;uniform mat4 m,vp;uniform float a;uniform vec4 d1,d2;varying vec2 vt;varying vec3 vn;varying vec3 vw;varying float vr;'+
+'float bump(float x,vec4 q){float e=0.;for(int i=0;i<3;i++){float c=i==0?q.x:i==1?q.y:q.z;float g=mod(x-c+3.14159265,6.2831853)-3.14159265;float h=i==0?d2.x:i==1?d2.y:d2.z;e+=h*exp(-g*g*3.2);}return e;}'+
+'void main(){float th=atan(p.y,p.x);float r=length(p.xy);float w=bump(th,d1)*smoothstep(.12,1.,r);vec3 q=vec3(p.xy,p.z+w);vec4 W=m*vec4(q,1.);vw=W.xyz;vn=(m*vec4(n,0.)).xyz;vt=t;vr=r;gl_Position=vp*W;}';
+var F='precision mediump float;varying vec2 vt;varying vec3 vn;varying vec3 vw;varying float vr;uniform sampler2D s;uniform vec3 c,eye;uniform float k,b,al,tint;uniform vec3 rc,tc;'+
+'void main(){vec3 N=normalize(vn);vec3 L=normalize(vec3(-.45,.8,.65)),E=normalize(eye-vw);if(dot(N,E)<0.)N=-N;vec3 col=c;float gl=.5;'+
+'if(k>.5&&k<1.5){vec4 q=vec4(0.);for(int i=0;i<9;i++){q+=texture2D(s,vec2(vt.x+(float(i)-4.)*b,vt.y));}q/=9.;col=q.rgb;if(tint>.5){float g=dot(q.rgb,vec3(.3,.59,.11));col=vt.y>.47?tc*(.35+g*1.9):rc*(.25+g*1.35);}gl=vt.y>.47?.12:.6;}'+
+'float df=max(dot(N,L),0.);vec3 H=normalize(L+E);float sp=pow(max(dot(N,H),0.),k>1.5?60.:28.);float rim=pow(1.-max(dot(N,E),0.),3.);vec3 o=k>.5&&k<1.5?col*(.62+.62*df)+gl*sp*.55+rim*.06:col*(.38+.75*df)+sp*(k>1.5?1.1:.5)+rim*.18;gl_FragColor=vec4(o*al,al);}';
+function mul(a,b){var o=new Float32Array(16);for(var i=0;i<4;i++)for(var j=0;j<4;j++){var s=0;for(var k=0;k<4;k++)s+=a[k*4+j]*b[i*4+k];o[i*4+j]=s}return o}
+function rotY(a){var c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,0,0,0,1])}
+function rotZ(a){var c=Math.cos(a),s=Math.sin(a);return new Float32Array([c,s,0,0,-s,c,0,0,0,0,1,0,0,0,0,1])}
+function look(e,t){var z=nz([e[0]-t[0],e[1]-t[1],e[2]-t[2]]),x=nz(cr([0,1,0],z)),y=cr(z,x);return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1])}
+function nz(a){var l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}function cr(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function persp(f,as,n,q){var t=1/Math.tan(f/2);return new Float32Array([t/as,0,0,0,0,t,0,0,0,0,(q+n)/(n-q),-1,0,0,2*q*n/(n-q),0])}
+function Mesh(){this.v=[];this.i=[]}
+Mesh.prototype.add=function(p,n,t){this.v.push(p[0],p[1],p[2],n[0],n[1],n[2],t[0],t[1]);return this.v.length/8-1};
+Mesh.prototype.quad=function(a,b,c,d){this.i.push(a,b,c,a,c,d)};
+function tube(M,A,B,ra,rb,seg,cap){var d=nz([B[0]-A[0],B[1]-A[1],B[2]-A[2]]),u=nz(Math.abs(d[2])<.9?cr(d,[0,0,1]):cr(d,[1,0,0])),w=cr(d,u),P=[];for(var i=0;i<=seg;i++){var a=i/seg*6.2831853,c=Math.cos(a),s=Math.sin(a),n=[u[0]*c+w[0]*s,u[1]*c+w[1]*s,u[2]*c+w[2]*s];P.push(M.add([A[0]+n[0]*ra,A[1]+n[1]*ra,A[2]+n[2]*ra],n,[0,0]),M.add([B[0]+n[0]*rb,B[1]+n[1]*rb,B[2]+n[2]*rb],n,[1,1]))}
+ for(i=0;i<seg;i++)M.quad(P[i*2],P[i*2+2],P[i*2+3],P[i*2+1]);if(cap)[[A,-1,ra],[B,1,rb]].forEach(function(q){var n=[d[0]*q[1],d[1]*q[1],d[2]*q[1]],c0=M.add(q[0],n,[0,0]),L=[];for(var i=0;i<=seg;i++){var a=i/seg*6.2831853,c=Math.cos(a)*q[2],s=Math.sin(a)*q[2];L.push(M.add([q[0][0]+u[0]*c+w[0]*s,q[0][1]+u[1]*c+w[1]*s,q[0][2]+u[2]*c+w[2]*s],n,[0,0]))}for(i=0;i<seg;i++)M.i.push(c0,L[i],L[i+1])})}
+function box(M,c,h,q){var A=[[1,0,0],[0,1,0],[0,0,1]];q=q||0;for(var a=0;a<3;a++)for(var s=-1;s<=1;s+=2){var n=[0,0,0];n[a]=s;var b=(a+1)%3,e=(a+2)%3,I=[];[[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(k){var p=[0,0,0];p[a]=s*h[a];p[b]=k[0]*h[b];p[e]=k[1]*h[e];I.push(M.add([c[0]+p[0],c[1]+p[1],c[2]+p[2]],n,[0,0]))});M.quad(I[0],I[1],I[2],I[3])}}
+function Wheel(cv,o){o=o||{};var g=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});if(!g)return null;
+ function sh(t,s){var x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);return x}
+ var P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,V));g.attachShader(P,sh(g.FRAGMENT_SHADER,F));g.bindAttribLocation(P,0,'p');g.bindAttribLocation(P,1,'n');g.bindAttribLocation(P,2,'t');g.linkProgram(P);g.useProgram(P);var U={};['m','vp','a','d1','d2','s','c','eye','k','b','al','tint','rc','tc'].forEach(function(n){U[n]=g.getUniformLocation(P,n)});
+ function up(M){var b=g.createBuffer(),i=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,b);g.bufferData(g.ARRAY_BUFFER,new Float32Array(M.v),g.STATIC_DRAW);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,i);g.bufferData(g.ELEMENT_ARRAY_BUFFER,new Uint16Array(M.i),g.STATIC_DRAW);return{b:b,i:i,n:M.i.length}}
+ function dr(m){g.bindBuffer(g.ARRAY_BUFFER,m.b);g.bindBuffer(g.ELEMENT_ARRAY_BUFFER,m.i);g.enableVertexAttribArray(0);g.enableVertexAttribArray(1);g.enableVertexAttribArray(2);g.vertexAttribPointer(0,3,g.FLOAT,false,32,0);g.vertexAttribPointer(1,3,g.FLOAT,false,32,12);g.vertexAttribPointer(2,2,g.FLOAT,false,32,24);g.drawElements(g.TRIANGLES,m.n,g.UNSIGNED_SHORT,0)}
+ /* ring profile: [radius, depth, v on the photo strip]. v 0 = inside edge of the rim, 1 = outside of the tire */
+ var pr=[[.842,.0,.0],[.848,.018,.02],[.868,.03,.1],[.905,.033,.3],[.934,.034,.46],[.936,.03,.48],[.95,.036,.6],[.968,.035,.74],[.986,.024,.88],[.997,.01,.97],[1,0,1]],R=new Mesh(),N=168,full=pr.concat(pr.slice(1,-1).reverse().map(function(q){return[q[0],-q[1],q[2]]})),J=full.length;
+ for(var i=0;i<=N;i++){var a=i/N*6.2831853,c=Math.cos(a),s=Math.sin(a);for(var j=0;j<=J;j++){var q=full[j%J],q0=full[(j+J-1)%J],q1=full[(j+1)%J],tr=q1[0]-q0[0],tz=q1[1]-q0[1],l=Math.hypot(tr,tz)||1,nr=-tz/l,nzv=tr/l;/* outward */if(nr*(q[0]-.92)+nzv*q[1]<0){nr=-nr;nzv=-nzv}R.add([q[0]*c,q[0]*s,q[1]],[nr*c,nr*s,nzv],[a/6.2831853,q[2]])}}
+ for(i=0;i<N;i++)for(j=0;j<J;j++){var A=i*(J+1)+j;R.quad(A,A+1,A+J+2,A+J+1)}
+ var ring=up(R),S=new Mesh(),ns=o.spokes||32,hr=.062,hw=.085;
+ for(i=0;i<ns;i++){var side=i%2?1:-1,an=i/ns*6.2831853,ha=an+(i%4<2?1:-1)*1.12;tube(S,[Math.cos(ha)*hr,Math.sin(ha)*hr,side*hw*.8],[Math.cos(an)*.845,Math.sin(an)*.845,side*.006],.0042,.0042,5)}
+ var spk=up(S),NP=new Mesh();for(i=0;i<ns;i++){an=i/ns*6.2831853;tube(NP,[Math.cos(an)*.812,Math.sin(an)*.812,(i%2?1:-1)*.009],[Math.cos(an)*.846,Math.sin(an)*.846,(i%2?1:-1)*.006],.0075,.0095,6)}var nip=up(NP);
+ var Hb=new Mesh();tube(Hb,[0,0,-hw],[0,0,hw],.034,.034,20);tube(Hb,[0,0,hw*.72],[0,0,hw*.88],.074,.074,24,1);tube(Hb,[0,0,-hw*.88],[0,0,-hw*.72],.074,.074,24,1);tube(Hb,[0,0,hw*.88],[0,0,hw*1.12],.042,.03,18,1);tube(Hb,[0,0,-hw*1.12],[0,0,-hw*.88],.03,.042,18,1);var hub=up(Hb),Ax=new Mesh();tube(Ax,[0,0,-.2],[0,0,.2],.013,.013,12,1);tube(Ax,[0,0,.125],[0,0,.15],.027,.027,6,1);tube(Ax,[0,0,-.15],[0,0,-.125],.027,.027,6,1);var axle=up(Ax);
+ var St=null,Pd=null,Pd2=null;if(o.stand){var T=new Mesh();[1,-1].forEach(function(s){box(T,[0,-.56,s*.19],[.045,.62,.016]);box(T,[0,-1.17,s*.13],[.06,.03,.1])});box(T,[0,-1.2,0],[.34,.035,.24]);box(T,[.0,-1.13,0],[.05,.06,.03]);St=up(T);
+  /* arms that hold the two feelers at the top of the wheel */
+  var G=new Mesh();tube(G,[-.02,-1.1,-.3],[-.02,.955,-.3],.016,.016,10,1);tube(G,[-.02,.955,-.3],[-.02,.955,-.12],.016,.016,10,1);tube(G,[-.02,-1.1,.3],[-.02,.955,.3],.016,.016,10,1);tube(G,[-.02,.955,.3],[-.02,.955,.12],.016,.016,10,1);box(G,[0,-1.17,0],[.05,.025,.32]);this.arm=up(G);
+  var p1=new Mesh();box(p1,[0,.905,-.105],[.075,.026,.022]);Pd=up(p1);var p2=new Mesh();box(p2,[0,.905,.105],[.075,.026,.022]);Pd2=up(p2)}
+ var tex=g.createTexture(),ready=false,W=0,H=0,self=this;g.bindTexture(g.TEXTURE_2D,tex);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array([90,90,90,255]));
+ var im=new Image();im.onload=function(){g.bindTexture(g.TEXTURE_2D,tex);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,im);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.REPEAT);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);ready=true;o.onready&&o.onready()};im.src=o.src||'img/rimstrip.jpg';
+ this.size=function(){var r=Math.min(1.4,window.devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=Math.max(2,W*r);cv.height=Math.max(2,H*r);g.viewport(0,0,cv.width,cv.height)};
+ this.ready=function(){return ready};this.pads=[0,0];
+ /* st: spin angle, speed, bumps [{a,h}x3], yaw, dist, cx, cy */
+ this.draw=function(st){if(!W)self.size();g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT|g.DEPTH_BUFFER_BIT);g.enable(g.DEPTH_TEST);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
+  var e=st.eye||[0,.18,3.5],t=st.at||[0,0,0],f=st.fov||.62,vp=mul(persp(f,W/H,.1,20),look(e,t));if(st.shift){vp[8]-=0;var sx=st.shift[0],sy=st.shift[1];for(var i=0;i<4;i++){vp[i*4]+=sx*vp[i*4+3];vp[i*4+1]+=sy*vp[i*4+3]}}
+  g.uniformMatrix4fv(U.vp,false,vp);g.uniform3fv(U.eye,e);var Y=rotY(st.yaw),M=mul(Y,rotZ(st.spin)),B=st.b||[{a:0,h:0},{a:0,h:0},{a:0,h:0}];g.uniform4f(U.d1,B[0].a,B[1].a,B[2].a,0);g.uniform4f(U.d2,0,0,0,0);g.uniform1f(U.al,1);g.uniform1f(U.tint,0);
+  if(St){g.uniformMatrix4fv(U.m,false,Y);g.uniform1f(U.k,0);g.uniform3f(U.c,.13,.33,.72);dr(St);g.uniform3f(U.c,.62,.66,.7);dr(self.arm);var pc=function(v){g.uniform3f(U.c,.95*v+.93*(1-v),.18*v+.62*(1-v),.1*v+.1*(1-v))};var mv=function(z){return mul(Y,new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,z,1]))},pu=st.push||0;g.uniformMatrix4fv(U.m,false,mv(Math.min(0,pu)));pc(self.pads[0]);dr(Pd);g.uniformMatrix4fv(U.m,false,mv(Math.max(0,pu)));pc(self.pads[1]);dr(Pd2);g.uniformMatrix4fv(U.m,false,Y);g.uniform1f(U.k,2);g.uniform3f(U.c,.6,.62,.65)}
+  g.uniformMatrix4fv(U.m,false,M);g.uniform1f(U.k,2);g.uniform3f(U.c,.6,.62,.66);dr(axle);var hc=st.hub||[.62,.08,.6];g.uniform3f(U.c,hc[0],hc[1],hc[2]);dr(hub);
+  g.uniform4f(U.d2,B[0].h,B[1].h,B[2].h,0);g.uniform1f(U.k,2);var v=Math.abs(st.speed||0),gh=v>5?Math.min(5,2+Math.floor(v/5)):1;var sc=st.spoke||[.72,.75,.8];g.uniform3f(U.c,sc[0],sc[1],sc[2]);
+  if(gh>1)g.depthMask(false);for(i=0;i<gh;i++){g.uniformMatrix4fv(U.m,false,gh>1?mul(Y,rotZ(st.spin-i*.028)):M);g.uniform1f(U.al,gh>1?.75/gh:1);dr(spk);g.uniform3f(U.c,.8,.66,.38);dr(nip);g.uniform3f(U.c,sc[0],sc[1],sc[2])}g.depthMask(true);
+  g.uniformMatrix4fv(U.m,false,M);g.uniform1f(U.al,1);g.uniform1f(U.k,1);g.uniform1f(U.b,Math.min(.02,v*.0009));if(st.rim){g.uniform1f(U.tint,1);g.uniform3fv(U.rc,st.rim);g.uniform3fv(U.tc,st.tire)}g.bindTexture(g.TEXTURE_2D,tex);dr(ring)};
+ /* where a point on the un-spun wheel lands on screen, 0..1 */
+ this.at=function(p,st){var e=st.eye||[0,.18,3.5],t=st.at||[0,0,0],vp=mul(persp(st.fov||.62,W/H,.1,20),look(e,t)),q=mul(vp,rotY(st.yaw)),x=q[0]*p[0]+q[4]*p[1]+q[8]*p[2]+q[12],y=q[1]*p[0]+q[5]*p[1]+q[9]*p[2]+q[13],w=q[3]*p[0]+q[7]*p[1]+q[11]*p[2]+q[15],s=st.shift||[0,0];return[(x/w+s[0])*.5+.5,.5-(y/w+s[1])*.5]}}
+window.makeWheel=function(cv,o){try{var w=new Wheel(cv,o);return w.draw?w:null}catch(e){return null}};
+})();
