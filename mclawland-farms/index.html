@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>McLawland Farms, you pick flowers in Charlotte, NC</title><meta name="description" content="You pick flowers, blueberries and figs on a certified naturally grown farm on the edge of Charlotte, North Carolina."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script>document.documentElement.className='js'</script></head>
+<body class="home"><div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#2B1130;color:#fff">Design concept for McLawland Farms. This is not their official website, which is <a style="color:inherit" href="https://sites.google.com/view/mclawlandfarms">sites.google.com/view/mclawlandfarms</a>.</div>
+<header><a class="who" href="index.html" aria-current="page">McLawland Farms</a>
+<nav aria-label="Pages"><a href="flowers.html">Flowers</a><a href="fruit.html">Berries<span> and figs</span></a><a href="visit.html">Visits</a><a href="farm.html">Our farm</a><a href="contact.html">Contact</a></nav></header>
+<main>
+<section class="hero">
+<div id="bloom"><canvas aria-hidden="true"></canvas><img class="cut0" src="img/dahlia-cut.webp" width="810" height="860" alt="A pink and yellow dahlia from the farm, wet with rain"></div>
+<div class="say"><h1>Pick your own flowers on a farm in Charlotte</h1><p class="sea" data-season>Closed for winter. Back in March 2027.</p>
+<div class="btns"><button id="open" type="button"><i></i><b>Hold to open it</b></button><button id="cut" type="button" hidden>Cut it for the jar</button></div></div>
+<div id="jar"><svg class="stems" viewBox="0 0 200 250" aria-hidden="true"></svg><div class="in"></div>
+<svg viewBox="0 0 200 250" aria-hidden="true"><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".16" stop-color="#fff" stop-opacity=".10"/><stop offset=".8" stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#fff" stop-opacity=".45"/></linearGradient></defs>
+<path d="M48 34h104v14c0 9 26 15 26 40v130c0 16-8 24-24 24H46c-16 0-24-8-24-24V88c0-25 26-31 26-40z" fill="url(#gl)" stroke="#fff" stroke-opacity=".75" stroke-width="2.4"/><path d="M25 112h150v104c0 14-7 22-21 22H46c-14 0-21-8-21-22z" fill="#dff3ff" fill-opacity=".20"/><path d="M25 112q75 9 150 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M38 96v112" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/><path d="M164 100v60" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3"><path d="M46 16h108v18H46z" fill="#fff" fill-opacity=".28"/><path d="M46 25h108"/></g></svg></div>
+<p id="say" aria-live="polite"></p>
+</section>
+
+<section class="jars" id="jars"><div class="head"><h2>Pay by the jar</h2><p>Fill it with whatever is blooming. Jars, scissors and a quick cutting demo are included, and there’s a greenery bar at the end.</p></div>
+<div class="pick">
+<div class="shelf" role="radiogroup" aria-label="Jar size">
+<button type="button" role="radio" aria-checked="false" data-p="14" data-f="0" data-n="Specialty farmhouse jar"><svg viewBox="0 0 90 120" style="--h:.62"><use href="#mj"/></svg><b>Farmhouse</b><span>$14</span></button>
+<button type="button" role="radio" aria-checked="false" data-p="20" data-f="0" data-n="Pint jar"><svg viewBox="0 0 90 120" style="--h:.72"><use href="#mj"/></svg><b>Pint</b><span>$20</span></button>
+<button type="button" role="radio" aria-checked="true" data-p="28" data-f="3" data-n="Premium quart jar"><svg viewBox="0 0 90 120" style="--h:.88"><use href="#mj"/></svg><b>Quart</b><span>$28</span></button>
+<button type="button" role="radio" aria-checked="false" data-p="38" data-f="5" data-n="VIP jar"><svg viewBox="0 0 90 120" style="--h:1"><use href="#mj"/></svg><b>VIP</b><span>$38</span></button></div>
+<div class="sum"><p class="tot"><span id="tot">$28</span></p><p id="what">Premium quart jar, with 3 feature flowers.</p>
+<p class="ctl"><span>Extra feature flowers</span><span class="st"><button type="button" data-d="-1" aria-label="One less">−</button><output id="ex">0</output><button type="button" data-d="1" aria-label="One more">+</button></span></p>
+<label class="own"><input type="checkbox" id="own"> I’ll bring my own mason jar ($2 off)</label>
+<p class="sm">2026 prices. Feature flowers are dahlias, torch lilies and sunflowers, $2 to $5 each when they’re in season.</p></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mj" viewBox="0 0 90 120"><path d="M24 14h42v8c0 5 14 8 14 20v64c0 8-4 12-12 12H22c-8 0-12-4-12-12V42c0-12 14-15 14-20z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="3"/><path d="M12 58h66v48c0 7-3 10-10 10H22c-7 0-10-3-10-10z" fill="currentColor" fill-opacity=".16"/><path d="M23 3h44v11H23z" fill="none" stroke="currentColor" stroke-width="3"/></symbol></svg>
+</section>
+
+<section class="wide"><img src="img/dahlia-jars.webp" width="1258" height="838" alt="Dahlias from the farm in glass bottles on a wooden table, each with a McLawland Farms tag"></section>
+
+<section class="year"><div class="head"><h2>What’s on in <span id="mon">June</span></h2></div>
+<div class="yb"><ul id="onl"></ul><img id="onp" src="img/blueberries.webp" width="288" height="288" alt=""></div>
+<input type="range" id="mr" min="0" max="11" step="1" value="5" aria-label="Month of the year"><div class="mm" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></section>
+
+<section class="book"><img src="img/jar-iris.webp" width="873" height="1164" alt="A spring jar with iris, cornflowers, poppies and snapdragons"><div><h2>Book a time to pick. It’s free.</h2><p>Flower picking is by appointment. Early morning is best. Throw a pair of sneakers in the car.</p><p><a class="btn" href="http://mclawlandfarms.setmore.com">See appointment times</a></p><p><a href="flowers.html">Hours, prices and how to keep a jar fresh</a></p></div></section>
+
+<section class="two"><a href="fruit.html"><img src="img/figs.webp" width="367" height="205" alt="Ripe figs"><h3>Blueberries and figs</h3><p>Berry patch June 15 to July 15, 2027.</p></a><a href="visit.html#market"><img src="img/buckets.webp" width="1086" height="1088" alt="Buckets of cut flowers on a rock at the farm"><h3>Wednesday farmers’ market</h3><p>Every Wednesday afternoon in April, May, September and October.</p></a><a href="visit.html#stay"><img src="img/whitfield.webp" width="446" height="250" alt="The Whitfield, a gray tiny house with orange shutters"><h3>Sleep on the farm</h3><p>Two places to stay, open all year.</p></a></section>
+
+<section class="us"><img src="img/jason-larry.webp" width="366" height="395" alt="Jason and Larry with a jar of sunflowers"><div><h2>Hi y’all. We’re Jason and Larry.</h2><p>We found this place in 2017 and wanted a summer blueberry farm. Now it’s flowers, blueberries and figs, certified naturally grown.</p><p><a href="farm.html">More about the farm</a></p></div></section>
+</main>
+<footer><p class="big">Thanks for picking us!<br><span>Jason and Larry</span></p>
+<div><p><a href="https://www.google.com/maps/search/?api=1&query=8632+Reedy+Creek+Rd+Charlotte+NC+28215">8632 Reedy Creek Rd<br>Charlotte, NC 28215</a></p><p><a href="tel:+17048040937">704-804-0937</a><br><a href="mailto:mclawlandfarms@gmail.com">mclawlandfarms@gmail.com</a></p>
+<p><a href="https://www.instagram.com/mclawlandfarms/">Instagram</a><br><a href="https://www.facebook.com/McLawlandFarms">Facebook</a><br><a href="https://www.tiktok.com/@mclawlandfarms">TikTok</a></p>
+<p><a href="https://app.squareup.com/gift/MLFM882S0ENTZ/order">Gift cards</a><br><a href="https://squareup.com/customer-programs/enroll/MTXB3S6PUafr">Farm emails</a><br><a href="https://www.mclawlandfarms.com/our-farm/farmers-blog">Farmers’ blog</a></p></div></footer>
+<script src="bloom.js"></script><script src="site.js"></script></body></html>

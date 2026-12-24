@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open cockpit biplane rides in Akron, Ohio, Heritage Biplane</title><meta name="description" content="Fly in Tillie, a 1941 Super Stearman biplane, from Akron Fulton Airport. Hands On flights $325, Hands On Aerobatic flights $395."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<body class="home">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0c2347;color:#e6eefb">Design concept for Heritage Biplane. This is not their official website, which is <a style="color:inherit" href="https://heritagebiplane.com">heritagebiplane.com</a>.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top">
+<a class="brand" href="index.html" aria-current="page" aria-label="Heritage Biplane, home">Heritage Biplane</a>
+<nav aria-label="Main"><a href="rides.html">Rides and prices</a><a href="tillie.html">Meet Tillie</a><a href="season.html">Season</a><a href="gift.html">Gift certificates</a><a href="find-us.html">Find us</a></nav>
+<a class="call" href="tel:+13303284527">(330) 328-4527</a>
+</header>
+<main id="main">
+
+<section class="hero" id="hero">
+<canvas id="sky" aria-hidden="true"></canvas>
+<noscript><img class="still" src="img/tillie.webp" alt="Tillie, a red and yellow biplane" width="1283" height="546"></noscript>
+<div class="htext">
+<h1>Ride in Tillie, a 1941 open cockpit biplane</h1>
+<p>30 to 40 minutes over the countryside from Akron, Ohio. Hands On $325. With aerobatics $395.</p>
+<p class="hbtn"><a class="btn red" href="rides.html">Choose a flight</a><a class="btn line" href="gift.html">Give one as a gift</a></p>
+</div>
+<div class="stick" role="group" aria-label="Fly the biplane">
+<p id="flyhint">Move your mouse to fly</p>
+<div><button type="button" id="bloop">Loop</button><button type="button" id="broll">Roll</button><button type="button" id="bsmoke" aria-pressed="true">Smoke on</button></div>
+</div>
+</section>
+
+<section class="moves">
+<div class="mhead">
+<h2>What do you want to try up there?</h2>
+<p>Sit back and watch the countryside glide by, or take the controls. Lazy eights and chandelles were training maneuvers. Loops and rolls are there for the more adventurous.</p>
+</div>
+<div class="mwrap">
+<div class="mbtns" role="group" aria-label="Pick a maneuver">
+<button type="button" data-m="level" aria-pressed="false">Straight and level</button>
+<button type="button" data-m="eight" aria-pressed="true">Lazy eight</button>
+<button type="button" data-m="chandelle" aria-pressed="false">Chandelle</button>
+<button type="button" data-m="loop" aria-pressed="false">Loop</button>
+<button type="button" data-m="roll" aria-pressed="false">Roll</button>
+</div>
+<canvas id="moves" width="1000" height="620" role="img" aria-label="Tillie flying the chosen maneuver, leaving a line of smoke"></canvas>
+<div class="mout" aria-live="polite"><h3 id="mname"></h3><p id="mtext"></p><p class="mprice" id="mprice"></p><a class="btn yel" id="mlink" href="rides.html">Book this flight</a></div>
+</div>
+</section>
+
+<section class="photo ph1">
+<img src="img/fields.webp" alt="Tillie banking over green and gold fields with two people in the open cockpits" width="1096" height="730" loading="lazy">
+<div class="over"><h2>The nine cylinder engine coughs into life and off you go</h2><p>Your pilot greets you, shows you how to get in and out, and hands you a leather helmet and goggles.</p></div>
+</section>
+
+<section class="two">
+<a class="tick t1" href="rides.html#hands-on"><span class="pn">$325</span><strong>Hands On</strong><span>30 minute flight. Watch the view or try the controls yourself.</span></a>
+<a class="tick t2" href="rides.html#aerobatic"><span class="pn">$395</span><strong>Hands On Aerobatic</strong><span>The same open cockpit, with loops and rolls if you want them.</span></a>
+<div class="tnote"><h2>Two flights to pick from</h2><p>Each flight lasts about 30 to 40 minutes, depending on the one you choose. Flights go from Akron Fulton, and can be arranged from other local airports.</p></div>
+</section>
+
+<section class="walk">
+<div class="wtext"><h2>Look her over before you climb in</h2><p id="wout" aria-live="polite">Press a spot on the airplane.</p></div>
+<div class="wpic">
+<img src="img/ground-left.webp" alt="Tillie parked on the grass under a blue sky" width="954" height="713" loading="lazy">
+<button type="button" style="left:24.5%;top:56%" data-t="A nine cylinder radial engine sits behind that checkered cowling. It coughs, puffs and then settles into a steady rumble.">Engine</button>
+<button type="button" style="left:44%;top:53%" data-t="Two open cockpits, one behind the other. Your helmet and goggles are leather, like the ones the cadets wore.">Cockpits</button>
+<button type="button" style="left:35%;top:33%" data-t="Two wings, held by struts and wire. Almost 9,000 of these airplanes trained new pilots during World War Two.">Wings</button>
+<button type="button" style="left:75%;top:58%" data-t="The checkerboard tail. You will spot it from the parking lot.">Tail</button>
+</div>
+</section>
+
+<section class="giftband">
+<div class="gtext"><h2>Too cold to fly? Give the ride now</h2><p>Gift certificates are sold all year. Fill one in, and we take it from your email.</p><p><a class="btn blue" href="gift.html">Make a gift certificate</a></p></div>
+<img src="img/nose.webp" alt="Tillie’s polished spinner and checkered engine cowling" width="470" height="712" loading="lazy">
+</section>
+
+<section class="photo ph2">
+<img src="img/airport.webp" alt="Tillie flying low along the runway at Akron Fulton Airport with white smoke behind" width="1017" height="634" loading="lazy">
+<div class="over"><h2>Find us on the north side of Akron Fulton</h2><p>Come in from Triplett Blvd. and Glasser Parkway, next to the Coca Cola bottling plant.</p><p><a class="btn yel" href="find-us.html">Directions</a></p></div>
+</section>
+
+</main>
+<footer class="foot">
+<div class="checks" aria-hidden="true"></div>
+<div class="fwrap">
+<p class="big">Heritage Biplane, Ltd.</p>
+<p>Akron Fulton Airport<br>1600 Triplett Blvd.<br>Akron, Ohio 44306</p>
+<p><a href="tel:+13303284527">(330) 328-4527</a><br><a href="mailto:Rides@Heritagebiplane.com">Rides@Heritagebiplane.com</a></p>
+<p>Rides in an open cockpit 1941 Super Stearman. Serving Stark, Summit, Portage and surrounding counties.</p>
+</div>
+</footer>
+<script src="plane.js"></script><script src="site.js"></script>
+</body>
+</html>

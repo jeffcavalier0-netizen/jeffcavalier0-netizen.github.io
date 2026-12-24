@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weikel’s Bakery, La Grange, Texas. Kolaches from scratch</title><meta name="description" content="Kolaches, klobasniky, cinnamon rolls, bread and pies made from scratch on Highway 71 in La Grange, and in Brenham, Hearne and Carmine."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<body class="home">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#1b0f0a;color:#f6e3c4">Design concept for Weikel’s Bakery. This is not their official website, which is <a style="color:inherit" href="https://weikels.com">weikels.com</a>.</div>
+<header class="top"><a class="logo" href="index.html" aria-current="page">Weikel’s<span> Bakery</span></a>
+<nav aria-label="Main"><a href="kolaches.html">Kolaches</a><a href="rolls-bread-pies.html">Rolls, bread, pies</a><a href="shipping.html">Shipping</a><a href="our-story.html">Our story</a><a href="stop-by.html">Stop by</a></nav></header>
+
+<main>
+<section id="bake" class="bake" aria-label="Bake a tray of kolaches">
+<div class="stage"><img class="fb" src="img/w_strawberry.jpg" alt="Six strawberry kolaches on a white plate on a weathered wood table" width="2100" height="992"><canvas aria-hidden="true"></canvas></div>
+<div class="btxt"><h1>Kolaches from scratch, on Highway 71 in La Grange</h1>
+<div class="oven">
+<button id="hold" type="button"><b>Hold to bake</b></button>
+<div class="meter" aria-hidden="true"><span>Golden</span><i id="pin"></i></div>
+<p id="say" role="status">Golden.</p>
+</div>
+<div class="fills" role="group" aria-label="Pick a filling"><button type="button" data-fill="strawberry" aria-pressed="true">Strawberry</button><button type="button" data-fill="cherry" aria-pressed="false">Cherry</button><button type="button" data-fill="peach" aria-pressed="false">Peach</button><button type="button" data-fill="blueberry" aria-pressed="false">Blueberry</button><button type="button" data-fill="poppy" aria-pressed="false">Poppy seed</button><button type="button" data-fill="creamcheese" aria-pressed="false">Cream cheese</button></div>
+</div>
+</section>
+
+<section class="boxit" id="box">
+<div class="bhead"><h2>Six to a box, $13.75</h2><p>Tap a kolache to put it in the box. Tap it again in the box to take it out.</p></div>
+<div class="tray" id="tray" role="group" aria-label="Kolache fillings"></div>
+<div class="carton"><div class="slots" id="slots"></div>
+<p id="cnt" role="status">The box is empty.</p>
+<label>Pick up at <select id="where"><option>La Grange</option><option>Brenham</option><option>Lost Creek, Hearne</option><option>Village Market, Carmine</option><option value="ship">Ship it to me</option></select></label>
+<button type="button" id="sendbox" class="red">Email this box to the bakery</button>
+<p class="sm">This opens in your email app. Nothing goes out until you send it.</p></div>
+</section>
+
+<section class="rolls">
+<figure class="r1"><img src="img/cinnamon.jpg" width="960" height="960" loading="lazy" alt="A stack of iced cinnamon rolls on a white plate"><figcaption><b>Cinnamon rolls</b> Six for $16.25. With pecans and raisins, $17.50.</figcaption></figure>
+<figure class="r2"><img src="img/honeybee.jpg" width="960" height="960" loading="lazy" alt="Rolls covered in honey and chopped pecans"><figcaption><b>Honey Bee rolls</b> Thick honey and pecans in place of icing. Six for $19.75.</figcaption></figure>
+<div class="rt"><h2>Same sweet dough, rolled up</h2><p>“We make our Cinnamon Rolls and Honey Bee Rolls from our sweet Czech dough.”</p><a class="btn" href="rolls-bread-pies.html">Rolls, bread and pies</a></div>
+</section>
+
+<section class="pigs"><img src="img/pigs.jpg" width="960" height="960" alt="Klobasniky cut open to show the sausage inside">
+<div><h2>Pigs in the blanket</h2><p>Klobasniky in Czech. A pork and beef sausage made only for this bakery, rolled in the same sweet, light dough. Six for $16.25, in the store.</p>
+<ul><li>Sausage</li><li>Sausage with Cheddar</li><li>Sausage with jalapeño and Cheddar</li><li>Ham and Pepper Jack</li><li>Ham and Cheddar</li></ul></div></section>
+
+<section class="road" id="road"><h2>Which way are you driving?</h2>
+<div class="ways" role="group" aria-label="Your road"><button type="button" data-way="71" aria-pressed="true">Highway 71</button><button type="button" data-way="290" aria-pressed="false">Highway 290</button><button type="button" data-way="6" aria-pressed="false">Through Hearne</button></div>
+<div class="map"><svg viewBox="0 0 1000 300" role="img" aria-label="Sketch of the roads between Austin and Houston with the four Weikel’s stops"><path id="p290" class="rd" d="M60 150C160 110 260 96 380 108S560 110 640 112 850 150 940 196"/><path id="p71" class="rd" d="M60 150C150 200 260 226 400 232S740 236 940 196"/><path id="p6" class="rd" d="M560 20C590 60 620 80 640 112"/><g class="ct"><text x="60" y="128">Austin</text><text x="940" y="230" text-anchor="end">Houston</text></g>
+<g class="pt" data-s="lg"><circle cx="400" cy="232" r="13"/><text x="400" y="274" text-anchor="middle">La Grange</text></g><g class="pt" data-s="vm"><circle cx="468" cy="109" r="13"/><text x="462" y="86" text-anchor="middle">Carmine</text></g><g class="pt" data-s="br"><circle cx="640" cy="112" r="13"/><text x="660" y="94">Brenham</text></g><g class="pt" data-s="lc"><circle cx="560" cy="22" r="13"/><text x="584" y="28">Hearne</text></g></svg></div>
+<div id="stopout" class="stopout" role="status"></div></section>
+
+<section class="then"><img src="img/bonton.jpg" width="1184" height="946" alt="Opening day behind the bar of the Bon Ton Café in 1929"><div><h2>1929, a café for pipeline crews</h2><p>Brothers Alvin and “Pop” Weikel opened the Bon Ton Café while the first pipeline was going through Fayette County. The kolache recipe came later, from Nolie, one of nine Kulhanek sisters who each tried to out-do the others.</p><a class="btn" href="our-story.html">Read our story</a></div></section>
+
+<section class="ship"><h2>Fresh to your door, never frozen</h2><p>You pick the day. If the carrier is late, here’s what comes back to you.</p>
+<div class="pick"><label>Carrier <select id="car"><option value="0">USPS Express</option><option value="1">USPS Priority</option><option value="2">UPS Next Day Air</option><option value="3">UPS Second Day Air</option><option value="4">UPS Ground</option></select></label><label>It took <select id="days"><option value="1">1 day</option><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days or more</option></select></label><p id="back" role="status"></p></div><a href="shipping.html" class="pl">All about shipping</a></section>
+</main>
+<script src="bake.js"></script>
+
+<footer>
+<div class="fgrid"><p class="fbig">We Gotcha Kolache!</p>
+<div><h2>La Grange</h2><p>2247 W Hwy 71 Business<br><a href="tel:+19799689413">(979) 968-9413</a></p><p data-open="lg"></p></div>
+<div><h2>Brenham</h2><p>2155 US Hwy 290<br><a href="tel:+19798309190">(979) 830-9190</a></p><p data-open="br"></p></div>
+<div><h2>Lost Creek, Hearne</h2><p>1690 S. Market Street<br><a href="tel:+19795003552">(979) 500-3552</a></p><p data-open="lc"></p></div>
+<div><h2>Village Market, Carmine</h2><p>115 West Sylvan<br><a href="tel:+19792783333">(979) 278-3333</a></p><p data-open="vm"></p></div></div>
+<p class="fend"><a href="mailto:sales@weikels.com">sales@weikels.com</a> <a href="https://www.facebook.com/weikelsbakery">Facebook</a> <a href="https://www.weikels.com/bakery">Cakes, cookies and the rest of the case</a> <a href="https://www.weikels.com/deli-grill">Deli and grill menu</a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
