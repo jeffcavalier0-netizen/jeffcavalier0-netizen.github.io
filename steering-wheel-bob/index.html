@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Steering Wheel Bob, vintage steering wheel restoration in Stockton NJ</title><meta name="description" content="We restore original plastic, bakelite and wood steering wheels from classic cars, trucks, boats and planes. Prices start at $599. Stockton, New Jersey."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<body class="home">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#141210;color:#fff">Design concept for Steering Wheel Bob. This is not their official website, which is <a style="color:inherit" href="https://steeringwheelbob.com">steeringwheelbob.com</a>.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="brand" href="index.html" aria-current="page"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="20" cy="20" r="16.6" stroke-width="4"/><path d="M20 20 21 4M20 20 5.600 27.500M20 20 34 28.500" stroke-width="3.200"/></g><circle cx="20" cy="20" r="5" fill="#c4161c"/></svg><span>Steering Wheel Bob</span></a>
+<nav aria-label="Main"><a href="prices.html">Prices</a><a href="work.html">Our work</a><a href="kudos.html">Kudos</a><a href="faq.html">FAQ</a><a href="contact.html">Contact</a></nav>
+<a class="call" href="tel:+16094832642">609-483-2642</a></header>
+<main id="main">
+
+<section class="hero" id="hero" aria-label="A crushed 1937 wheel that you can pull back into round">
+<div class="benchside"><img src="img/bench.jpg" width="1236" height="960" alt="Our workbench, scratched and full of old paint" fetchpriority="high"></div>
+<div class="wheelbox" id="wheelbox"><img class="s1" src="img/crushed.webp" width="1243" height="966" alt="The crushed 1937 Mack Jr. steering wheel, flattened on one side with a snapped spoke"><img class="s2" src="img/whole.webp" width="1024" height="1024" alt="The same Mack Jr. wheel, round and glossy black again"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<button class="grip" id="grip" type="button" aria-label="Pull the flat side of the wheel. Press the down arrow key to pull."><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 3v18M6 15l6 6 6-6" fill="none" stroke="currentColor" stroke-width="3"/></svg></button>
+<p class="hint" id="hint">Pull the flat side down</p>
+<div class="copy">
+<h1>From nope<br>to new.</h1>
+<p class="lead">We restore vintage and antique steering wheels. This is a real 1937 Mack Jr. wheel, crushed when it reached us. Go on, pull it back into round.</p>
+<div class="acts"><a class="btn" href="contact.html">Ask for a quote</a><button class="btn2" id="again" type="button">Pull it round</button></div>
+<div class="paints" id="paints" role="group" aria-label="Paint color"><p id="stage" aria-live="polite">As it came to us</p>
+<div class="sw"><button type="button" aria-pressed="true" data-c="0" style="--c:#141414">Gloss black</button><button type="button" aria-pressed="false" data-c="1" style="--c:#b5151d">Ford pickup red</button><button type="button" aria-pressed="false" data-c="2" style="--c:#74bdc0">GMC turquoise</button><button type="button" aria-pressed="false" data-c="3" style="--c:#e8dcbc">Cream</button></div></div>
+</div>
+</section>
+
+<section class="say">
+<p class="big">We bring back original <span class="in"><img src="img/w_gmc.webp" width="460" height="460" alt="" loading="lazy"></span> plastic, bakelite <span class="in"><img src="img/w_fire.webp" width="460" height="460" alt="" loading="lazy"></span> and wood steering wheels from classic cars, trucks, boats and planes.</p>
+<div class="facts"><p><b>1967</b>Restoring since then, wheels only since the early 90s</p><p><b>3 weeks</b>is typical, and it is often done sooner</p><p><b>All in-house</b>We do not farm out work</p><p><b>1 year</b>guarantee on the surface finish</p></div>
+</section>
+
+<section class="cost" id="cost">
+<div class="cwrap">
+<div class="cpic" id="cpic" data-k="crack"><img class="w1" src="img/whole.webp" width="1024" height="1024" alt="" loading="lazy"><img class="w2" src="img/crushed.webp" width="1243" height="966" alt="" loading="lazy"><img class="w3" src="img/w_cream.webp" width="460" height="460" alt="" loading="lazy">
+<svg viewBox="-110 -110 220 220" aria-hidden="true"><g class="cr" fill="none" stroke="#f4f1ea" stroke-width="1.700" stroke-linejoin="round"><path d="M-68 66l4 4 1 5 5 2 2 5M59 74l5-1 2 5 5 1M-14-102l3 5-2 4 3 5M96-34l-5 2-3-2-4 3"/></g><g class="cr2" fill="none" stroke="#f4f1ea" stroke-width="1.500"><path d="M-3-40l4 3 5-2 4 4M-48 22l4 4-1 5 4 4M40 25l2 5-4 3 2 6M-98 12l5 1 3-2 5 2"/></g><g class="gap" fill="#d6eeec"><path d="M-30 86l22 5-3 20-26-6zM80 38l20 10-9 17-19-12zM-62-88l14-9 12 19-14 9z"/></g><circle class="ghost" r="101" fill="none" stroke="#141210" stroke-width="1.500" stroke-dasharray="5 5"/></svg></div>
+<div class="cask"><h2>What shape is your wheel in?</h2>
+<div class="opts" id="opts" role="radiogroup" aria-label="Condition of your wheel">
+<button type="button" role="radio" aria-checked="false" data-k="paint">Solid, but the paint is tired</button>
+<button type="button" role="radio" aria-checked="true" data-k="crack">It has cracks</button>
+<button type="button" role="radio" aria-checked="false" data-k="struct">Cracked right through, or pieces are gone</button>
+<button type="button" role="radio" aria-checked="false" data-k="crush">Crushed, or the core is damaged</button>
+<button type="button" role="radio" aria-checked="false" data-k="repop">It is a new reproduction wheel</button>
+<button type="button" role="radio" aria-checked="false" data-k="small">Fine, but I want it smaller</button></div>
+<div class="ans" aria-live="polite"><p class="an" id="an">Simple Restoration</p><p class="ap" id="ap">from $950</p><p class="at" id="at">We cut out and repair the deep cracks with specialized epoxies, shape the wheel to its original dimensions, then seal, prime, sand and paint it with three coats.</p></div>
+<p class="note">Shipping and insurance usually average around $100. Active military, veterans and first responders get a discount.</p>
+<a class="btn" id="cgo" href="contact.html">Send us this one</a></div></div>
+</section>
+
+<section class="rack" id="rack">
+<h2>Give them a spin</h2>
+<p>Pickups, heavy trucks and fire engines, finished in our shop. Drag a wheel round.</p>
+<div class="row">
+<figure><img class="spin" src="img/w_gmc.webp" width="460" height="460" alt="1956 GMC pickup wheel in turquoise and cream" loading="lazy" draggable="false"><figcaption>1956 GMC pickup</figcaption></figure>
+<figure><img class="spin" src="img/w_ford.webp" width="460" height="460" alt="Red Ford pickup wheel" loading="lazy" draggable="false"><figcaption>Ford pickup</figcaption></figure>
+<figure><img class="spin" src="img/w_fire.webp" width="460" height="460" alt="American LaFrance fire engine wheel, black rim and bright metal spokes" loading="lazy" draggable="false"><figcaption>American LaFrance</figcaption></figure>
+<figure><img class="spin" src="img/w_cream.webp" width="460" height="460" alt="Cream heavy truck wheel with a yellow emblem" loading="lazy" draggable="false"><figcaption>Heavy truck, cream</figcaption></figure>
+<figure><img class="spin" src="img/w_gold.webp" width="460" height="460" alt="Black heavy truck wheel with four gold colored spokes" loading="lazy" draggable="false"><figcaption>Heavy truck, four spokes</figcaption></figure>
+</div>
+<a class="link" href="work.html">See more of our work</a>
+</section>
+
+<section class="loco">
+<div class="ltext"><h2>The 1909 Locomobile</h2><p>This 1909 Locomobile was a true challenge, in every sense of the word.</p><p>Slide the top photo off the bench to see how it left us.</p><button class="btn2" id="slide" type="button">Slide it off</button></div>
+<div class="table" id="table"><img class="wood" src="img/bench.jpg" width="1236" height="960" alt="" loading="lazy"><figure class="p2"><img src="img/loco_after.webp" width="1400" height="744" alt="The Locomobile wheel after restoration, black rim and polished spokes" loading="lazy"><figcaption>After</figcaption></figure><figure class="p1" id="p1"><img src="img/loco_before.webp" width="1160" height="860" alt="The Locomobile wheel as it arrived, rim broken in pieces and spokes corroded" loading="lazy" draggable="false"><figcaption>Before</figcaption></figure></div>
+</section>
+
+<section class="mail">
+<h2>Straight from the inbox</h2>
+<article class="m1"><img src="img/cadillac.webp" width="648" height="590" alt="1976 Cadillac Coupe Deville steering wheel with wood inlay" loading="lazy"><blockquote><p>I couldn’t be happier with the way my wheel came out, great job, thanks so much. Look at that wheel, what a gem!</p><footer>Pete P, November 30, 2026<br>1976 Cadillac Coupe Deville</footer></blockquote></article>
+<article class="m2"><blockquote><p>I wanted to send you pictures of the boat with the steering wheel you restored. I could not be happier with your work.</p><footer>Ed, June 19, 2026<br>Chris-Craft</footer></blockquote><img src="img/chriscraft.webp" width="888" height="438" alt="Chris-Craft boat with a cream steering wheel" loading="lazy"></article>
+<article class="m3"><img src="img/camaro.webp" width="488" height="594" alt="1968 Camaro SS dashboard with a black steering wheel" loading="lazy"><blockquote><p>Steering Wheel looks great just installed it. Thanks again for a beautiful job.</p><footer>Jay, June 18, 2026<br>1968 Camaro SS</footer></blockquote></article>
+<a class="link" href="kudos.html">Read more kudos</a>
+</section>
+
+<section class="ship">
+<div><h2>Box it up. We take it from there.</h2></div>
+<ol><li>Contact us first for a quote.</li><li>Pack the wheel with plenty of padding. Put your contact information inside the box, a business card is fine.</li><li>Ship it, best by UPS. We confirm as soon as it arrives.</li></ol>
+<div class="addr"><p id="ad">Steering Wheel Bob’s<br>652 Rosemont Ringoes Rd<br>Stockton, NJ 08559 USA</p><button class="btn3" id="copy" type="button">Copy the address</button></div>
+</section>
+<script src="mesh.js"></script><script src="hero.js"></script>
+
+</main>
+<footer class="foot"><div class="fgrid"><p class="fname">Steering Wheel Bob</p>
+<p>652 Rosemont Ringoes Rd<br>Stockton, NJ 08559 USA</p>
+<p><a href="tel:+16094832642">609-483-2642</a>, 8AM to 5PM EST<br><a href="mailto:info@steeringwheelbob.com">info@steeringwheelbob.com</a></p>
+<p>Restorations since 1967<br><a href="contact.html#privacy">Privacy</a></p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>
