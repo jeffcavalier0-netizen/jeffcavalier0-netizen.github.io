@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cuba Cheese Shoppe, New York State cheddar from Cuba, NY</title><meta name="description" content="New York State cheddar, fresh curd, salt rising bread and gift boxes from the red brick cheese shop at 53 Genesee Street in Cuba, New York. We ship across the United States."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script>document.documentElement.className='js'</script></head>
+<body class="home"><div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#4b0904;color:#ffe9b0">Design concept for Cuba Cheese Shoppe. This is not their official website, which is <a style="color:inherit" href="https://cubacheese.com">cubacheese.com</a>.</div>
+<header class="top"><a class="name" href="index.html" aria-current="page"><img src="img/logo.webp" alt="" width="58" height="70"><span>Cuba Cheese Shoppe</span></a>
+<nav aria-label="Main"><a href="cheddar.html">Cheddar</a><a href="gifts.html">Gifts</a><a href="curd.html">Curd<span class="wide"> and bread</span></a><a href="shipping.html">Shipping</a><a href="shop.html"><span class="wide">Our </span>Shop</a><a href="contact.html">Contact</a></nav>
+<a class="tel" href="tel:+18005434938">800-543-4938</a></header>
+<main>
+<section class="hero" id="stage">
+ <div class="scene" id="scene"><img id="still" src="img/still.webp" alt="A block of red wax cheddar on a wooden board with slices cut from it" width="1600" height="900">
+ <canvas id="cheese" aria-hidden="true"></canvas>
+ <button id="grip" type="button" aria-label="Cheese wire. Drag it down through the cheese, or press Enter to cut a slice"><i></i><b>Pull the wire down</b></button></div>
+ <div class="say"><h1>New York cheddar from a town called Cuba</h1><p>We’ve sold it from the red brick building on Genesee Street since 1976. Come in any day, or we’ll ship it to you.</p>
+ <p class="go"><a class="btn dark" href="cheddar.html">Shop cheddar</a><a class="lnk" href="gifts.html">Gift boxes from $30.95</a></p></div>
+ <div class="panel" id="panel">
+  <div class="pick" role="group" aria-label="Which cheese">
+   <button type="button" data-k="red" aria-pressed="true"><i style="background:#c6150f"></i>Red wax<span>Sharp, 2½&nbsp;lb</span></button>
+   <button type="button" data-k="black" aria-pressed="false"><i style="background:#17171a"></i>Black wax<span>Extra sharp, 2½&nbsp;lb</span></button>
+   <button type="button" data-k="block" aria-pressed="false"><i style="background:#f1dc9c"></i>Plain block<span>Extra sharp, 5&nbsp;lb</span></button></div>
+  <div class="cutrow"><label for="thick">Thin</label><input id="thick" type="range" min="0.1" max="0.5" step="0.01" value="0.27" aria-label="How thick to cut"><span aria-hidden="true">Thick</span><button class="btn red" type="button" id="cutb">Cut a slice</button></div>
+  <p class="tally"><span id="got" aria-live="polite">Next slice: 6 oz</span><a id="buy" href="cheddar.html">$27.95 for the whole block</a></p>
+ </div>
+</section>
+<script src="cut.js"></script>
+<section class="band b-maroon"><div class="in old"><img src="img/store.webp" alt="Our red brick store with the Cuba Cheese Shoppe sign under a blue sky" width="594" height="452" loading="lazy">
+<div><h2>This building has held cheese since 1889</h2><p class="big">Ackerly, Sill and Co. fixed up the three-story building to store their blocks, and ice from Cuba Lake kept them cold. The price of cheese for the whole country was set each week at the Kinney Hotel on West Main Street.</p><p class="big">Cuba was the cheese center of the world. We’re still at the same address, 53 Genesee Street.</p><p><a class="lnk" href="shop.html">The whole story, with the old photos</a></p></div></div></section>
+<section class="band b-curd"><div class="in"><div class="curdrow"><div><h2>Fresh curd ships on Tuesdays only</h2><div class="clock" data-clock><div><b data-d>0</b>days</div><div><b data-h>0</b>hours</div><div><b data-m>0</b>minutes</div></div><p class="big" data-clockmsg>Order by noon on Tuesday and it goes out that day.</p><p style="margin-top:22px"><a class="btn" href="curd.html">Curd and salt rising bread</a></p></div>
+<img src="img/curd.webp" alt="A plate piled with fresh cheese curd" width="507" height="436" loading="lazy"></div></div></section>
+<section class="band b-gold"><div class="in"><h2>Seven boxes, ready to send</h2><div class="boxes" data-boxes><ul></ul><figure><img src="img/g-trio.webp" alt="" width="480" height="320"><figcaption></figcaption></figure></div></div></section>
+<section class="band b-blue"><div class="in"><h2>Ask a cheese head</h2><p class="big" style="margin-top:16px">That’s us, behind the counter. Tap a name and see what we take home.</p><div class="heads" data-heads></div><p class="fav" data-fav aria-live="polite"></p></div></section>
+<section class="band b-wax"><div class="in"><p class="nome">“Thank you for shipping our order!! PURE JOY!!! We love Cuba Cheese Shoppe from Nome, Alaska!!!!”</p><p>Honie Culley, Nome, Alaska</p><p style="margin-top:34px"><a class="btn" style="background:#ffd45e;color:#2a0a06" href="shipping.html">What shipping costs</a></p></div></section>
+</main>
+<footer class="foot"><div class="f1"><p class="fbig">Our store is open every day, 8:30 to 5.</p><p class="open" data-open></p></div>
+<div class="f2"><p>53 Genesee Street<br>PO Box 43<br>Cuba, NY 14727</p><p><a href="tel:+18005434938">800-543-4938</a><br><a href="mailto:info@cubacheese.com">info@cubacheese.com</a></p>
+<p><a href="https://www.cubacheese.com/">Our online store</a><br><a href="https://www.facebook.com/Cuba-Cheese-Shoppe-363937938842/">Facebook</a></p></div></footer>
+<script src="site.js"></script>
+</body></html>
