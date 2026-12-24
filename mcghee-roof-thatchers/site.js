@@ -1,0 +1,39 @@
+(function(){
+var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+function press(l,b){l.forEach(function(x){x.setAttribute('aria-pressed',x===b)})}
+function usd(n){return'$'+n.toLocaleString('en-US',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})}
+// a cut through the roof
+$$('[data-deep]').forEach(function(r){var q=$('input',r),o=$('output',r),s=$('.ds',r),c=$('canvas',r),g=c.getContext('2d'),seed=1;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ function draw(){var w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,1.5),t=+q.value;c.width=w*d;c.height=h*d;g.setTransform(d,0,0,d,0,0);seed=7;g.fillStyle='#bcd3dd';g.fillRect(0,0,w,h);
+  var P=Math.min(w/86,h/80),A=-Math.PI/4*.78,L=Math.hypot(w,h)*1.3;g.save();g.translate(w*.5,h*.86);g.rotate(A);
+  // rafters and battens
+  g.fillStyle='#4b2f1c';g.fillRect(-L/2,0,L,5.5*P);g.fillStyle='#6a452a';g.fillRect(-L/2,0,L,1*P);for(var x=-L/2;x<L/2;x+=9*P){g.fillStyle='#8a5c39';g.fillRect(x,-1.4*P,3*P,1.5*P);g.fillStyle='#5a3a23';g.fillRect(x,-.3*P,3*P,.4*P)}
+  // reed, laid in courses one on top of another
+  var n=Math.ceil(t/12),b=1.4;for(var k=0;k<n;k++){var y0=k*12,y1=Math.min(t,y0+12),age=n>1?1-k/(n-1):0,th=y1-y0;
+   var base=[Math.round(206-95*age),Math.round(160-88*age),Math.round(88-46*age)];g.fillStyle='rgb('+base.map(function(v){return Math.round(v*.72)})+')';g.fillRect(-L/2,-(y1+b)*P,L,th*P);
+   var m=Math.round(L/P*th*.9);for(var i=0;i<m;i++){var x0=-L/2+rnd()*L,yy=y0+rnd()*th,l=(14+rnd()*22)*P,v=.72+rnd()*.55;g.strokeStyle='rgb('+base.map(function(z){return Math.min(255,Math.round(z*v))})+')';g.lineWidth=(.16+rnd()*.2)*P;var a=.16;g.beginPath();var ya=-(yy+b)*P,yb=ya-l*a;if(yb<-(y1+b)*P){l=(ya+(y1+b)*P)/a;yb=-(y1+b)*P}g.moveTo(x0,ya);g.lineTo(x0-l,yb);g.stroke()}
+   if(k){g.fillStyle='rgba(40,22,8,.35)';g.fillRect(-L/2,-(y0+b+.25)*P,L,.5*P)}}
+  // cut ends on the weather side, a little gray
+  for(i=0;i<L/P*2.2;i++){x=-L/2+rnd()*L;g.fillStyle=rnd()<.5?'#a99b83':'#7d705c';g.fillRect(x,-(t+b+.1+rnd()*.7)*P,.55*P,.9*P)}
+  // tape
+  var X=w<500?0:-4*P;g.fillStyle='#f4e04a';g.fillRect(X,-(t+b+4)*P,3.4*P,(t+4)*P);g.fillStyle='#1a232c';g.font='700 '+Math.max(13,2.3*P)+'px Livvic';g.textAlign='right';for(i=0;i<=t+3;i++){var big=i%6===0;g.fillRect(X,-(i+b)*P-.6,(big?3.4:1.3)*P,big?1.8:1);if(big&&i&&i%12===0){g.save();g.translate(X+3.1*P,-(i+b)*P+Math.max(13,2.3*P)*.95+2);g.fillText(i,0,0);g.restore()}}
+  g.restore();o.textContent=t;
+  s.textContent=t<=14?'A new roof. We lay it in courses 12 to 14 inches deep, and never less than a foot.':t<34?'When a roof wears, we repair the bad spots and lay new reed over the old. It gets thicker with each round.':'Very old roofs can be four feet deep. The bottom layer is as old as the house.'}
+ q.addEventListener('input',function(){moved=true;draw()});addEventListener('resize',draw);if(document.fonts)document.fonts.ready.then(draw);draw();var moved=false;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)new IntersectionObserver(function(e,ob){if(!e[0].isIntersecting)return;ob.disconnect();var t0=performance.now();(function f(n){if(moved)return;var k=Math.min(1,(n-t0)/2600);q.value=Math.round(12+26*Math.sin(Math.PI*k*.5));draw();if(k<1)requestAnimationFrame(f)})(t0)},{threshold:.5}).observe(c)});
+$$('[data-ridge]').forEach(function(r){var B=$$('.rl button',r),im=$('.ri img',r),p=$('.ri p',r);p.textContent=B[0].dataset.say;B.forEach(function(b){b.onclick=function(){press(B,b);im.classList.add('sw');p.textContent=b.dataset.say;setTimeout(function(){im.src='img/'+b.dataset.src+'.webp';im.alt=b.textContent+' ridge';im.style.width=b.dataset.w<300?'276px':'';im.classList.remove('sw')},190)}})});
+// pitch
+$$('[data-pit]').forEach(function(r){var q=$('input',r),o=$('output',r),s=$('.ps',r),v=$('.pv',r),path=$('[data-roof]',r),reed=$('[data-reed]',r),wall=$('[data-wall]',r);function f(){var a=+q.value,t=Math.tan(a*Math.PI/180),h=200*t,y=430;o.textContent=a+'°';var top=y-h,k=34/Math.cos(a*Math.PI/180);
+  path.setAttribute('d','M300 '+(top)+'L520 '+(y+20*t)+'L520 '+(y+20*t-k)+'L300 '+(top-k)+'L80 '+(y+20*t-k)+'L80 '+(y+20*t)+'Z');$('[data-gable]',r).setAttribute('d','M300 '+top+'L490 '+(top+190*t)+'V440H110V'+(top+190*t)+'Z');reed.setAttribute('d','M300 '+(top-k)+'L520 '+(y+20*t-k)+'M300 '+(top-k)+'L80 '+(y+20*t-k));
+  var ok=a>=50?2:a>=45?1:0;v.textContent=['Too shallow for reed.','That works.','Even better.'][ok];s.textContent=['Water has to run off fast, so reed needs at least 45 degrees. A lower roof isn’t the end of it. We can often build the pitch up first.','45 degrees is what we need. It keeps tension on the reed and lets water run off.','Steeper roofs last longer. In wet climates we like 50.'][ok];r.dataset.ok=ok}
+ q.oninput=f;f()});
+// supplies
+$$('[data-sup]').forEach(function(r){var q=$('input[name=a]',r),b=$('input[name=b]',r);function f(){var a=+q.value,n=+b.value;$('[data-a]',r).textContent=a.toLocaleString('en-US')+' square feet';$('[data-n]',r).textContent=n+(n===1?' bundle':' bundles');
+  $('[data-screws]',r).textContent=a.toLocaleString('en-US');$('[data-sc]',r).textContent=usd(a*.3)+' at 30 cents each';$('[data-hooks]',r).textContent=Math.ceil(a/2).toLocaleString('en-US');$('[data-gal]',r).textContent=Math.ceil(a/120);var l=a/1000*3,h=a/1000*4;$('[data-wk]',r).textContent=h<1.5?'About a week':Math.round(l)===Math.round(h)?'About '+Math.round(h):Math.round(l)+' to '+Math.round(h);$('[data-wl]',r).textContent=h<1.5?'for one thatcher alone':'weeks for one thatcher alone';$('[data-bc]',r).textContent=usd(n*45)}
+ q.oninput=b.oninput=f;f();$('[data-order]',r).onclick=function(){var a=+q.value,n=+b.value;location.href='mailto:roofthatchers@gmail.com?subject='+encodeURIComponent('Thatching supplies')+'&body='+encodeURIComponent('Craft bundles: '+n+'\nRoof area: '+a+' square feet\nScrews: '+a+'\nHooks: '+Math.ceil(a/2)+'\nFire retardant: '+Math.ceil(a/120)+' gallons\n\nShip to:\nMy name:\n')}});
+// jobs by state
+$$('[data-st]').forEach(function(r){var J={Alabama:['A home and a dock house on Lake Martin'],California:['A 1920s cottage in Beverly Hills','A home in Humboldt County'],Florida:['A pool house in West Palm Beach'],Indiana:['A home in Bloomington'],Iowa:['A home in Dewitt'],Maine:['A home in Saco'],Massachusetts:['Homes in Lincoln, Taunton and Canton','Cape Cod'],Michigan:['The stone cottages in Charlevoix'],'New York':['Homes in Olean, on Long Island and in Dutchess County','A garden building in Saranac Lake','The Perfect Pint rooftop bar in New York City','The Bronx Zoo'],'North Carolina':['The pool house on our home page','The North Carolina Zoo'],Pennsylvania:['A home in Bucks County'],'South Carolina':['A home in Greenville'],Tennessee:['A home in Sneedville','A garden building in Nashville'],Texas:['A home in Malakoff'],Utah:['A home in Holladay'],Virginia:['A home in Sperryville','Garden buildings in Reston and Nelson','Mount Vernon'],Wisconsin:['The barn at Old World Wisconsin']},s=$('select',r),o=$('.so',r);
+ Object.keys(J).forEach(function(k){var p=document.createElement('option');p.textContent=k;s.appendChild(p)});var p=document.createElement('option');p.textContent='Another state';s.appendChild(p);s.value='Virginia';
+ s.onchange=function(){o.innerHTML=J[s.value]?J[s.value].map(function(x){return'<li>'+x+'</li>'}).join(''):'<li>We travel. Call us and tell us where you are.</li>'};s.onchange()});
+$$('form[data-mail]').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();var L=[];$$('[name]',f).forEach(function(i){if(i.type==='radio'&&!i.checked)return;if(i.value.trim())L.push(i.name+': '+i.value.trim())});location.href='mailto:roofthatchers@gmail.com?subject='+encodeURIComponent('A thatched roof')+'&body='+encodeURIComponent(L.join('\n'))})});
+})();
