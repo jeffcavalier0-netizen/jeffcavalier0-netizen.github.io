@@ -1,0 +1,2 @@
+/* Loads a YouTube video only when someone presses play, so the page stays fast */
+[].forEach.call(document.querySelectorAll("[data-yt]"),function(b){b.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0";f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f);f.focus()})});
