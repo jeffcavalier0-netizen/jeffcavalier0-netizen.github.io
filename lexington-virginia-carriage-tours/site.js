@@ -1,0 +1,10 @@
+(function(){var p=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.top nav a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page')});
+window.mailTo=function(s,b,say){var u='mailto:LexCarriage@yahoo.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);window.LAST=u;if(say)say.textContent='Your email app should be open with everything filled in. Press send there.';if(!window.NOMAIL)location.href=u};
+var now=function(){var o={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});return window.FAKE||{d:o.year+'-'+o.month+'-'+o.day,h:+o.hour}};
+window.nowLex=now;window.D=function(s){var a=s.split('-');return new Date(Date.UTC(+a[0],a[1]-1,+a[2]))};window.iso=function(d){return d.toISOString().slice(0,10)};
+window.add=function(s,n){var d=D(s);d.setUTCDate(d.getUTCDate()+n);return iso(d)};
+window.nice=function(s){return D(s).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'})};
+window.inSeason=function(s){var m=s.slice(5);return m>='04-01'&&m<='10-31'};window.runs=function(s){var w=D(s).getUTCDay();return inSeason(s)&&w!==1&&w!==2};window.early=function(s){var m=s.slice(5);return m>='06-15'&&m<='08-15'};
+window.nextRun=function(s){for(var i=0;i<220&&!runs(s);i++)s=add(s,1);return s};
+var Y=document.getElementById('yr');if(Y){var n=now(),x=nextRun(n.h>=16?add(n.d,1):n.d),M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');Y.innerHTML=M.map(function(m,i){var c=i>2&&i<10?'on':'';if(i===+n.d.slice(5,7)-1)c+=' now';return'<li class="'+c+'"><span>'+m+'</span></li>'}).join('');
+document.getElementById('yp').textContent='Wednesday to Sunday, holidays included, when the weather lets us. '+(x===n.d?'We are out today until 4 pm.':'Our next tour day is '+nice(x)+'.')}})();
