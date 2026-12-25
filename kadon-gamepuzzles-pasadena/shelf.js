@@ -1,0 +1,11 @@
+/* the wall of the Gamery: slide the budget and puzzles hop up on the shelves */
+(function(){
+var r=document.getElementById('rack'),b=document.getElementById('budget'),o=document.getElementById('budout'),add=document.getElementById('pickadd');if(!r)return;
+var L=ITEMS.filter(function(i){return i.img}),P=[];L.forEach(function(i){if(P.indexOf(i.price)<0)P.push(i.price)});P.sort(function(x,y){return x-y});b.max=P.length-1;b.value=P.indexOf(95);var cur=null;
+L.forEach(function(i,k){var e=document.createElement('button');e.type='button';e.className='tray';e.style.setProperty('--r',((k*37)%7-3)*.35+'deg');e.setAttribute('aria-label',i.name+', $'+i.price);e.innerHTML='<img src="img/t_'+i.img+'.webp" alt="" width="208" height="208" loading="lazy">';e.addEventListener('click',function(){pick(i)});i.el=e;r.appendChild(e)});
+function pick(i){cur=i;L.forEach(function(x){x.el.setAttribute('aria-pressed',x===i)});document.getElementById('pickname').textContent=i.name+', $'+i.price;document.getElementById('picktxt').textContent=i.txt+(i.age?' Ages '+i.age+' and up.':'');add.dataset.add=i.id;delete add.dataset.t;add.textContent='Put it on my order'}
+function go(first){var m=P[+b.value],n=0;o.textContent='$'+m;b.setAttribute('aria-valuetext','$'+m);L.forEach(function(i,k){var ok=i.price<=m;i.el.classList.toggle('off',!ok);i.el.style.transitionDelay=(first?0:(k%14)*16)+'ms';i.el.tabIndex=ok?0:-1;if(ok)n=i});if(!cur||cur.price!==m){var t=L.filter(function(i){return i.price===m});pick(first?L.filter(function(i){return i.id==='diamondstar'})[0]:t[0])}}
+b.addEventListener('input',function(){go()});go(true);window.TESTS={on:function(){return L.filter(function(i){return!i.el.classList.contains('off')}).length}};
+/* twelve pentominoes with one gone */
+var g=document.getElementById('gonesvg');if(g){var c=[[0,0],[1,0],[2,0],[3,0],[3,1]],at={F:[0,0],I:[3.4,0],L:[4.8,0],N:[7.2,0],P:[9.6,0],T:[12,0],U:[0,4.2],V:[3.4,5],W:[6.2,5],X:[9.2,5],Y:[12.2,4.4],Z:[15.4,1.6]},col=['#cf1f17','#0f56c9','#16803a','#141614','#fff'],h='',n=0;for(var k in at){var a=at[k],d='';QSHAPE[k].forEach(function(q){d+='M'+((a[0]+q[1])*31+8)+' '+((a[1]+q[0])*29+4)+'h31v29h-31z'});h+=k==='X'?'<path d="'+d+'" fill="none" stroke="#141614" stroke-width="2" stroke-dasharray="5 5"/>':'<path d="'+d+'" fill="'+col[n%5]+'"/>';n++}g.innerHTML=h}
+})();
