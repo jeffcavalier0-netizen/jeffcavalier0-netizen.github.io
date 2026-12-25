@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Try a sign on your own house, Chatham Sign Shop</title><meta name="description" content="Use a photo of your house, tell us how wide the door is, and see a carved sign at its true size where you want it. The photo stays on your device."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<body class="tools">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0f1c33;color:#fff">Design concept for Chatham Sign Shop. This is not their official website, which is <a style="color:inherit" href="https://www.chathamsignshop.com">www.chathamsignshop.com</a>.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="brand" href="index.html">Chatham <span>Sign Shop</span></a>
+<nav aria-label="Main"><a href="numbers.html"><i>House </i>numbers</a><a href="quarterboards.html">Quarterboards</a><a href="house.html" aria-current="page">Try it on<span> your house</span></a><a href="work.html">Our work</a><a href="shop.html">The shop</a></nav></header>
+<script src="data.js" defer></script><script src="carve.js" defer></script>
+<main id="main">
+
+<section class="tool"><div class="show" id="show"><canvas id="hs" role="img" aria-label="A house with your sign on it, to scale"></canvas><p class="scale">Slide the two gold posts to the sides of the door. Drag the sign anywhere.</p></div>
+<form class="opts" onsubmit="return false"><h1>Try it on your house</h1>
+<div class="row full"><label class="ln file" for="pic">Use a photo of my house</label><input id="pic" type="file" accept="image/*"><p class="note" id="fnote">Stand straight in front of it. The photo stays on your phone or computer.</p></div>
+<div class="row"><label for="wid">Door, inches</label><div class="wd"><input id="wid" type="number" min="6" max="240" value="32" inputmode="decimal"><span>The width between the two posts. Measure the door, not its frame.</span></div></div>
+<div class="row"><p>Sign</p><div class="seg" id="kind" role="group" aria-label="Kind of sign"><button type="button" data-v="q">Quarterboard</button><button type="button" data-v="o">House number</button></div></div>
+<div class="row nm"><label for="nm" id="nml">Name</label><input id="nm" type="text" maxlength="20" autocomplete="off" spellcheck="false"></div>
+<div class="row" id="sr"><p>Style</p><div class="seg" id="sty" role="group" aria-label="Style"></div></div>
+<div class="row"><p id="szl">Size</p><div class="seg" id="size" role="group" aria-label="Size"></div></div>
+<div class="row"><p>Color</p><div class="sw" id="cols" role="group" aria-label="Color"></div></div>
+<div class="price" aria-live="polite"><b id="amt"></b><span id="what"></span></div><button type="button" class="plaque" id="save"><span>Save this picture</span></button><p class="note"><a class="under" id="ask" href="#">Then email it to us</a>. Add the picture you saved and we take it from there.</p></form></section>
+<section class="up"><h2>Not sure what fits? Send us the photo.</h2><p class="lead">One photo taken straight on and one measurement, the width of the door or a window, is all we need. We paste the sign in at its real size and send it back.</p></section>
+<script src="house.js" defer></script>
+
+</main>
+<footer class="foot"><div><p class="fb">Chatham Sign Shop</p><p>Carved, gilded signs since 1989.</p></div><p>40 Kent Place<br>Chatham, Massachusetts 02633<br>Monday to Friday 10 to 6<br>Saturday 11 to 4</p><p><a href="tel:+18005474467">800.547.4467</a><br><a href="tel:+15089451909">508.945.1909</a><br><a href="mailto:chathamsignshop@gmail.com">chathamsignshop@gmail.com</a></p></footer>
+</body>
+</html>
