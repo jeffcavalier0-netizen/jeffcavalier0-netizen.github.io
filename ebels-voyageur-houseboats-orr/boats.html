@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boats and prices, Ebel’s Voyageur Houseboats</title><meta name="description" content="Houseboats for 2 to 12 people with weekend, midweek and weekly prices."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<body class="in">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0a1714;color:#e8f0ec">Design concept for Ebel’s Voyageur Houseboats. This is not their official website, which is <a style="color:inherit" href="https://ebels.com">ebels.com</a>.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="brand" href="index.html"><b>Ebel’s</b> Voyageur Houseboats</a>
+<nav aria-label="Main"><a href="boats.html" aria-current="page">Boats</a><a href="trip.html">Routes</a><a href="aboard.html">On board</a><a class="ask" href="book.html">Check dates</a></nav></header>
+<main id="main">
+
+<section class="ph"><h1>Boats for two, boats for twelve</h1><p>Every boat comes with a 14 foot fishing boat to tow, a gas grill, a swim slide and a full kitchen. Pets are welcome.</p></section>
+<section class="fleet" id="fleet"><div class="fh"><h2>The whole fleet, drawn to scale</h2><div class="ask3"><label class="pl">People aboard <output id="po">4</output><input type="range" id="pp" min="1" max="12" value="4"></label>
+<div class="seg" role="group" aria-label="How long"><button type="button" data-len="e">Weekend</button><button type="button" data-len="m">Midweek</button><button type="button" data-len="w">Week</button></div>
+<label class="mo">Month<select id="mo"><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option></select></label></div></div>
+<p id="fc" class="fc" aria-live="polite"></p><div class="dock" id="dock"></div>
+<div class="one"><img id="bi" src="img/b42.webp" alt="" width="1000" height="665"><div><h3 id="bn"></h3><p id="bnote"></p><p id="bb"></p><p class="big" id="bp"></p><p id="bpp" aria-live="polite"></p><p id="bd" class="sm"></p><a class="go" href="book.html">Ask for this boat</a></div></div></section>
+<section class="tb"><h2>Every price, on one page</h2><div class="sc" tabindex="0" role="region" aria-label="Price table"><table><thead><tr><th scope="col">Boat</th><th scope="col">People</th><th scope="col">A night</th><th scope="col">Weekend, 3 nights</th><th scope="col">Midweek, 4 nights</th><th scope="col">Week</th></tr></thead><tbody id="tb"></tbody></table></div><p>Three nights is the shortest trip. Midweek trips start on a Sunday or a Monday and end on a Thursday or a Friday. Floor plans can vary a little from boat to boat.</p></section>
+<script src="fleet.js" defer></script><script src="find.js" defer></script><script src="table.js" defer></script>
+
+</main>
+<footer class="foot"><div><p class="fl">Back at the dock by 9 a.m.</p><p>Justin and Heather Ebel</p></div>
+<p>10326 Ash River Trail<br>Orr, MN 55771</p>
+<p><a href="tel:+18888832357">1-888-883-2357</a><br><a href="mailto:info@ebels.com">info@ebels.com</a><br><a href="https://www.facebook.com/greathouseboatvacations/">Facebook</a></p></footer>
+</body>
+</html>
