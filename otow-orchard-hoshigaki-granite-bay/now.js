@@ -1,0 +1,1 @@
+(()=>{const n=here(),l=calAt(n.month,n.day>15),u=document.getElementById('nowl');document.getElementById('nowt').textContent='At the stand in '+(l.length?(n.day>15?'late ':'early ')+MON[n.month-1]:MON[n.month-1]);u.innerHTML=l.length?l.slice(0,7).map(x=>'<li>'+x+'</li>').join(''):'<li>A quiet month. Call and ask what’s on the table.</li>'})();
