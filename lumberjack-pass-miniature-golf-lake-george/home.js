@@ -1,0 +1,11 @@
+(function(){'use strict';
+var S={cabin:['s_cabin',293,366,'Golf balls in every color in the rack at the cabin window','The cabin window. Pick your color.'],picnic:['s_picnic',600,741,'Picnic tables with white umbrellas on the lawn','The lawn beside the cabin, for the cones after.'],fountain:['s_fountain',625,781,'A tall blue fountain in a round pool with rope posts','The fountain. Yes, it’s that blue.'],waterfall:['s_waterfall',625,781,'A carved lumberjack in front of a waterfall over big rocks','The waterfall, and the man who guards it.']},
+o=document.getElementById('over'),im=document.getElementById('sp'),cp=document.getElementById('sc'),mk=document.getElementById('mark'),B=o.querySelectorAll('button');
+function go(b){var d=S[b.getAttribute('data-s')];B.forEach(function(q){q.setAttribute('aria-pressed',q===b);});mk.style.left=b.style.left;mk.style.top=b.style.top;im.width=d[1];im.height=d[2];im.alt=d[3];im.src='img/'+d[0]+'.webp';im.className=d[0]==='s_cabin'?'nar':'';cp.textContent=d[4];}
+B.forEach(function(b){b.addEventListener('click',function(){go(b);});});go(B[0]);
+document.querySelectorAll('.row').forEach(function(r){for(var i=0;i<8;i++){var s=document.createElement('i');s.style.backgroundPosition=i*100/7+'% 0';r.appendChild(s);}});
+var w=document.getElementById('water'),sec=w.parentNode,x=w.getContext('2d'),I=new Image(),on=0,raf=0,k,ox,oy,W,H;
+function size(){W=w.clientWidth;H=w.clientHeight;w.width=W;w.height=H;k=Math.max(W/1259,H/841);var st=getComputedStyle(sec.querySelector('img')).objectPosition.split(' ');ox=(W-1259*k)*parseFloat(st[0])/100;oy=(H-841*k)*parseFloat(st[1])/100;}
+function tick(t){x.clearRect(0,0,W,H);for(var y=0;y<601;y+=5){var q=(y+240)/841;x.drawImage(I,0,y,1259,5,ox+Math.sin(y*.09-t*.0032)*2.4*k*q,oy+(y+240)*k+Math.sin(y*.05+t*.0021)*1.2*k,1259*k,5*k+1);}raf=on?requestAnimationFrame(tick):0;}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){I.onload=function(){size();addEventListener('resize',size);new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!raf){size();raf=requestAnimationFrame(tick);}}).observe(sec);};new IntersectionObserver(function(e,ob){if(e[0].isIntersecting){I.src='img/water.webp';ob.disconnect();}},{rootMargin:'600px'}).observe(sec);}
+})();
