@@ -1,0 +1,6 @@
+(function(){'use strict';
+var L=[['111111','All six covered','The lowest note your flute has.',69],['111110','Lift the bottom finger','Up a step. You’re already playing a tune.',72],['111100','Lift one more','Two open, four covered.',74],['111000','And one more','Only the top hand is working now.',76],['101000','Skip one','Lift the second finger and leave the third one down. In this scale it stays covered.',79],['001000','Only the third stays','The same note you started on, one octave up. That’s the whole scale.',81]],
+v=document.getElementById('fv'),i=0,Q=[],n=document.getElementById('ln'),p=document.getElementById('lp'),s=document.getElementById('ls'),b=document.getElementById('nx');
+for(var j=0;j<6;j++){var d=document.createElement('i');v.appendChild(d);Q.push(d);}
+function show(q){var l=L[i];Q.forEach(function(d,j){d.className=l[0][j]==='1'?'c':'';});n.textContent=l[1];p.textContent=l[2];s.textContent='Step '+(i+1)+' of 6';b.textContent=i===5?'Start again':'Lift the next finger';if(q)window.FLUTE(l[3],1);}
+b.addEventListener('click',function(){i=(i+1)%6;show(1);});document.getElementById('chart').addEventListener('click',function(){window.FLUTE(L[i][3],1);});show(0);window.LESSON=function(){return i;};})();

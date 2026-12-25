@@ -1,0 +1,4 @@
+(function(){'use strict';var g=function(i){return document.getElementById(i);};
+function txt(){var w=g('w'),y=g('y'),t=g('t').value.trim(),u=g('u').value.trim(),s='Hi Brent,\n\nI’d like to talk about a flute.\n';s+='Wood: '+(w.selectedIndex?w.value:'help me choose')+'.\nKey: '+(y.selectedIndex?y.value:'help me choose')+'.\n'+(t?'On top: '+t+'.\n':'');return s+'\nWhat would it cost, and when could it be ready?\n'+(u?'\n'+u:'');}
+function f(){g('pv').textContent=txt();}g('of').addEventListener('input',f);g('of').addEventListener('submit',function(e){e.preventDefault();window.MAIL('A flute for me',txt());g('ns').textContent='Your email should be open now. If it isn’t, write to brent@woodsounds.com or call (801) 822-1415.';});f();
+g('td').textContent='We’re aiming for 15 to 20 weeks on custom flutes. Ordered today, that’s '+window.DAY(window.TODAY+105*864e5)+' to '+window.DAY(window.TODAY+140*864e5)+'.';})();
