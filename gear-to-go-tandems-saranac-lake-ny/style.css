@@ -85,4 +85,4 @@ section h2,.ph h1{font-size:clamp(38px,5vw,76px);line-height:1.08}
 @media(max-width:900px) and (min-width:700px){.dock{gap:14px;padding:0 20px}.ped{width:190px;padding:0 32px}.mid{width:auto;flex:1}.mid p{font-size:17px}}
 @media(max-height:720px) and (min-width:700px){.hd{top:70px}.hd h1{font-size:clamp(46px,4.9vw,70px)}.hd p{font-size:20px;margin-top:6px}}
 
-.mid{background:#17191dd9;border-radius:9px;padding:9px 12px 10px;box-sizing:border-box}
+.mid{background:#17191dd9;border-radius:9px;padding:9px 4px 10px;box-sizing:border-box;width:350px;max-width:100%}
