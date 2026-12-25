@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How ordering works, King’s Mums</title><meta name="description" content="Ten plants or more at $6.25 each, shipped on Mondays from March through June by UPS 3 Day Select within the continental United States."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<body class="order">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#2a1410;color:#ffe9dc">Design concept for King’s Mums. This is not their official website, which is <a style="color:inherit" href="https://kingsmums.com">kingsmums.com</a>.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="brand" href="index.html">King’s Mums</a>
+<nav aria-label="Main"><a href="bloom.html">In bloom</a><a href="shapes.html">Shapes</a><a href="grow.html">Growing</a><a href="order.html" aria-current="page">Ordering</a><a href="about.html">About</a></nav>
+<a class="shop" href="https://kingsmums.com/shop/">Shop<span class="lg"> all mums</span></a></header>
+<main id="main">
+
+<section class="oh"><h1>Order now, plant in spring</h1><p class="ship" data-ship></p><a class="btn" href="https://kingsmums.com/shop/">Open the shop</a></section>
+<section class="cost"><div><label for="q">How many plants?</label><input type="range" id="q" min="10" max="150" value="10"><p class="qn"><output id="qo">10</output> plants</p></div><div class="cr" role="status"><p><span>Plants at $6.25</span><b id="c1"></b></p><p><span id="cp2">One package</span><b id="c2"></b></p><p class="ct"><span>Before UPS shipping</span><b id="c3"></b></p></div></section>
+<section class="get"><h2>What comes in the box</h2><div><p>Young plants, three weeks old and 3 to 6 inches tall. Each one stands in a little paper pot that you plant with it, so leave the paper on.</p><p>They’re labeled and packed in small bags. Open them as soon as they come.</p><p>They’re guaranteed to arrive in good condition. If they don’t, write to us within 10 days.</p></div></section>
+<section class="rul"><h2>Good to know</h2><dl><dt>Where we ship</dt><dd>The continental United States. Not to Alaska, Hawaii, Canada or PO boxes.</dd><dt>When</dt><dd>Mondays from March through June, by UPS 3 Day Select. Pick a date close to your last frost or after it.</dd><dt>How to pay</dt><dd>By card or PayPal on our website. Nonprofits can ask about a purchase order.</dd><dt>If you change your mind</dt><dd>Tell us at least four weeks before your shipping date. We grow your plants to order.</dd><dt>If one doesn’t root</dt><dd>We send you a similar one that blooms at the same time.</dd><dt>By phone?</dt><dd>We don’t take orders by phone, mail or email. If you find a phone number for us online, it belonged to earlier owners.</dd></dl></section>
+<script>document.addEventListener('DOMContentLoaded',function(){var q=document.getElementById('q'),s=function(i,t){document.getElementById(i).textContent=t;},m=function(n){return'$'+n.toFixed(2);};function go(){var n=+q.value,p=n<75?1:Math.ceil(n/74);s('qo',n);s('c1',m(n*6.25));s('cp2',p===1?'One package':'About '+p+' packages');s('c2',m(p*5.5));s('c3',m(n*6.25+p*5.5));}q.addEventListener('input',go);go();});</script>
+
+</main>
+<footer class="foot"><p class="fl">Growing mums since 1954</p>
+<div class="fc"><p>King’s Mums, LLC<br>14115 West 56th Street S<br>Sand Springs, Oklahoma 74063</p>
+<p><a class="em" href="mailto:mums@kingsmums.com">mums@kingsmums.com</a><br>Questions by email. Orders on the website.</p>
+<p data-ship></p></div></footer>
+</body>
+</html>
