@@ -1,0 +1,40 @@
+window.COLORS=[[1,'Brown Pikie'],[2,'Sunset'],[3,'Black Sparkle'],[4,'Cobalt'],[5,'Chartreuse Shad'],[6,'Midnight Gold'],[7,'Red Abalone Ice'],[8,'Clown'],[9,'Tabasco'],[10,'Perch Prism'],[11,'Sucker'],[12,'Walleye'],[13,'Pearl Tiger'],[14,'Hot Purple Shad'],[15,'Silent Killer'],[16,'Silver Pikie'],[17,'Red Head/Pearl Scale'],[18,'Black/Gold Tiger'],[19,'Cisco'],[20,'Bluegill'],[21,'Northern Pike'],[22,'Perch'],[23,'Smallmouth Bass'],[24,'Firebelly'],[25,'Bloodline Perch'],[26,'Firetail'],[27,'Killer Bee'],[28,'Black Mamba'],[29,'Citrus Shad'],[30,'Emerald Shad'],[31,'Orange Crush'],[32,'Purple Haze'],[33,'Chartreuse Tiger'],[34,'Chartreuse Tiger Holo'],[35,'Kryptonite'],[36,'Black/Chartreuse Ice'],[37,'Gold Squiggle Prism'],[38,'Whitefish Holo'],[39,'Tullibee Holo'],[40,'Hot Pink Zebra'],[41,'Bronze Shiner Holo'],[42,'Aurora Gold Holo'],[43,'Red Shad Prism'],[44,'Black Perch'],[45,'Napalm'],[46,'Purple Tiger Holo'],[47,'Spotted Sucker Holo'],[48,'Black Mamba Holo'],[49,'Chartreuse/Gold Scale'],[50,'Rainbow Prism Shiner'],[51,'Shimmering Shad Holo'],[55,'Tennessee Shad'],[56,'Chartreuse Viper Holo'],[60,'Nighthawk'],[66,'Barred Blue Cisco'],[70,'Hot Perch'],[77,'Fire Tiger'],[88,'Golden Shiner'],[90,'Super Nova'],[99,'Shad']];
+/* which colors each lure's own page lists, and what the film finishes add; i = its row in LURES */
+window.FITS={
+ rd12:{i:0,n:'12" Reef Digger',p:84.99,x:{56:6,48:6,51:4},not:[26,77]},
+ sc10:{i:9,n:'10" Sand Cat',p:49.99,x:{56:6,48:6,51:3},not:[]},
+ rdt:{i:1,n:'10" Reef Digger, live tail',p:49.99,x:{},only:[32,11,12,13,14,15,16,60,5,35,21,6,45,27,4,70,28,20,19,90,49,40,88,66,55,44,33,31,9,18,77,30,29,25,24,99,23,22,17,8,1,2]},
+ rdj:{i:5,n:'8" jointed Reef Digger',p:45.99,x:{},only:[14,13,12,11,6,4,45,32,15,49,60,40,88,70,28,20,99,18,17,35,9,33,30,29,25,24,23,19,2,5,16,27,8,1,21,22,77,66,55,44,90,31]},
+ rdm:{i:6,n:'7" Reef Digger',p:40.99,x:{},only:[60,19,18,17,16,15,4,32,35,49,22,40,88,70,28,20,11,24,23,21,9,27,66,55,44,33,31,25,13,14,77,99,8,12,29,30,6,5,2,1,90]},
+ av:{i:21,n:'Avitar',p:36.99,x:{56:4,48:4,51:2},not:[3,23,26,27,29,32,66,88,90]},
+ pc:{i:22,n:'8" Papa Chubby',p:46.99,x:{},only:[49,15,32,9,8,99,18,17,4,45,40,14,13,11,6,5,3,35,16,30,19,24,77,66,55,44,60,31,1,29,27,26,25,2,28,33,90]},
+ tc:{i:24,n:'Top Cat',p:37.99,x:{},only:[49,11,28,20,99,18,17,16,15,4,13,70,6,5,8,9,32,40,35,14,45,31,1,3,22,24,77,66,55,90,33,88,30,29,27,26,25,19,2,44,60]},
+ rc:{i:25,n:'Rip Cat',p:19.99,x:{},only:[44,40,8,27,1,26,77,29,30,32,45,33,55,66,99,20,28,4,35,31,49,15,88,70,25,2,3,5,6,11,60,14,9,16,17,18,19,22,23,24,13,90]}};
+/* family, length, name, price, where it runs (feet top, bottom) or words, picture */
+window.LURES=[
+ ['Reef Digger',12,'Straight deep diver',84.99,'10 to 12 ft or 25 to 30 ft','rd12'],
+ ['Reef Digger',10,'Deep diver, live action tail',49.99,'Deep','rdt','10 to 12 ft cranked, 20 to 25 ft trolled'],
+ ['Reef Digger',9,'Jointed mid-range, live action tail',45.99,'Mid-range','rdjt'],
+ ['Reef Digger',9,'Shallow, live action tail',43.99,'Shallow','rdjt'],
+ ['Reef Digger',8,'Straight deep diver',43.99,'Deep','rdm'],
+ ['Reef Digger',8,'Jointed deep diver',45.99,'Deep','rdj','10 to 12 ft cranked, 20 to 25 ft trolled'],
+ ['Reef Digger',7,'Straight mid-range diver',40.99,'Mid-range','rdm','5 to 8 ft'],
+ ['Reef Digger',7,'Jointed mid-range diver',42.99,'Mid-range','rdj'],
+ ['Reef Digger',7,'Jointed shallow diver',41.99,'Shallow','rdjs'],
+ ['Sand Cat',10,'Long, sweeping pulls',49.99,'2 to 4 ft','sc10'],
+ ['Sand Cat',8,'Long, sweeping pulls',43.99,'2 to 4 ft','sc8'],
+ ['Sand Cat',7,'Live action tail',36.99,'2 to 4 ft','sct'],
+ ['Sand Cat',6,'Short, downward jerks',36.99,'2 to 4 ft','sc6'],
+ ['Sand Cat',4.5,'Short, downward jerks',31.99,'2 to 4 ft','sc4'],
+ ['Twitch Darter',10,'Live action tail',44.99,'4 to 6 ft','tdt'],
+ ['Twitch Darter',10,'Shallow diver',43.99,'1 to 3 ft','td'],
+ ['Twitch Darter',10,'Jointed shallow swimbait',39.99,'1 to 3 ft','tdj'],
+ ['Twitch Darter',8,'Straight deep diver',39.99,'4 to 6 ft','td'],
+ ['Twitch Darter',8,'Jointed deep diver',41.99,'4 to 6 ft','tdj'],
+ ['Twitch Darter',8,'Shallow diver',38.99,'1 to 3 ft','td'],
+ ['Twitch Darter',6,'Shallow diver',29.99,'1 to 3 ft','td'],
+ ['Avitar',6,'Crank it, twitch it or troll it',36.99,'6 to 8 ft','av'],
+ ['Papa Chubby',8,'Topwater',46.99,'On top','pc'],
+ ['Papa Chubby',6,'Topwater',37.99,'On top','pc'],
+ ['Top Cat',7.5,'Walks and rolls',37.99,'On top','tc'],
+ ['Rip Cat',2.5,'Prop and feather tail, for bass',19.99,'On top','rc']];
