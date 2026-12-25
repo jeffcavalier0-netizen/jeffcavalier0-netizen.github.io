@@ -1,0 +1,1 @@
+document.querySelector('#tell').href=mailto('Spring marbling class','Hi Galen,\n\nPlease let me know when the dates for the next class in Oklahoma City are set.\n\nMy name:\nHow many of us:\nHave I marbled before:\n');
