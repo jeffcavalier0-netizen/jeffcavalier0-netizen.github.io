@@ -151,3 +151,4 @@ select{border-color:#fff;border-radius:12px;padding:11px 12px;min-height:48px;re
 .glue img{height:62vw}.glue div{grid-template-columns:1fr}.ba{padding-top:116px;min-height:0}.cmp{width:100%}.lay div img{width:80%}
 .won img{max-height:460px;object-position:50% 25%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:379px){.top nav{gap:13px}.top nav a{font-size:15px}}
