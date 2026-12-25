@@ -1,0 +1,1 @@
+(function(){var p=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.top nav a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page')})})();

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trips and prices, Pacific City Fishing</title><meta name="description" content="Bottom fish, lingcod, salmon and crab for $325 per person, or the whole boat for crab at $600. Pick a trip and send us your days."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<body class="in">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#081c45;color:#eef3ff">Design concept for Pacific City Fishing. This is not their official website, which is <a style="color:inherit" href="https://pacificcityfishing.com">pacificcityfishing.com</a>.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="brand" href="index.html">Pacific City Fishing</a>
+<nav aria-label="Main"><a href="trips.html" aria-current="page">Trips</a><a href="the-day.html">The day</a><a href="reports.html">Reports</a><a href="find-us.html">Find us</a></nav>
+<a class="tel" href="tel:+15033203476">(503) 320-3476</a></header>
+<main id="main">
+
+<section class="ph w"><h1>Pick a trip, give us a few days to choose from</h1><p>The ocean has the last word, so a range of days gets you on the water more often than one fixed date.</p></section>
+<form class="plan w" id="plan" novalidate>
+<div><fieldset class="kind"><legend>What are we after?</legend>
+<label><input type="radio" name="t" value="all" checked><b>Bottom fish, lingcod, salmon and crab</b><span>Salmon when the season is open and they are in</span><em>$325</em></label>
+<label><input type="radio" name="t" value="rock"><b>Rockfish and crab only</b><span>Per person, like the first trip</span><em>$325</em></label>
+<label><input type="radio" name="t" value="crab"><b>Just crab, the whole boat</b><span>We cook and clean them</span><em>$600</em></label></fieldset>
+<fieldset><legend>How many of you?</legend><div class="step"><button type="button" id="less" aria-label="One person less">-</button><output id="ppl" aria-live="polite">2</output><button type="button" id="more" aria-label="One person more">+</button></div>
+<p class="hint">The dory is smaller than most charter boats, so weight matters. Anyone over 400 pounds rides as two spots and needs to tell us when booking.</p>
+<div class="step"><button type="button" id="hless" aria-label="One less over 400 pounds">-</button><output id="hvy" aria-live="polite">0</output><button type="button" id="hmore" aria-label="One more over 400 pounds">+</button><span>over 400 pounds</span></div></fieldset>
+<fieldset><legend>Which days could work?</legend><div class="two2"><label class="f">From<input type="date" id="d1"></label><label class="f">To<input type="date" id="d2"></label></div><p class="hint" id="dsay" aria-live="polite"></p></fieldset>
+<fieldset><legend>Who is asking?</legend><div class="two2"><label class="f">Your name<input type="text" id="nm" autocomplete="name"></label><label class="f">Phone<input type="tel" id="ph" autocomplete="tel"></label></div><label class="f" style="margin-top:16px">Anything we should know?<textarea id="nt" rows="3"></textarea></label></fieldset></div>
+<aside class="tick" aria-label="Your trip"><h2>Your trip</h2><p class="sum" id="sum"></p><p id="how"></p><ul id="li"></ul><button class="go" type="submit">Email Mark and Linda</button><small id="tsay" aria-live="polite">Opens an email with all of this filled in. A deposit holds your spot and is not refundable.</small></aside></form>
+<section class="rule w"><h2>The fine print, in plain words</h2><dl>
+<dt>Weather decides</dt><dd>Every trip depends on the ocean. If the seas or the wind come up, we may come in early.</dd>
+<dt>Halibut</dt><dd>We don’t run halibut trips. Now and then one takes a lingcod bait while the season is open.</dd>
+<dt>You should be fit</dt><dd>Everyone should be in good physical condition. You will climb in and out of a boat on a trailer and on a beach.</dd>
+<dt>Before you come</dt><dd><a href="https://pacificcityfishing.com/waiver.pdf">Read our waiver</a>, so there are no surprises in the parking lot.</dd></dl></section>
+<script src="trip.js" defer></script>
+
+</main>
+<footer class="foot"><p class="fl">Bring rain gear. Even in July.</p>
+<div class="fc"><p>Captain Mark Lytle<br><a href="tel:+15033203476">(503) 320-3476</a><br><a href="mailto:pacificcityfishing@gmail.com">pacificcityfishing@gmail.com</a></p>
+<p>We launch in front of the Pelican Pub<br>33180 Cape Kiwanda Dr.<br>Pacific City, OR 97135</p>
+<p>Our shop<br>35385 6th St<br>Pacific City, OR 97135</p>
+<p><a href="https://www.facebook.com/pacificcityfishing/">Facebook</a><br><a href="https://www.instagram.com/pacific_city_fishing/">Instagram</a><br><a href="https://www.youtube.com/Pacificcityfishing">YouTube</a></p></div></footer>
+</body>
+</html>
