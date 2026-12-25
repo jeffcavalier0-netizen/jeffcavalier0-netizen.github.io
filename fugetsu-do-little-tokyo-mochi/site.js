@@ -1,0 +1,15 @@
+/* shared: the 12 pieces, your box, and the shop's own calendar */
+window.PIECES=[['Uguisu','Smooth red bean inside sweet mochi, dusted with roasted soybean powder.'],['Pink Mochi','Sweet pink mochi filled with white bean paste.'],['Habutai','Traditional sweet mochi filled with whole sweet bean paste.'],['Kusa Mochi','Made with yomogi leaves, smooth red bean inside.'],['Chofu','It wears its own name, stamped on top.'],['The one with the flower','Shiny and dark, with a pink flower in the middle.'],['Kiku','Means chrysanthemum. White bean in the center.'],['The yellow one','Crackled on top, with a round pink middle.'],['Suama','Soft, chewy and striped.'],['Inaka Manju','The beans show through the skin.'],['The purple one','Dotted with whole beans.'],['Kuri Manju','Chestnut manju. The hard one to learn.']];
+let BOX=[];try{BOX=JSON.parse(sessionStorage.getItem('fgdbox')||'[]').filter(i=>i>=0&&i<12)}catch(e){}
+function boxSave(){try{sessionStorage.setItem('fgdbox',JSON.stringify(BOX))}catch(e){}}
+function boxAdd(i){BOX.push(i);boxSave();boxStrip()}
+function boxStrip(){const b=document.getElementById('mybox');if(!b)return;const s=BOX.slice(-7);b.classList.toggle('has',BOX.length>0);b.querySelector('.th').innerHTML=s.map(i=>`<img src="img/p${String(i+1).padStart(2,'0')}.webp" alt="${PIECES[i][0]}" width="46" height="46">`).join('');b.querySelector('.n').textContent=BOX.length?BOX.length+' in your box':'Your box is empty'}
+boxStrip();
+/* Los Angeles time, open daily 8 to 6, closed Jan 1 to 6, Labor Day, Thanksgiving, Christmas */
+function laNow(){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(window.NOW?new Date(window.NOW):new Date).reduce((a,x)=>(a[x.type]=+x.value,a),{});return p}
+const ymd=(y,m,d)=>new Date(Date.UTC(y,m-1,d));
+function nth(y,m,wd,n){const f=ymd(y,m,1).getUTCDay();return 1+(wd-f+7)%7+(n-1)*7}
+function closedOn(d){const y=d.getUTCFullYear(),m=d.getUTCMonth()+1,a=d.getUTCDate();if(m===1&&a<=6)return'We are closed January 1 to 6.';if(m===12&&a===25)return'We are closed on Christmas Day.';if(m===9&&a===nth(y,9,1,1))return'We are closed on Labor Day.';if(m===11&&a===nth(y,11,4,4))return'We are closed on Thanksgiving Day.';return''}
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function openLine(){const n=laNow(),t=n.hour+n.minute/60,d=ymd(n.year,n.month,n.day),c=closedOn(d);if(!c&&t>=8&&t<18)return'Open now, until 6 this evening.';let x=new Date(d);if(c||t>=18)x=new Date(+x+864e5);let k=0;while(closedOn(x)&&k++<20)x=new Date(+x+864e5);const df=Math.round((x-d)/864e5),w=df===0?'at 8 this morning':df===1?'tomorrow at 8':DN[x.getUTCDay()]+', '+MN[x.getUTCMonth()]+' '+x.getUTCDate()+' at 8';return(c?c.replace('We are closed','Closed')+' ':'Closed right now. ')+'We open '+w+'.'}
+document.querySelectorAll('[data-open]').forEach(e=>e.textContent=openLine());
