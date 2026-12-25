@@ -1,0 +1,4 @@
+(function(){var g=document.getElementById('bk'),r=document.getElementById('br');if(!g)return;
+g.innerHTML=Object.keys(BK).map(function(k,i){return '<button data-b="'+k+'" aria-pressed="'+(i===0)+'">'+BK[k][0]+'</button>'}).join('');
+function show(k){g.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.b===k)});r.innerHTML=BK[k][1].map(function(x,i){var f=fl(x[0]);return '<li style="--i:'+i+'"><img src="img/f-'+f.k+'.jpg" alt="A steel scoop of '+f.n+' on our mill" width="366" height="336"><div><h3>'+f.n+'</h3><p>'+x[1]+'</p><p><a href="'+f.s+'">See it in the shop</a></p></div></li>'}).join('');r.classList.remove('in');void r.offsetWidth;r.classList.add('in')}
+g.addEventListener('click',function(e){var b=e.target.closest('button');if(b)show(b.dataset.b)});var h=location.hash.slice(1);show(BK[h]?h:'sourdough')})();
