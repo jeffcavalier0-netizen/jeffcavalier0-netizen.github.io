@@ -1,0 +1,15 @@
+(function(){var $=function(i){return document.getElementById(i)},O=[],n={b:0,d:0,l:0};
+CL.forEach(function(c){if(!c.fee||c.k==='imm')return;c.s.forEach(function(s,i){O.push({c:c,s:s,id:c.k+'-'+i})})});
+var t=today(),A=O.filter(function(o){return o.s[0]>t});if(!A.length)A=O;
+$('cc').innerHTML=CL.filter(function(c){return A.some(function(o){return o.c===c})}).map(function(c){return '<optgroup label="'+c.n.replace('&','&amp;')+'">'+A.filter(function(o){return o.c===c}).map(function(o){return '<option value="'+o.id+'">'+c.n+', '+span(o.s[0],o.s[1])+'</option>'}).join('')+'</optgroup>'}).join('');
+var h=location.hash.slice(1);$('cc').value=A.some(function(o){return o.id===h})?h:(A.filter(function(o){return o.c.k==='bas'})[0]||A[0]).id;
+function get(){return A.filter(function(o){return o.id===$('cc').value})[0]}
+function due(s){var a=s.split('-').map(Number),m=a[1]-1,y=a[0];if(!m){m=12;y--}var last=new Date(Date.UTC(y,m,0)).getUTCDate();return y+'-'+('0'+m).slice(-2)+'-'+('0'+Math.min(a[2],last)).slice(-2)}
+function lines(){var o=get(),c=o.c,L=[['Course fee',c.fee]];if(typeof c.mat==='number')L.push(['Materials',c.mat]);if(n.b)L.push([n.b+(n.b>1?' breakfasts':' breakfast'),n.b*15]);if(n.d)L.push([n.d+(n.d>1?' dinners':' dinner'),n.d*20]);if(n.l)L.push([n.l+(n.l>1?' guest lunches':' guest lunch'),n.l*18]);return L}
+function sum(){return lines().reduce(function(a,l){return a+l[1]},0)}
+function draw(){var o=get(),c=o.c,room=$('rm').checked;if(room){n.b=n.d=0}['b','d','l'].forEach(function(k){$('n'+k).textContent=n[k]});document.querySelectorAll('.cnt button[data-k=b],.cnt button[data-k=d]').forEach(function(b){b.disabled=room});
+$('tb').innerHTML='<caption>'+c.n+', '+span(o.s[0],o.s[1])+'</caption>'+lines().map(function(l){return '<tr><th>'+l[0]+'</th><td>'+money(l[1])+'</td></tr>'}).join('')+(typeof c.mat!=='number'?'<tr><th>Materials</th><td>'+c.mat+'</td></tr>':'')+(room?'<tr><th>Room and board</th><td>see price sheet</td></tr>':'')+'<tr class="tot"><th>'+(typeof c.mat!=='number'||room?'So far':'Total')+'</th><td>'+money(sum())+'</td></tr>';
+var d=due(o.s[0]);$('due').innerHTML='$300 holds your seat. The balance is due one month before class, by '+nice(d)+'.'}
+$('cf').addEventListener('click',function(e){var b=e.target.closest('.cnt button');if(b){n[b.dataset.k]=Math.max(0,Math.min(20,n[b.dataset.k]+ +b.dataset.d));draw()}});$('cf').addEventListener('change',draw);$('cf').addEventListener('submit',function(e){e.preventDefault()});
+$('cs').addEventListener('click',function(){var o=get(),f=[].map.call(document.querySelectorAll('.diet input:checked'),function(x){return x.value});mailTo(o.c.n+', '+span(o.s[0],o.s[1])+', 2027','Hello Vävstuga,\n\nThis is the week I have in mind: '+o.c.n+', '+span(o.s[0],o.s[1])+', 2027.\n\n'+lines().map(function(l){return l[0]+': '+money(l[1])}).join('\n')+'\nTotal'+(typeof o.c.mat!=='number'?' before materials':'')+($('rm').checked?', before room and board':'')+': '+money(sum())+'\n\nRoom on the farm: '+($('rm').checked?'yes, please':'no, I will stay elsewhere')+'\nFood: '+(f.join(', ')||'anything')+'\n\nMy name: \nPhone: \n',$('cst'))});
+draw();window.TESTS={sum:sum,due:due}})();
