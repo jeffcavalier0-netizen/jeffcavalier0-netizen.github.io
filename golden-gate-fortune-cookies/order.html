@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Custom fortune cookies, Golden Gate Fortune Cookie Factory</title><meta name="description" content="Pick a flavor, write your fortunes and see the full price. Pickup in Ross Alley, San Francisco."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<body class="order">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0c0605;color:#f3e3d6">Design concept for Golden Gate Fortune Cookie Factory. This is not their official website, which is <a style="color:inherit" href="https://goldengatefortunecookies.com">goldengatefortunecookies.com</a>.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="brand" href="index.html"><b lang="zh-Hant">金門</b><span>Golden Gate<br>Fortune Cookies</span></a>
+<nav aria-label="Main"><a href="order.html" aria-current="page">Custom orders</a><a href="visit.html">Visit</a><a href="story.html">Story</a><a href="zh.html" lang="zh-Hant">中文</a></nav></header>
+<main id="main">
+
+<div class="build" id="build" data-f="vanilla">
+<aside class="show"><canvas id="cookie" aria-hidden="true"></canvas><img id="still" src="img/c_vanilla.webp" alt="" hidden width="520" height="520"><div class="bigslip" id="bigslip" aria-hidden="true"></div></aside>
+<form class="form" id="form">
+<h1>Your words in every cookie</h1>
+<fieldset><legend>How many?</legend><div class="count"><button type="button" id="less" aria-label="50 fewer">−</button><output id="n">50</output><button type="button" id="plus" aria-label="50 more">+</button><span>They come in fifties.</span></div></fieldset>
+<fieldset><legend>Flavor</legend><div class="opts" id="fl"><label><input type="radio" name="f" value="vanilla" checked><span>Vanilla</span></label><label><input type="radio" name="f" value="strawberry"><span>Strawberry</span></label><label><input type="radio" name="f" value="greentea"><span>Green tea</span></label><label><input type="radio" name="f" value="cocoa"><span>Cocoa</span></label></div></fieldset>
+<fieldset><legend>Finish</legend><div class="opts" id="fi"><label><input type="radio" name="k" value="plain" checked><span>Plain</span></label><label><input type="radio" name="k" value="glaze"><span>Glazed line</span></label><label><input type="radio" name="k" value="dip"><span>Chocolate covered</span></label></div>
+<label class="tick"><input type="checkbox" id="wrap"><span>Wrap each cookie</span></label><p class="hint" id="kh"></p></fieldset>
+<fieldset><legend id="ml">Fortunes, up to 2</legend><div id="msgs"></div><p class="hint">Read them twice. We print exactly what you write, and we can’t change cookies once they’re made.</p></fieldset>
+<fieldset><legend>When?</legend><label class="tick"><input type="checkbox" id="rush"><span>I need them within 24 hours</span></label><p class="hint" id="wh"></p></fieldset>
+<div class="sum" id="sum" aria-live="polite"></div>
+<div class="acts"><a class="go" id="mail" href="mailto:kevin_chan_1999@yahoo.com">Email this order</a><a class="more" href="tel:+14158068243">or call (415) 806-8243</a></div>
+<p class="hint">Pick up at 56 Ross Alley. Need them shipped? Call us. We don’t take returns, exchanges or cancellations.</p>
+</form></div>
+<section class="qa"><h2>Good to know</h2><dl>
+<div><dt>What’s in them?</dt><dd>Vanilla, flour, sesame, butter, sugar and eggs. The rest is our secret.</dd></div>
+<div><dt>How long do they keep?</dt><dd>Up to 3 months. Keep them somewhere dry.</dd></div>
+<div><dt>Just want one?</dt><dd>Come to the shop. Write your own fortune and have your cookie within minutes.</dd></div>
+<div><dt>Gift certificates?</dt><dd>Yes, at the shop or by phone at <a href="tel:+14158068243">(415) 806-8243</a>.</dd></div></dl></section>
+<script src="cookie.js" defer></script><script src="order.js" defer></script>
+
+</main>
+<footer class="foot"><p class="fl">See you in the alley.</p>
+<div class="fc"><p>56 Ross Alley<br>San Francisco, CA 94108</p>
+<p>Shop <a href="tel:+14157813956">(415) 781-3956</a><br>Custom orders <a href="tel:+14158068243">(415) 806-8243</a></p>
+<p><a href="mailto:kevin_chan_1999@yahoo.com">kevin_chan_1999@yahoo.com</a></p>
+<p><a href="https://www.facebook.com/GoldenGateFortuneCookies/">Facebook</a><br><a href="https://www.instagram.com/goldengatefortunecookies/">Instagram</a><br><a href="https://www.yelp.com/biz/golden-gate-fortune-cookies-san-francisco">Yelp</a></p></div></footer>
+</body>
+</html>

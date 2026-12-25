@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Golden Gate Fortune Cookie Factory, San Francisco</title><meta name="description" content="Write a fortune and we fold it into a warm cookie by hand. Ross Alley, San Francisco Chinatown, since 1962."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"></head>
+<body class="home">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0c0605;color:#f3e3d6">Design concept for Golden Gate Fortune Cookie Factory. This is not their official website, which is <a style="color:inherit" href="https://goldengatefortunecookies.com">goldengatefortunecookies.com</a>.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="brand" href="index.html" aria-current="page"><b lang="zh-Hant">金門</b><span>Golden Gate<br>Fortune Cookies</span></a>
+<nav aria-label="Main"><a href="order.html">Custom orders</a><a href="visit.html">Visit</a><a href="story.html">Story</a><a href="zh.html" lang="zh-Hant">中文</a></nav></header>
+<main id="main">
+
+<section class="hero" id="hero">
+<div class="pic" aria-hidden="true"><div class="ph" id="ph"><img src="img/slip.webp" alt="" width="1285" height="855"><span class="ink" id="ink"></span></div><img class="soft" id="soft" src="img/slip_b.webp" alt=""></div>
+<div class="shade" aria-hidden="true"></div>
+<canvas id="cookie" aria-hidden="true"></canvas>
+<div class="stand" id="stand" aria-hidden="true"><i></i><span></span></div>
+<form class="say" id="say">
+<h1>What should yours say?</h1>
+<label class="paper"><span class="vh">Your fortune</span><input id="words" maxlength="64" autocomplete="off" spellcheck="true" value="You will be glad you came down the alley"></label>
+<p class="tries"><button type="button">Marry me?</button><button type="button">Happy 60th</button><button type="button">You got the job</button></p>
+<p class="acts"><button class="go" id="go" type="submit">Fold it in</button><a class="more" id="more" href="order.html" hidden>Put it in 50 cookies</a></p>
+<p class="vh" id="live" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="four">
+<div class="txt"><h2>You have four seconds.</h2><p>That is how long a cookie stays soft when it comes off the iron. Miss it and it breaks. We fold every one by hand, up to 10,000 on a busy day. Want to try a shift?</p></div>
+<div class="game" id="game"><canvas id="belt" aria-label="Folding game: tap each hot cookie before it goes hard"></canvas>
+<div class="over" id="over"><button class="go" id="start" type="button">Start folding</button></div>
+<p class="score" id="score" aria-live="polite"></p></div>
+</section>
+
+<section class="flav" id="flav" data-f="strawberry">
+<div class="names"><h2>Four flavors on one tray</h2>
+<div class="fl-list" role="group" aria-label="Show a flavor">
+<button type="button" data-f="vanilla"><img src="img/c_vanilla_g.webp" alt="" loading="lazy" width="520" height="520">Vanilla</button>
+<button type="button" data-f="strawberry" aria-pressed="true"><img src="img/c_strawberry_g.webp" alt="" loading="lazy" width="520" height="520">Strawberry</button>
+<button type="button" data-f="greentea"><img src="img/c_greentea_g.webp" alt="" loading="lazy" width="520" height="520">Green tea</button>
+<button type="button" data-f="cocoa"><img src="img/c_cocoa_g.webp" alt="" loading="lazy" width="520" height="520">Cocoa</button></div></div>
+<figure class="tray"><img src="img/rows.webp" alt="A tray of glazed fortune cookies in rows of green tea, vanilla, cocoa and strawberry" width="1031" height="772" loading="lazy">
+<svg viewBox="0 0 1031 772" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="bl" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="9"/></filter>
+<mask id="mk"><rect width="1031" height="772" fill="#fff"/><g filter="url(#bl)" fill="#000"><path data-f="greentea" d="M-40-40H1080V150L830 122 560 92 300 78 0 62-40 60z"/><path data-f="vanilla" d="M-40 62 0 66 300 82 560 98 830 128 1080 152V214L1000 196 760 184 560 178 400 160 250 140 100 122-40 128z"/><path data-f="cocoa" d="M-40 128 100 124 250 142 400 162 560 180 760 186 1000 200 1080 220V372L1000 366 860 350 700 330 560 322 440 330 330 312 230 280 110 254-40 246z"/><path data-f="strawberry" d="M-40 248 110 258 230 284 330 316 440 334 560 326 700 336 860 356 1000 372 1080 376V830H-40z"/></g></mask></defs>
+<rect width="1031" height="772" fill="#160b08" opacity=".54" mask="url(#mk)"/></svg></figure>
+</section>
+
+<section class="kinds">
+<h2>More than the classic</h2>
+<article class="k1"><img src="img/flat.webp" alt="Bags of flat strawberry and green tea cookies in the shop" width="753" height="713" loading="lazy"><h3>Flat ones</h3><p>The cookie before we fold it. Our most popular bag, in all four flavors. Try them with ice cream.</p></article>
+<article class="k2"><img src="img/choc.webp" alt="Rows of chocolate dipped fortune cookies with white icing" width="1457" height="818" loading="lazy"><h3>Dipped</h3><p>Covered in chocolate, striped with icing or topped with sprinkles.</p></article>
+<article class="k3"><img src="img/giant.webp" alt="Giant fortune cookies on a tray beside green tea pieces" width="742" height="232" loading="lazy"><h3>Giant</h3><p>One huge cookie in a box. Made for decoration, but yes, you can eat it.</p></article>
+</section>
+
+<section class="cust"><img src="img/fold.webp" alt="Two hands folding a hot cookie over the fortune inside" width="1318" height="877" loading="lazy">
+<div><h2>Your words in every cookie</h2><p>For weddings, birthdays, graduations and work parties. 50 cookies start at $25, plus $35 once to print and cut your fortunes.</p><a class="go" href="order.html">Build your order</a></div></section>
+
+<section class="find"><div><blockquote><p>“Head down the alley. Follow your nose to the sweet and inviting scent of those cookies.”</p><cite>Keith, Canton, Georgia</cite></blockquote>
+<p class="big">56 Ross Alley, open every day from 9.</p><p id="now"></p><p><a class="go dark" href="visit.html">Find the alley</a></p></div>
+<img src="img/shrine.webp" alt="A porcelain emperor on the counter in front of our mural of the Golden Gate Bridge" width="790" height="486" loading="lazy"></section>
+<script src="cookie.js" defer></script><script src="hero.js" defer></script><script src="belt.js" defer></script><script src="site.js" defer></script>
+
+</main>
+<footer class="foot"><p class="fl">See you in the alley.</p>
+<div class="fc"><p>56 Ross Alley<br>San Francisco, CA 94108</p>
+<p>Shop <a href="tel:+14157813956">(415) 781-3956</a><br>Custom orders <a href="tel:+14158068243">(415) 806-8243</a></p>
+<p><a href="mailto:kevin_chan_1999@yahoo.com">kevin_chan_1999@yahoo.com</a></p>
+<p><a href="https://www.facebook.com/GoldenGateFortuneCookies/">Facebook</a><br><a href="https://www.instagram.com/goldengatefortunecookies/">Instagram</a><br><a href="https://www.yelp.com/biz/golden-gate-fortune-cookies-san-francisco">Yelp</a></p></div></footer>
+</body>
+</html>
