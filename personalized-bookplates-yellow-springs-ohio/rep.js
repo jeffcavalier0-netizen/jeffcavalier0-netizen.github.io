@@ -1,0 +1,1 @@
+(()=>{const c=document.querySelector('.rh canvas'),i=document.querySelector('[name="New name"]'),d=async()=>{const [im]=await Promise.all([PL.img('candles'),PL.load('goudy')]);PL.draw(c.getContext('2d'),600,800,{d:'candles',f:'goudy',t:i.value||'Grandma’s name',t2:''},im)};i.addEventListener('input',d);d()})();

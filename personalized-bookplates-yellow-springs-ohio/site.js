@@ -1,0 +1,2 @@
+(()=>{const TO='info@bookplateink.com';window.mailUs=(sub,lines)=>{const u='mailto:'+TO+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(['Hello,','',...lines,''].join('\n'));window.__mail=u;if(!window.__test)location.href=u};
+document.querySelectorAll('form[data-mail]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const L=[...(window.extra?window.extra():[])];for(const [k,v] of new FormData(f))if(String(v).trim())L.push(k+': '+String(v).trim());mailUs(f.dataset.mail,L)}))})();
