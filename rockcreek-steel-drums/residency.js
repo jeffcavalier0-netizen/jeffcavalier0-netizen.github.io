@@ -1,0 +1,24 @@
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i);},S={d:4,c:5,w:2,k:1},CO=['#174fd0','#d8231f','#e9a800','#12813f','#15161a','#6a3fb5','#0f8f9c','#c2541a'];
+var F={D:293.66,E:329.63,'F#':369.99,G:392,A:440,B:493.88,C:523.25,d:587.33},T=[['F# F# G A',[1,1,1,1.6]],['B B B B B B',[1,1,2,1,1,2]],['G B C d',[1,1,1,3]],['A G F# E D',[1,1,1,1,2]],['B d G A B',[1,1,1.5,.5,3]],['G B C d B G',[1,1,1,2,2,2]],['d C A G',[1,1,1,3]],['E E D G A',[1,1,1,2,2]]];
+var NM=['Monday','Tuesday','Wednesday','Thursday','Friday'],usd=function(n){return'$'+n.toLocaleString('en-US');};
+function pan(c){return'<svg class="mp" viewBox="0 0 60 48" aria-hidden="true"><path d="M3 21v7c0 11 12 18 27 18s27-7 27-18v-7z" fill="#15161a"/><ellipse cx="30" cy="21" rx="28" ry="19" fill="#15161a"/><ellipse cx="30" cy="21" rx="26" ry="17" fill="'+c+'"/><g fill="#15161a" opacity=".82"'+(c==='#15161a'?' style="fill:#8b9099"':'')+'><path d="M23 6.5q7-1.700 14 0l-3 6.500q-4 1.500-8 0zM41.500 8q6 2.500 9 6.500l-7.500 3.500q-4-1-4.500-4zM52.500 18q1.500 4-1 8l-7.500-1.500q-2-3 1-5.500zM18.500 8q-6 2.500-9 6.500l7.500 3.500q4-1 4.500-4zM7.500 18q-1.500 4 1 8l7.500-1.500q2-3-1-5.500zM21 35.500q9 3 18 0l-3.500-5q-5.500-1.500-11 0z"/><ellipse cx="25.500" cy="19" rx="3.600" ry="2.500"/><ellipse cx="34.500" cy="19" rx="3.600" ry="2.500"/><ellipse cx="26" cy="25" rx="3.400" ry="2.300"/><ellipse cx="34" cy="25" rx="3.400" ry="2.300"/></g></svg>';}
+function draw(){[['sd','d'],['sw','w'],['sk','k']].forEach(function(q){[].forEach.call($(q[0]).children,function(b){b.setAttribute('aria-pressed',+b.dataset.v===S[q[1]]);});});$('sc').children[1].textContent=S.c;$('sc').children[0].disabled=S.c<=2;$('sc').children[2].disabled=S.c>=8;
+ var n=S.c*S.w,L=[],i;for(i=0;i<S.d;i++)L.push([]);for(i=0;i<n;i++)L[Math.floor(i*S.d/n)].push(i%S.c);
+ $('week').innerHTML=L.map(function(a,i){return'<div class="dy"><h3>'+(S.d===5?NM[i]:'Day '+(i+1))+'</h3>'+(i===0&&S.k?'<p class="as">'+(S.k===2?'Two kickoff assemblies':'Kickoff assembly')+'</p>':'')+'<div class="cs">'+a.map(function(c){return'<button type="button" class="cl" data-c="'+c+'" aria-label="Hear class '+(c+1)+'">'+pan(CO[c])+'<span>Class '+(c+1)+'</span></button>';}).join('')+'</div>'+(i===S.d-1?'<p class="fc2">Final concert</p>':'')+'</div>';}).join('');
+ $('week').style.setProperty('--n',S.d);
+ var f=1200*S.d,h=900*S.d,rows=[['Planning meetings',200]];if(S.k)rows.push([S.k===2?'Two duo assemblies, back to back':'Duo kickoff assembly',S.k===2?1500:1100]);rows.push([n+' class workshops at $180',180*n],['Final concert',300],['Tuning, '+S.d+' days at $150',150*S.d],['Travel in Maryland, '+S.d+' days at $125',125*S.d]);var p=rows.reduce(function(a,r){return a+r[1];},0);
+ $('p0').textContent=usd(h);$('t0').textContent=S.d+' visits of three hours at $900, everything included.';$('p1').textContent=usd(f);$('t1').textContent=S.d+' full days at $1,200, everything included.';$('p2').textContent=usd(p);$('t2').innerHTML=rows.map(function(r){return'<div><dt>'+r[0]+'</dt><dd>'+usd(r[1])+'</dd></div>';}).join('');
+ S.f=f;S.p=p;window.dispatchEvent(new Event('planchange'));}
+var tm=0,on=false,bt=$('conc'),cn=$('cnow');
+function jump(c){[].forEach.call(document.querySelectorAll('.cl[data-c="'+c+'"]'),function(b){b.classList.remove('go');void b.offsetWidth;b.classList.add('go');});}
+function phrase(c,done){var q=T[c],N=q[0].split(' '),i=0;(function nx(){if(i>=N.length){done&&(tm=setTimeout(done,260));return;}SND.play(F[N[i]],.7,0,c%2?.3:-.3);SND.play(F[N[i]]*1.004,.3,.015,c%2?-.4:.4);jump(c);tm=setTimeout(nx,q[1][i++]*230);})();}
+function stop(){on=false;clearTimeout(tm);bt.textContent='Hear the concert';cn.textContent='';}
+bt.addEventListener('click',function(){if(on)return stop();clearTimeout(tm);on=true;bt.textContent='Stop';var c=0;(function nx(){if(!on)return;if(c>=S.c){stop();cn.textContent='Take a bow.';return;}cn.textContent='Class '+(c+1)+' is on.';phrase(c++,nx);})();});
+$('week').addEventListener('click',function(e){var b=e.target.closest('.cl');if(!b)return;stop();phrase(+b.dataset.c);});
+[['sd','d'],['sw','w'],['sk','k']].forEach(function(q){$(q[0]).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;stop();S[q[1]]=+b.dataset.v;draw();SND.play(F.D*(1+S[q[1]]*.12),.4);});});
+$('sc').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;stop();S.c=Math.max(2,Math.min(8,S.c+(b===$('sc').children[0]?-1:1)));draw();SND.play(F.G,.4);});
+window.PLAN={kind:'residency',text:function(){return'What we have in mind: '+S.d+' days, '+S.c+' classes, '+S.w+(S.w>1?' workshops':' workshop')+' for each class, '+(S.k===2?'two kickoff assemblies':S.k?'one kickoff assembly':'no kickoff assembly')+' and a final concert.\nYour site shows '+usd(S.f)+' as full days or '+usd(S.p)+' by the parts.';}};
+draw();
+})();
