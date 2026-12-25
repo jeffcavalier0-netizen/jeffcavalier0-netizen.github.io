@@ -1,0 +1,2 @@
+(function(){var r=document.getElementById('cr'),o=document.getElementById('old'),e=document.getElementById('ce');function d(){o.style.clipPath='inset(0 '+(100-r.value)+'% 0 0)';e.style.left=r.value+'%'}r.oninput=d;d();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var t0=0,u=false;r.addEventListener('pointerdown',function(){u=true});requestAnimationFrame(function f(t){t0=t0||t;var q=(t-t0)/2200;if(u||q>=1)return;r.value=62+Math.sin(q*Math.PI*2)*26*(1-q);d();requestAnimationFrame(f)})}})();
