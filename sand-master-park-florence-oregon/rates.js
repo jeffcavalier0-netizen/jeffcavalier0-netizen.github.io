@@ -1,0 +1,7 @@
+(function(){'use strict';
+var P=[['Standard sandboard','Up to 24 hours',18,2],['Performance sandboard','Up to 24 hours',20,0],['Sand sled','Adult or youth, up to 24 hours',18,0],['Kids board','Also skim and boogie boards',10,0],['Surfboard and wetsuit','Up to 24 hours',25,0],['Goggles, helmet or face shield','Each',5,0]],L=document.getElementById('list');
+P.forEach(function(p){var r=document.createElement('div');r.className='pr';r.innerHTML='<b>$'+p[2]+'</b><span>'+p[0]+'<small>'+p[1]+'</small></span><button type="button" aria-label="One less, '+p[0]+'">−</button><output>'+p[3]+'</output><button type="button" aria-label="One more, '+p[0]+'">+</button>';var b=r.querySelectorAll('button');b[0].onclick=function(){p[3]=Math.max(0,p[3]-1);show();};b[1].onclick=function(){p[3]=Math.min(30,p[3]+1);show();};p.o=r.querySelector('output');p.r=r;L.appendChild(r);});
+function show(){var t=0,h='',w=[];P.forEach(function(p){t+=p[2]*p[3];p.o.textContent=p[3];p.r.classList.toggle('on',p[3]>0);});document.getElementById('tot').textContent='$'+t;var r=t;[[20,'twenty','twenties'],[10,'ten','tens'],[5,'five','fives'],[1,'one','ones']].forEach(function(b){var n=Math.floor(r/b[0]);r-=n*b[0];if(n)w.push(n+' '+(n>1?b[2]:b[1]));for(var i=0;i<Math.min(n,14);i++)h+='<i class="b'+b[0]+'" style="--r:'+((i*37+b[0]*13)%9-4)+'deg">'+b[0]+'</i>';});
+document.getElementById('bills').innerHTML=h;document.getElementById('bl').textContent=t?(w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0])+'.':'Pick something to ride.';}
+show();window.TESTR=P;
+})();
