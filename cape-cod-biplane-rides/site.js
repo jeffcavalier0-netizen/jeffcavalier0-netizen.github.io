@@ -1,0 +1,4 @@
+(function(){var p=location.pathname.split('/').pop()||'index.html';document.querySelectorAll('.top nav a').forEach(function(a){if(a.getAttribute('href')===p)a.setAttribute('aria-current','page')});
+window.mailTo=function(s,b,say){var u='mailto:csiderwicz@yahoo.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(b);window.LAST=u;if(say)say.textContent='Your email app should be open with everything filled in. Press send there.';if(!window.NOMAIL)location.href=u};
+window.today=function(){return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())};
+window.nice=function(d){var a=d.split('-');return new Date(Date.UTC(+a[0],a[1]-1,+a[2])).toLocaleDateString('en-US',{timeZone:'UTC',weekday:'long',month:'long',day:'numeric',year:'numeric'})}})();

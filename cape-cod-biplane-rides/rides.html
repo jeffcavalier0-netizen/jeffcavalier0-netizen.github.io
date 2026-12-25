@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Biplane rides and prices, Cape Cod Airfield</title><meta name="description" content="15, 25 and 35 minute open cockpit biplane rides from Marstons Mills. Tap the places you want to see, check the time, and send us the day you want."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><script src="site.js" defer></script></head>
+<body class="in">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0c2340;color:#f7e6bf">Design concept for Cape Cod Airfield. This is not their official website, which is <a style="color:inherit" href="https://capecodairfield.com">capecodairfield.com</a>.</div>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><a class="brand" href="index.html">Cape Cod Airfield</a>
+<nav aria-label="Main"><a href="rides.html" aria-current="page">Rides</a><a href="banners.html">Banners</a><a href="airfield.html">The field</a><a href="questions.html">Questions</a></nav>
+<a class="tel" href="tel:+15084288732">508-428-8732</a></header>
+<main id="main">
+
+<section class="ph w"><h1>Pick your half hour, more or less</h1><p>Rides are 15, 25 or 35 minutes. The price is for the plane, whether one or two of you climb in.</p></section>
+<section class="route w"><h2>What would you like to fly over?</h2><div class="rg"><svg id="map" viewBox="-78 0 678 555" role="group" aria-label="Map of Cape Cod with the airfield and five places"></svg><div><p>Tap the places in the order you want them.</p><div class="tog" id="tog"></div><p class="ans" id="ans" aria-live="polite"></p></div></div></section>
+<form class="book w" id="book" novalidate><div>
+<fieldset><legend>How long?</legend><div class="len"><label><input type="radio" name="r" value="15"><b>15</b><span>minutes</span></label><label><input type="radio" name="r" value="25" checked><b>25</b><span>minutes</span></label><label><input type="radio" name="r" value="35"><b>35</b><span>minutes</span></label></div></fieldset>
+<fieldset><legend>How many of you?</legend><div class="duo"><label><input type="radio" name="n" value="1">Just me</label><label><input type="radio" name="n" value="2" checked>Two of us</label></div></fieldset>
+<fieldset><legend>Paying with</legend><div class="duo"><label><input type="radio" name="p" value="cash" checked>Cash</label><label><input type="radio" name="p" value="card">Card</label></div></fieldset>
+<fieldset><legend>When?</legend><div class="two"><label class="f" for="d1">Day<input type="date" id="d1"></label><label class="f" for="tm">Time of day<select id="tm"><option>Any time</option><option>Late morning</option><option>Early afternoon</option><option>Late afternoon</option></select></label></div><p class="hint" id="dsay" aria-live="polite">In summer we are at the field every day from 10 am to 6 pm.</p></fieldset>
+<fieldset><legend>Who should we call?</legend><div class="two"><label class="f" for="nm">Name<input type="text" id="nm" autocomplete="name"></label><label class="f" for="ph">Phone<input type="tel" id="ph" autocomplete="tel"></label></div></fieldset></div>
+<div class="bill"><p class="sum" id="sum">$330</p><p id="how">25 minutes for two, cash</p><button class="go" type="submit">Write the email</button><p id="bsay" aria-live="polite"></p><small>Or do it now:</small><a class="go" href="https://bookeo.com/capecodairfield">Book online</a><a class="go" href="tel:+15084288732">508-428-8732</a></div></form>
+<section class="dress"><img src="img/couple.webp" width="1251" height="828" alt="Two passengers in front of our red biplane on the grass" loading="lazy"><div><h2>Come as you are</h2><ul><li>Dress as you would on the ground. If it’s chilly, bring a sweater.</li><li>Goggles, no. Glasses or sunglasses are fine.</li><li>Bring the camera or phone, and hold on to it.</li><li>No set weight limit. The bench is shared, so if you are not sure you’ll fit, call us.</li></ul></div></section>
+<script src="route.js" defer></script><script src="book.js" defer></script>
+
+</main>
+<footer class="foot"><div class="stripe" aria-hidden="true"></div><p class="fl">Walk-ins are welcome.</p>
+<div class="fc"><p>1000 Race Lane<br>Marstons Mills, MA 02648</p>
+<p><a href="tel:+15084288732">508-428-8732</a><br><a href="mailto:csiderwicz@yahoo.com">csiderwicz@yahoo.com</a></p>
+<p>Summer, every day<br>10 am to 6 pm</p>
+<p><a href="https://www.facebook.com/CapeCodAirfield">Facebook</a><br><a href="https://www.instagram.com/capecodairfield/">Instagram</a></p></div></footer>
+</body>
+</html>
