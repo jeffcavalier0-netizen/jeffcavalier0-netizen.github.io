@@ -109,3 +109,5 @@ audio{width:100%;max-width:460px;margin-top:18px}
 /* ---------- Annie's phone message on the home page ---------- */
 .msg{background:var(--tow);color:var(--ti);border-radius:12px;padding:clamp(24px,3vw,42px)}.msg h3{font-size:clamp(26px,2.5vw,36px);line-height:1.12;margin-bottom:12px}.split .msg p{color:var(--ts)}.msg audio{display:block;max-width:none}.split .msg .an{margin-top:14px;font-weight:700;color:var(--ti)}
 #pr{margin-bottom:16px}
+.brand small{display:block;font:800 16px/1.2 "Nunito Sans";color:#F4C65A;margin-top:5px;letter-spacing:0}@media(max-width:600px){.brand small{font-size:15px}}
+.ans h2{font-size:clamp(23px,2vw,28px);line-height:1.2;margin-bottom:8px}.split .ans p{color:var(--ts)}.st li{font-size:18.5px}
