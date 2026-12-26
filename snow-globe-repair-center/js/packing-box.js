@@ -24,13 +24,15 @@ var C=[[60,64,67],[55,62,65],[53,60,69]],b="000011000220022001100010".split("");
 
 
 var B={h:8,w:6,shake:0,t:0},bi={};["base","key","full","glass"].forEach(function(n){var i=new Image();i.onload=function(){bi[n]=i;box()};i.src=IMGMAP[n]});
-function fr(n){var w=Math.floor(n),f=n-w;return w+(f>=.5?"½":"")}
-function box(){B.h=+$i("gh").value;B.w=+$i("gw").value;var e=+$i("gb").value;$i("ghv").textContent=fr(B.h)+" inches";$i("gwv").textContent=fr(B.w)+" inches";$i("gbv").textContent=fr(e)+" inches";
- $i("bv").textContent="At least "+fr(B.w+2*e)+" × "+fr(B.w+2*e)+" × "+fr(B.h+2*e)+" inches";
- $i("bd").textContent="That’s the inside of your box, with "+fr(e)+" inches of peanuts on all 6 sides of the wrapped globe."+(e<=2?" 2 inches is the least it can travel with. 3 is safer.":"");
+function fr(n){return""+n}
+/* 3 inches on all 6 sides, 4 when the globe is over 12 inches */
+function pad(){return Math.max(B.h,B.w)>12?4:3}
+function box(){B.h=+$i("gh").value;B.w=+$i("gw").value;var e=pad();$i("ghv").textContent=B.h+" inches";$i("gwv").textContent=B.w+" inches";
+ $i("bv").textContent=(B.w+2*e)+" × "+(B.w+2*e)+" × "+(B.h+2*e)+" inches";
+ $i("bd").textContent=e>3?"This is a big one, so it needs extra packing. That leaves room for 4 inches of peanuts on all 6 sides.":"That leaves room for 3 inches of peanuts on all 6 sides.";
  drawB(e)}
 function rnd(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
-function drawB(e){var cv=$i("bx"),r=cv.getBoundingClientRect();if(!r.width||!bi.base||!bi.full||!bi.glass||!bi.key)return;var d=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height,g=cv.getContext("2d");cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);var k=Math.min((W-40)/(B.w+2*e+5.5),(H-70)/(B.h+2*e+2.6)),bw=(B.w+2*e)*k,bh=(B.h+2*e)*k,x=(W-bw)/2,y=H-26-bh,sh=B.shake>0?Math.sin(B.shake*46)*7*B.shake:0;g.translate(sh,0);
+function drawB(e){var cv=$i("bx"),r=cv.getBoundingClientRect();if(!r.width||!bi.base||!bi.full||!bi.glass||!bi.key)return;var d=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height,g=cv.getContext("2d");cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);var k=Math.min((W-40)/(B.w+2*e+5.5),(H-70)/(B.h+2*e+2.6))*(.62+.38*Math.min(1,Math.max((B.h-4)/16,(B.w-3)/12))),bw=(B.w+2*e)*k,bh=(B.h+2*e)*k,x=(W-bw)/2,y=H-26-bh,sh=B.shake>0?Math.sin(B.shake*46)*7*B.shake:0;g.translate(sh,0);
  g.fillStyle="rgba(8,34,28,.20)";g.beginPath();g.ellipse(W/2,H-20,bw*.6,11,0,0,6.2832);g.fill();
  var card=g.createLinearGradient(x,0,x+bw,0);card.addColorStop(0,"#C79B63");card.addColorStop(1,"#A97C46");g.fillStyle="#7E5A2E";g.fillRect(x,y,bw,bh);
  /* flaps */g.fillStyle="#D2A76E";[[x-9,-1],[x+bw+9,1]].forEach(function(f){g.save();g.translate(f[0]-f[1]*9,y);g.beginPath();g.moveTo(0,0);g.lineTo(f[1]*Math.min(bw*.42,W*.17),-Math.min(30,bw*.16));g.lineTo(f[1]*Math.min(bw*.42,W*.17)+f[1]*7,-Math.min(30,bw*.16)+7);g.lineTo(f[1]*10,8);g.closePath();g.fill();g.restore()});
@@ -41,7 +43,7 @@ function drawB(e){var cv=$i("bx"),r=cv.getBoundingClientRect();if(!r.width||!bi.
  var my=gt+gh*.5,L=x,Rr=x+bw,gl=gx-gw/2,gr=gx+gw/2,tx=fr(e)+"″";g.font="800 17px 'Nunito Sans'";g.textAlign="center";var tw=g.measureText(tx).width+14;
  [[gr,my,Rr,my],[L,my,gl,my],[gx,y,gx,gt],[gx,gt+gh,gx,y+bh]].forEach(function(m){var v=m[0]===m[2],cx=(m[0]+m[2])/2,cy=(m[1]+m[3])/2,px=v?cx+tw/2+9:cx,py=v?cy:cy-24;g.strokeStyle=g.fillStyle="#0E4A3D";g.lineWidth=3;g.beginPath();g.moveTo(m[0],m[1]);g.lineTo(m[2],m[3]);if(v){g.moveTo(m[0]-9,m[1]);g.lineTo(m[0]+9,m[1]);g.moveTo(m[0]-9,m[3]);g.lineTo(m[0]+9,m[3])}else{g.moveTo(m[0],my-9);g.lineTo(m[0],my+9);g.moveTo(m[2],my-9);g.lineTo(m[2],my+9)}g.stroke();rrp(g,px-tw/2,py-13.5,tw,27,6);g.fill();g.fillStyle="#fff";g.fillText(tx,px,py+6)})}
 function rrp(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
-["gh","gw","gb"].forEach(function(i){$i(i).oninput=box});
-$i("dp").onclick=function(){var e=+$i("gb").value,ok="Not a scratch. The peanuts took the bump.";SND.on();if(REDUCE){$i("bd").textContent=ok;return}B.shake=1;var l=performance.now();SND.knock(1);(function f(){B.shake=Math.max(0,1-(performance.now()-l)/800);drawB(e);if(B.shake>0)requestAnimationFrame(f);else $i("bd").textContent=ok})()};
+["gh","gw"].forEach(function(i){$i(i).oninput=box});
+$i("pr").onclick=function(){print()};
 
 box();addEventListener('resize',box);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(box);
