@@ -1,0 +1,1 @@
+(()=>{const b=[...document.querySelectorAll('.bp button')],p=[...document.querySelectorAll('.bx p')];document.querySelector('.bp').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const i=+t.dataset.i;b.forEach((q,k)=>q.setAttribute('aria-pressed',k===i));p.forEach((q,k)=>q.hidden=k!==i)})})();
