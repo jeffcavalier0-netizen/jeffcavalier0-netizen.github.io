@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Penny Press Machines, hand crank souvenir penny presses made in the USA</title><meta name="description" content="Own a hand crank penny press with your place on every penny. Four custom pictures and a 2 year warranty included. Turn the handle and press one here."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="fonts/rubik-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin><script src="coin.js" defer></script><script src="site.js" defer></script></head>
+<body class="home">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#17222e;color:#e6edf2">Design concept for Penny Press Machines. This is not their official website, which is <a style="color:inherit" href="https://pennypressmachines.com">pennypressmachines.com</a>.</div>
+<header>
+<a class="name" href="index.html" aria-current="page">Penny Press Machines</a>
+<button class="menub" aria-expanded="false">Menu</button>
+<nav aria-label="Pages"><a href="machines.html">Machines</a><a href="your-penny.html">Your pictures</a><a href="earnings.html">What it earns</a><a href="about.html">About us</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+
+<section class="hero">
+<div class="say"><h1>Turn their penny into your souvenir</h1>
+<p>We build hand crank penny presses for places people visit. Try one: put your name on it and turn the handle.</p>
+<form class="mint"><label>Your place<input id="place" maxlength="22" value="Your place here" autocomplete="off"></label>
+<fieldset><legend>Picture</legend><div class="pics"></div></fieldset>
+<div class="act"><button type="submit" id="go">Drop in a penny</button><span id="tell" role="status">It takes five turns.</span></div></form></div>
+<div class="stage"><canvas id="press" aria-label="A penny press seen through its window. Drag the red handle round to turn it." role="img"></canvas><div class="flat"><img src="img/still.webp" width="1243" height="1245" alt="A penny press in an oak cabinet with a red handle"><canvas id="flatcoin" width="960" height="600"></canvas></div></div>
+</section>
+
+<section class="own"><h2>You own it, so you keep what it makes</h2><div><p>Some companies place a penny machine at your counter and split the money with you. We sell you the press. After that, every quarter is yours.</p><p>You set the price, from 25¢ to $1.00 a penny.</p><p><a class="btn" href="earnings.html">Work out what it earns</a></p></div></section>
+
+<section class="roll"><div class="rolltxt"><h2>What happens to the penny</h2><p>Two steel rollers squeeze it as the handle turns. It gets thinner and longer, and the picture on the roller is pressed into the copper.</p><label>Turn the rollers<input id="nip" type="range" min="0" max="1000" value="0"></label><p id="nipsay" role="status">Before: a plain round penny.</p></div><canvas id="rollers" width="1500" height="1000" role="img" aria-label="Side view of a penny passing between two steel rollers"></canvas></section>
+
+<section class="four"><h2>Four pictures, drawn for you</h2><p>Every press comes with four designs. Pick from the ones we have or let our artists draw yours. The artwork and the engraving are in the price.</p><div class="row"></div><p><a class="btn dark" href="your-penny.html">Design a set of four</a></p></section>
+
+<section class="cab"><div class="cabtxt"><h2>It fits in 14 inches</h2><p>Our most popular press stands on a square of floor just 14 inches across. Choose dark oak, honey oak or black with chrome trim.</p><p><a class="btn" href="machines.html">See the six cabinets</a></p></div><div class="trio"><img src="img/c-compact.webp" width="314" height="1218" loading="lazy" alt="Compact press in honey oak with a clear top"><img src="img/c-dark.webp" width="388" height="1236" loading="lazy" alt="Classic press in dark oak with a lit sign"><img src="img/c-black.webp" width="365" height="1229" loading="lazy" alt="Black press with chrome trim"></div></section>
+
+<section class="where"><h2>You’ve probably pressed one of ours</h2><p>Our machines stand in all 50 states, on cruise ships and in theme parks, and in countries from Peru to New Zealand.</p><p><a href="about.html">34 years of pennies</a></p></section>
+
+</main>
+<footer>
+<p class="big">Let’s put your place on a penny</p>
+<div><p>Penny Press Machines<br>A member of The Bell Group, Inc.</p><p><a href="tel:+19707313800">(970) 731-3800</a><br><a href="mailto:info@pennypressmachines.com">info@pennypressmachines.com</a></p><p>Hand crank penny presses,<br>made in the USA</p></div>
+</footer>
+</body>
+</html>
