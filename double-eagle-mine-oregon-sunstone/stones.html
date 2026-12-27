@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stones, rough and cut, from Double Eagle Mine</title><meta name="description" content="Look through three trays of our cut Oregon sunstones, turn one in the light and ask us for it. Rough by the crystal or the parcel, custom cutting, trade quantities."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/geo.woff2" as="font" type="font/woff2" crossorigin><script src="site.js" defer></script></head>
+<body class="stones">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#2b2024;color:#e9e7e6">Design concept for Double Eagle Mine. This is not their official website, which is <a style="color:inherit" href="https://doubleeaglemine.com">doubleeaglemine.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html">Double Eagle Mine</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="stones.html" aria-current="page">Stones</a><a href="dig.html">Dig your own</a><a href="cutting.html">Cutting</a><a href="mine.html">The mine</a><a class="tel" href="tel:+15414170158">(541) 417-0158</a></nav>
+</header>
+<main>
+
+<section class="shop">
+<div class="sh"><h1>Pick one out of the tray</h1><p>120 of our cut stones in three trays. Tap one and it turns up next to it in the sun, drawn in 3D with the same cut and color.</p></div>
+<div class="bar"><div id="trays" role="group" aria-label="Which tray"><button data-t="0" aria-pressed="true">Tray 1</button><button data-t="1" aria-pressed="false">Tray 2</button><button data-t="2" aria-pressed="false">Tray 3</button></div><div id="cols" role="group" aria-label="Color"><button data-c="" aria-pressed="true">All colors</button><button data-c="R" aria-pressed="false" class=kR>Red</button><button data-c="O" aria-pressed="false" class=kO>Orange</button><button data-c="P" aria-pressed="false" class=kP>Peach</button><button data-c="C" aria-pressed="false" class=kC>Copper</button><button data-c="G" aria-pressed="false" class=kG>Green</button><button data-c="T" aria-pressed="false" class=kT>Teal</button><button data-c="S" aria-pressed="false" class=kS>Straw</button><button data-c="B" aria-pressed="false" class=kB>Brown</button></div><p id="n" aria-live="polite"></p></div>
+<div class="pair"><div class="tray"><img id="tray" src="img/tray1.webp" alt="" width="962" height="682"><div id="pads"></div></div>
+<div class="twin"><div class="cv"><canvas id="gem" aria-hidden="true"></canvas></div><div class="tw"><p id="name" aria-live="polite"></p><p id="where"></p><button id="add" class="b"></button></div></div></div>
+</section>
+<section class="askb">
+<div><h2>Ask us for it</h2><p id="none">Nothing on your list yet. You can also just write what you are after.</p><ul id="asked"></ul><p class="sm">These are photos, so a stone may be gone by the time you write. Ask us what we have now that is close, and what it costs.</p></div>
+<form id="ask" novalidate><label>Your name<input name="name" autocomplete="name"></label><label>Phone, if you like a call<input name="phone" autocomplete="tel" inputmode="tel"></label><label>Size, setting, budget, anything else<textarea name="note" rows="4"></textarea></label><p id="err" role="alert"></p><button class="b" id="send">Email us what you are after</button></form>
+</section>
+<section class="rough" id="rough">
+<h2>Rough, straight from the pit</h2>
+<div class="rr"><figure class="g1"><img src="img/top.webp" alt="Five large crystals with copper colored and red centers" loading="lazy" width="1500" height="1201"><figcaption><b>Big rough, 78 to 116 carats.</b> No fractures or inclusions inside. This size sells for $10 to $100 a carat.</figcaption></figure>
+<figure class="g2"><img src="img/schil2.webp" alt="Rough with red color and copper flash" loading="lazy" width="952" height="688"><figcaption><b>Color with schiller.</b> Red centers and a copper flash.</figcaption></figure>
+<figure class="g3"><img src="img/mixcolor.webp" alt="Mixed rough with red, green and straw stones" loading="lazy" width="952" height="664"><figcaption><b>Top color mix.</b> Red, green and straw in one parcel.</figcaption></figure></div>
+</section>
+<section class="cust" id="custom"><img src="img/red.webp" alt="Our red rectangular cut sunstone, close up" loading="lazy" width="980" height="660"><div><h2>We cut to your setting</h2><p>Send us the size and the shape and we cut the stone to fit. Everything we cut is calibrated and polished to a very high standard.</p><p id="trade"><b>Making jewelry in numbers?</b> We have volume discounts and production contracts for manufacturers, designers, dealers and cutting houses.</p><p class="go"><a class="b" href="mailto:info@doubleeaglemine.com?subject=Custom%20cutting">Write to our cutting house</a></p></div></section>
+<script src="stones.js" defer></script>
+
+</main>
+<footer>
+<p class="fm"><a href="mailto:info@doubleeaglemine.com">info@doubleeaglemine.com</a></p>
+<div><p>Double Eagle Mining Company<br>P.O. Box 1337<br>Lakeview, OR 97630</p><p><a href="tel:+15414170158">(541) 417-0158</a><br><a href="https://www.ebay.com/str/aldrichtreasures">Our eBay store</a></p><p>Members of the ISG Global Community<br>and the United States Faceters Guild</p></div>
+</footer>
+</body>
+</html>
