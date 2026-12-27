@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>High Desert Gems & Minerals, dig your own sunstones, trilobites and turquoise</title><meta name="description" content="Dig Oregon sunstone, Utah trilobites and Nevada turquoise at our mines and keep everything you find."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/flex.woff2" as="font" type="font/woff2" crossorigin><script src="site.js" defer></script></head>
+<body class="home">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#1f2a2e;color:#e7ecec">Design concept for High Desert Gems & Minerals. This is not their official website, which is <a style="color:inherit" href="https://highdesertgemsandminerals.com">highdesertgemsandminerals.com</a>.</div>
+<header>
+<a class="name" href="index.html" aria-current="page">High Desert Gems &amp; Minerals</a>
+<button class="menub" aria-expanded="false">Menu</button>
+<nav aria-label="Pages"><a href="sunstones.html">Sunstones</a><a href="fossils.html">Trilobites</a><a href="turquoise.html">Turquoise</a><a href="mail.html">By mail</a><a href="directions.html">Directions</a></nav>
+</header>
+<main>
+
+<section class="hero">
+<img class="back" src="img/back.webp" width="2162" height="1461" alt="">
+<img class="stillb" src="img/lucy.webp" width="1440" height="709" alt="" loading="lazy">
+<canvas id="belt" role="img" aria-label="Wet gravel with red and yellow sunstones rolling toward you on a white conveyor belt. Click a stone to take it."></canvas>
+<div class="say"><h1>Keep everything you find</h1><p>Dig sunstone in Oregon, trilobites in Utah and turquoise in Nevada.</p></div>
+<div class="keep"><p id="tell"><b>Sunstones coming</b> Grab the ones that glow</p><p class="acts"><button id="take">Take one</button><button id="speed" class="line" aria-pressed="false">Stop the belt</button><span id="count" role="status"></span></p></div>
+</section>
+<section class="when">
+<h2>Three places to dig. When are you free?</h2>
+<div class="cal"><label for="day">Slide to a date</label><output id="dayout" for="day">June 20</output><input type="range" id="day" min="1" max="365" value="171"></div>
+<div class="mines">
+<a class="mine" href="sunstones.html" data-a="135" data-b="288" data-t="walk"><h3>Sunstones</h3><p>Spectrum Mine, near Plush, Oregon</p><span class="track"><i></i></span><b class="st"></b></a>
+<a class="mine" href="fossils.html" data-a="91" data-b="283" data-t="book"><h3>Trilobites</h3><p>Trilobyte Me! Quarry, near Delta, Utah</p><span class="track"><i></i></span><b class="st"></b></a>
+<a class="mine" href="turquoise.html" data-a="1" data-b="365" data-t="wx"><h3>Turquoise</h3><p>Royal Blue Mine, near Tonopah, Nevada</p><span class="track"><i></i></span><b class="st"></b></a>
+</div>
+</section>
+<section class="lucy">
+<figure><img src="img/belt.webp" width="1444" height="972" alt="Five people picking stones off the long white belt at the Spectrum Mine" loading="lazy"></figure>
+<div><h2>Meet Lucy</h2><p>That’s our picking belt. We run about three yards of ore over her in an hour, with water to wash the dirt off, and our crew helps you spot the good ones.</p><p>An hour is $250. Everything that comes past is yours.</p><p><a class="btn" href="sunstones.html">All the ways to dig</a></p></div>
+</section>
+<section class="big31">
+<div class="t31"><h2>She found a 31 carat red</h2><p>The Travel Channel came out to film at our sunstone mine in April 2006, and the host picked up a 31 carat red. John Bailey cut a 10 carat stone from it. Bonhams &amp; Butterfields appraised that one at over $5,000.</p><label for="grind">Cut it yourself</label><input type="range" id="grind" min="0" max="100" value="0"><output id="carat" for="grind">31 carats, rough</output></div>
+<div class="s31"><canvas id="cut" role="img" aria-label="A red sunstone turning from rough into a cut gem"></canvas><img class="flat" src="img/cut-dark.webp" width="320" height="320" alt=""></div>
+</section>
+<section class="post">
+<div><h2>Can’t get out here?</h2><p>We’ll mail you the gravel. A bucket is three gallons, about 30 pounds, full of sunstone or turquoise ore. You wash it and pick it at home.</p><p><a class="btn dark" href="mail.html">Dig at your kitchen table</a></p></div>
+<img src="img/hand.webp" width="1060" height="708" alt="A hand full of wet red sunstones" loading="lazy">
+</section>
+<section class="tipi">
+<img src="img/tipi.webp" width="1520" height="1132" alt="The mine’s tipi at sunrise in the sagebrush" loading="lazy">
+<div><h2>Wake up out here</h2><p>Sleep in the 20 foot tipi for $40 a night or in a cabin for $45. If you’ve paid for a dig, you stay free. So does your tent.</p></div>
+</section>
+<script src="belt.js" defer></script><script src="cut.js" defer></script>
+
+</main>
+<footer>
+<p class="big">Questions? Call or text.</p>
+<div class="who"><p>Denise Olson<br><a href="tel:+17752254245">(775) 225-4245</a></p><p>Chris Rose<br><a href="tel:+17757727724">(775) 772-7724</a></p></div>
+<p><a href="mailto:info@highdesertgemsandminerals.com">info@highdesertgemsandminerals.com</a></p>
+<p class="small">High Desert Gems &amp; Minerals has been digging in Oregon, Nevada, Utah and California since 1995. Our Himalaya Tourmaline Mine in California is closed at the moment.</p>
+</footer>
+</body>
+</html>
