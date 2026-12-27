@@ -1,0 +1,22 @@
+(function(){var w=document.getElementById('w'),card=document.getElementById('card'),I=[],PR={c:['Car Charm','$14.99'],p:['Little Piper','$22.99'],g:['Plant Adorn-a-ment','$19.99']};
+var red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* where the cord meets each shape, across and down, as part of the picture */
+var AT=window.ATT||{};
+SHAPES.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='hg';b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',s[1]);
+ b.innerHTML='<span class="sw"><span class="co"></span><img alt="" src="img/s-'+s[0]+'.webp"><span class="pi"></span><span class="pi"></span><span class="pi"></span></span><span class="nm">'+s[1]+'</span>';w.appendChild(b);
+ var o={b:b,s:s,sw:b.querySelector('.sw'),im:b.querySelector('img'),p:[].slice.call(b.querySelectorAll('.pi')),a:0,v:0,q:[0,0,0],u:[0,0,0],cool:0,x:0,i:i};I.push(o);
+ function size(){var W=b.clientWidth,H=b.clientHeight,iw=o.im.naturalWidth,ih=o.im.naturalHeight;if(!iw)return;var sc=Math.min(W*.66/iw,H*.35/ih),A=AT[s[0]]||[.5,0,.5,1],c=(i%3)*H*.028+H*.07;o.sw.style.setProperty('--c',c+'px');o.im.style.width=iw*sc+'px';o.im.style.left=-A[0]*iw*sc+'px';o.im.style.marginTop=-A[1]*ih*sc+'px';var bx=(A[2]-A[0])*iw*sc,by=c+(A[3]-A[1])*ih*sc,L=H*.295;o.p.forEach(function(p,k){p.style.left=bx+(k-1)*15-4.5+'px';p.style.top=by+9+'px';p.style.height=L*[1,.93,.86][k]+'px'})}
+ o.size=size;if(o.im.complete)size();o.im.addEventListener('load',size);
+ b.addEventListener('click',function(){pick(o);Chime.set(true);o.v+=o.a>0?-1.6:1.6;o.u=[2,3,4.4].map(function(z){return z*(o.a>0?-1:1)});Chime.run(o.s[2].indexOf('p')>-1?Chime.LP:Chime.CC,90,.6,2);wake()})});
+function pick(o){I.forEach(function(q){q.b.setAttribute('aria-pressed',q==o)});card.querySelector('img').src='img/s-'+o.s[0]+'.webp';card.querySelector('h2').textContent=o.s[1];card.querySelector('p').innerHTML=o.s[2].split('').map(function(k){return'<span>'+PR[k][0]+' <b>'+PR[k][1]+'</b></span>'}).join(' or ')}
+var go=false,lt=0,T=0;
+function tick(t){if(!go)return;var dt=Math.min(.032,(t-lt)/1000||.016),e=0;lt=t;T+=dt;I.forEach(function(o){if(o.b.hidden)return;var w=red?0:.5*Math.sin(T*.9-o.i*.6)+.35*Math.sin(T*2.1-o.i*1.1);for(var k=0;k<2;k++){var h=dt/2;o.v+=(-21*o.a-1.1*o.v+w*.32)*h;o.a+=o.v*h;for(var j=0;j<3;j++){o.u[j]+=(-48*(o.q[j]+o.a*.7)-1.6*o.u[j]+w*.4)*h;o.q[j]+=o.u[j]*h}o.cool-=h;
+  for(j=0;j<2;j++){var g=o.q[j]-o.q[j+1];if(g<-.05){var r=o.u[j+1]-o.u[j];if(r>0){o.u[j]+=r*.8;o.u[j+1]-=r*.8;if(r>.45&&o.cool<=0){o.cool=.06;Chime.strike((o.s[2].indexOf('p')>-1?Chime.LP:Chime.CC)[j+(r>1.4?1:0)],Math.min(1,r/6),o.x,2)}}o.q[j]+=(-.05-g)/2;o.q[j+1]-=(-.05-g)/2}}}
+  o.sw.style.transform='rotate('+o.a*57.3+'deg)';for(j=0;j<3;j++)o.p[j].style.transform='rotate('+o.q[j]*57.3+'deg)';e+=Math.abs(o.v)+Math.abs(o.u[1])});if(red&&e<.02){go=false;return}requestAnimationFrame(tick)}
+var vis=true;function wake(){if(vis&&!go){go=true;lt=performance.now();requestAnimationFrame(tick)}}new IntersectionObserver(function(e){vis=e[0].isIntersecting;vis?wake():go=false}).observe(w);
+var lx=null,lh=0;function brush(x,y){var n=performance.now();if(lx!==null&&n-lh<200){var d=x-lx;if(Math.abs(d)>1.5){var el=document.elementFromPoint(x,y),b=el&&el.closest('.hg');if(b){var o=I[[].indexOf.call(w.children,b)],r=b.getBoundingClientRect(),k=(y-r.top)/r.height,f=-Math.max(-42,Math.min(42,d))*.05;o.x=(x/innerWidth-.5)*1.4;if(k<.52)o.v+=f*.5;else for(var j=0;j<3;j++)o.u[j]+=f*(1.5+j*.5);wake()}}}lx=x;lh=n}
+w.addEventListener('pointermove',function(e){if(e.pointerType=='mouse')brush(e.clientX,e.clientY)});w.addEventListener('touchmove',function(e){brush(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+var F=[].slice.call(document.querySelectorAll('.fil button'));function filt(t){F.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.t==t)});I.forEach(function(o){o.b.hidden=!!t&&o.s[2].indexOf(t)<0});var f=I.filter(function(o){return!o.b.hidden})[0];pick(f);I.forEach(function(o){o.size();if(!red)o.v+=.5});wake()}
+F.forEach(function(b){b.addEventListener('click',function(){filt(b.dataset.t);var y=document.querySelector('.fil').getBoundingClientRect();if(y.top<=0){w.scrollIntoView({block:'start'})}})});
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(function(){I.forEach(function(o){o.size()})},120)});
+filt((/[?&]type=([cpg])/.exec(location.search)||[0,''])[1]);window.LINE=I})();

@@ -1,0 +1,13 @@
+(function(){var row=document.getElementById('row'),turn=0;
+SHAPES.filter(function(s){return s[2].indexOf('p')>-1}).forEach(function(s){var b=document.createElement('button');b.type='button';b.title=s[1];b.setAttribute('aria-label','Hang up the '+s[1]);b.innerHTML='<img src="img/s-'+s[0]+'.webp" alt="" loading="lazy">';b.addEventListener('click',function(){Chime.play(Chime.LP[turn%3],.55,0,2.2);if(window.Hang){var n=Hang.shapes().length,i=n==3?1:[1,3,2,4,0][turn%5];turn++;Hang.swap(s[0],i)}row.querySelectorAll('[aria-pressed]').forEach(function(x){x.removeAttribute('aria-pressed')});b.setAttribute('aria-pressed','true')});row.appendChild(b)});
+document.getElementById('gust').addEventListener('click',function(){Chime.set(true);if(window.Hang)Hang.breeze();else Chime.run([1760,2349.3,1980,1760,2349.3],140,.5)});
+/* the car charm: one swing for the whole charm, one for each pipe */
+var cc=document.getElementById('cc'),sp=cc.querySelector('span'),ps=[].slice.call(cc.querySelectorAll('i')),A={a:.02,v:0},P=ps.map(function(){return{a:0,v:0,c:0}}),on=false,go=false,lt=0,T=0,red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function st(t){if(!go)return;var dt=Math.min(.03,(t-lt)/1000||.016);lt=t;T+=dt;for(var k=0;k<3;k++){var h=dt/3,w=red?0:.55*Math.sin(T*1.1)+.4*Math.sin(T*2.7);A.v+=(-19*A.a-.9*A.v+w*.35)*h;A.a+=A.v*h;P.forEach(function(p,i){p.c-=h;p.v+=(-60*(p.a+A.a*.75)-1.5*p.v+w*.5*(i-1.6))*h;p.a+=p.v*h});
+ for(var i=0;i<2;i++){var p=P[i],q=P[i+1],gap=p.a-q.a;/* clockwise is to the left, so touching pipes have p.a < q.a */if(gap<-.045){var rv=q.v-p.v;if(rv>0){var j=rv*.85;p.v+=j;q.v-=j;if(rv>.5&&p.c<=0){p.c=.07;var v=Math.min(1,rv/7);Chime.strike(Chime.CC[2-i],v,.2,1.7);Chime.strike(Chime.CC[1-i>-1?1-i:0],v*.7,.2,1.7)}}var e=(-.045-gap)/2;p.a+=e;q.a-=e}}}
+ sp.style.transform='rotate('+A.a*57.3+'deg)';ps.forEach(function(e,i){e.style.transform='rotate('+P[i].a*57.3+'deg)'});requestAnimationFrame(st)}
+new IntersectionObserver(function(e){on=e[0].isIntersecting;if(on&&!go){go=true;lt=performance.now();requestAnimationFrame(st)}if(!on)go=false}).observe(cc);
+function hit(v){A.v+=v*.5;P.forEach(function(p,i){p.v+=v*(1.5+i*.9)*(Math.random()*.5+.75)})}
+cc.addEventListener('click',function(){Chime.set(true);hit(A.v>0?-3.2:3.2);Chime.run(Chime.CC,60,.6,1.8)});var lx=null;cc.addEventListener('pointermove',function(e){if(e.pointerType!='mouse')return;if(lx!==null){var d=e.clientX-lx;if(Math.abs(d)>1)hit(-Math.max(-1.6,Math.min(1.6,d*.09)))}lx=e.clientX});cc.addEventListener('pointerleave',function(){lx=null});
+window.CC={P:P,A:A,hit:hit};
+Models.draw(document.getElementById('big6'))})();

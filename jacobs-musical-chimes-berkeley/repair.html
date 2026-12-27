@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Free repair kit for an old Jacob's chime, Jacob's Musical Chimes</title><meta name="description" content="Count the pipes, measure the longest one, and find which Jacob's chime you have. The center cable repair kit is free if all the pipes still hang."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/urb.woff2" as="font" type="font/woff2" crossorigin><script src="sound.js" defer></script><script src="site.js" defer></script></head>
+<body class="rep">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0b3a40;color:#e9f7f6">Design concept for Jacob's Musical Chimes. This is not their official website, which is <a style="color:inherit" href="https://jacobschimes.com">jacobschimes.com</a>.</div>
+<div class="wrap">
+<header>
+<a class="name" href="index.html">Jacob's Musical Chimes</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="chimes.html">All the shapes</a><a href="tuning.html">Cut a chime</a><a href="jacob.html">Jacob</a><a href="repair.html" aria-current="page">Fix an old one</a><a href="shops.html">Shops and contact</a></nav>
+<button class="snd" aria-pressed="false">Sound is off</button>
+</header>
+<main>
+
+<section class="fix">
+<div class="fx"><h1>Which one is yours?</h1>
+<fieldset><legend>How many pipes does it have?</legend><div class="op" id="np"><label><input type="radio" name="n" value="3">3</label><label><input type="radio" name="n" value="7" checked>7</label><label><input type="radio" name="n" value="9">9</label><label><input type="radio" name="n" value="0">Another number</label></div></fieldset>
+<fieldset><label class="lg" for="len">How long is the longest pipe?</label><p class="lenv" id="lv">11 1/2 inches</p><input type="range" id="len" min="4" max="28" step="0.5" value="11.5"></fieldset>
+<fieldset><legend>Do all the pipes still hang?</legend><div class="op" id="hp"><label><input type="radio" name="h" value="y" checked>Yes, all of them</label><label><input type="radio" name="h" value="n">No, some came off</label></div></fieldset>
+</div>
+<div class="sees" aria-live="polite"><h2 id="mn">Cascade</h2><p id="mt"></p><div class="pic" id="pic"></div><div><button id="hear">Hear roughly how it rings</button></div></div>
+</section>
+<section class="ask">
+<form id="f" novalidate><h2 id="ft">Get the free kit</h2><p id="fp">It replaces the center cable, and all you need is a pair of pliers.</p>
+<fieldset id="need" style="border:0;padding:0;margin:24px 0 0"><legend class="lg" style="font-weight:750;font-size:22px;margin-bottom:10px">Is anything else missing? It's free too.</legend><div class="op"><label><input type="checkbox" value="clapper">The clapper</label><label><input type="checkbox" value="windcatcher">The windcatcher</label></div></fieldset>
+<label class="fld">Your name<input id="nm" autocomplete="name"></label>
+<label class="fld" id="adl">Where should it go?<textarea id="ad" rows="3" autocomplete="street-address"></textarea></label>
+<div class="sb"><button type="submit" class="alt">Open it in my email</button><button type="button" id="cp">Copy the message</button></div><p class="fs" id="fs" role="status"></p></form>
+<div class="msgb"><h3>To info@jacobschimes.com</h3><p id="msg"></p></div>
+</section>
+<section class="bill"><h2>Jacob hung up his repair tools</h2><div><p>After 40 years he no longer does the repairs himself. The center cable kit is one you can fit at home.</p><p>If pipes have come off, or something else broke, email a picture to <a href="mailto:info@jacobschimes.com">info@jacobschimes.com</a> and ask about parts.</p></div></section>
+<script src="models.js" defer></script><script src="fix.js" defer></script>
+
+</main>
+</div>
+<footer>
+<div class="f1"><p class="big">Something to ask?</p><p class="mail"><a href="mailto:info@jacobschimes.com">info@jacobschimes.com</a></p></div>
+<div class="fr"><p><a href="tel:+18006275840">(800) 627-5840</a></p><p>1831 Solano Ave, Ste A<br>Berkeley, CA 94707</p><p><a href="https://fernsgarden.com/jacobs-chimes?c=1">Buy at fernsgarden.com</a></p><p><a href="https://www.facebook.com/Chimeland/">Facebook</a></p></div>
+</footer>
+</body>
+</html>

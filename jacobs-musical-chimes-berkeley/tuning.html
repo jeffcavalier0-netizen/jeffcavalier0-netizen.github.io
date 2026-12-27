@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cut a chime and tune it by ear, Jacob's Musical Chimes</title><meta name="description" content="Take a raw aluminum pipe, cut it bit by bit and match the note. How Jacob Sokoloff tunes every batch of pipe."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/urb.woff2" as="font" type="font/woff2" crossorigin><script src="sound.js" defer></script><script src="site.js" defer></script></head>
+<body class="tun">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0b3a40;color:#e9f7f6">Design concept for Jacob's Musical Chimes. This is not their official website, which is <a style="color:inherit" href="https://jacobschimes.com">jacobschimes.com</a>.</div>
+<div class="wrap">
+<header>
+<a class="name" href="index.html">Jacob's Musical Chimes</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="chimes.html">All the shapes</a><a href="tuning.html" aria-current="page">Cut a chime</a><a href="jacob.html">Jacob</a><a href="repair.html">Fix an old one</a><a href="shops.html">Shops and contact</a></nav>
+<button class="snd" aria-pressed="false">Sound is off</button>
+</header>
+<main>
+
+<section class="bench">
+<div class="bi"><h1>Cut your own three notes</h1><p>Listen to the note you need, then to your pipe. It starts too long, so it rings too low. Drag the saw, cut a little, listen again. You can't glue it back on.</p></div>
+<div class="saw" id="saw"><div class="tube" id="tube"></div><div class="blade" id="blade"></div></div>
+<label class="vh" for="sl">Where to cut</label><input class="vh" id="sl" type="range" min="0" max="1000" value="900">
+<div class="ctl"><button id="want">Hear the note you need</button><button id="mine" class="alt">Hear your pipe</button><button id="cut" class="cutb">Cut here</button><p id="say" aria-live="polite">Your pipe is too long, so it rings too low.</p></div>
+<div class="tn" aria-hidden="true">Too low<div class="tune"><i id="nd"></i></div>Too high</div>
+<div class="rack" id="rack"><b class="now">First pipe</b><b>Second pipe</b><b>Third pipe</b></div>
+<div class="done" id="done" hidden><h2>That's a chime.</h2><div><button class="alt" id="playit">Play all three</button><button class="alt" id="again">Cut another</button><a class="btn" href="chimes.html" style="background:#fff">Pick a shape for it</a></div></div>
+</section>
+<section class="mast"><h2>A new master for every load of pipe</h2><div><p>Raw pipe is never quite the same twice. The seam and the mix of metals change from load to load, and both change the pitch.</p><p>So Jacob checks every new load and works out the right lengths again. That gives him a set of “masters”, and the whole batch of pipe is cut from those.</p><p>The three notes on each small chime come from the pentatonic scale, so they sound good in any order the wind picks.</p></div></section>
+<section class="half"><h2>Half the pipe, two octaves up</h2>
+<button class="hb" data-play="880" data-len="3.6" aria-label="Hear the long pipe"><i></i><span>Tap the long one.</span></button>
+<button class="hb" data-play="3520" data-len="1.8" aria-label="Hear the half pipe"><i></i><span>Now the one half as long.</span></button></section>
+<section class="mast"><h2>What you hear on this site</h2><div><p>These notes are worked out from the length of each pipe, to give you the idea. They aren't recordings. A real Car Charm is $14.99.</p><a class="btn" href="chimes.html" style="margin-top:26px">See all the shapes</a></div></section>
+<script src="cut.js" defer></script>
+
+</main>
+</div>
+<footer>
+<div class="f1"><p class="big">Something to ask?</p><p class="mail"><a href="mailto:info@jacobschimes.com">info@jacobschimes.com</a></p></div>
+<div class="fr"><p><a href="tel:+18006275840">(800) 627-5840</a></p><p>1831 Solano Ave, Ste A<br>Berkeley, CA 94707</p><p><a href="https://fernsgarden.com/jacobs-chimes?c=1">Buy at fernsgarden.com</a></p><p><a href="https://www.facebook.com/Chimeland/">Facebook</a></p></div>
+</footer>
+</body>
+</html>

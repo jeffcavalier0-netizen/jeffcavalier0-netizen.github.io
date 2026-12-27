@@ -1,0 +1,7 @@
+(function(){var $=function(i){return document.getElementById(i)};function to(){return $('tp').selectedIndex==1?'orders@jacobschimes.com':'info@jacobschimes.com'}
+function text(){var s=$('sn').value.trim();return'Hello,\n\n'+($('tx').value.trim()||'(your message)')+'\n\nThank you,\n'+($('nm').value.trim()||'(your name)')+(s?'\n'+s:'')}
+function show(){$('to').textContent='To '+to();$('msg').textContent=text()}
+function ok(){if(!$('nm').value.trim()){$('fs').textContent='Add your name first.';$('nm').focus();return false}if(!$('tx').value.trim()){$('fs').textContent='Write your message first.';$('tx').focus();return false}return true}
+$('c').addEventListener('input',function(){$('fs').textContent='';show()});$('tp').addEventListener('change',show);
+$('c').addEventListener('submit',function(e){e.preventDefault();if(!ok())return;var u='mailto:'+to()+'?subject='+encodeURIComponent($('tp').value)+'&body='+encodeURIComponent(text());window.lastMail=u;$('fs').textContent='Your email should open with this in it. Press send there.';location.href=u});
+$('cp').addEventListener('click',function(){if(!ok())return;var d=function(){$('fs').textContent='Copied. Paste it in an email to '+to()+'.'};if(navigator.clipboard)navigator.clipboard.writeText(text()).then(d,function(){$('fs').textContent='Select the message and copy it.'});else $('fs').textContent='Select the message and copy it.'});show()})();
