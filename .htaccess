@@ -1,3 +1,9 @@
+# Send snowgloberepairman.com to www.snowgloberepairman.com
+RewriteEngine On
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTP_HOST} ^snowgloberepairman\.com$ [NC]
+RewriteRule ^(.*)$ https://www.snowgloberepairman.com/$1 [R=301,L]
+
 # Keep private files private
 RedirectMatch 404 /\.git
 <Files "HOW-TO-EDIT.txt">
