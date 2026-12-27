@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Arizona Soaring, glider rides and flight school near Phoenix</title><meta name="description" content="Glider rides, lessons and aerobatics at Estrella Sailport in Maricopa, Arizona. Flying gliders since 1969, open every day from 9 to 5."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/exo.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="home">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0c1436;color:#fff">Design concept for Arizona Soaring. This is not their official website, which is <a style="color:inherit" href="https://azsoaring.com">azsoaring.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html" aria-current="page"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M9 30 19 0h8L17 30z" fill="#e3231b"/><path d="M4 30 14 0h2.6L6.600 30z" fill="#0c1436"/></svg>Arizona Soaring</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="rides.html">Rides</a><a href="learn.html">Learn to fly</a><a href="aerobatics.html">Aerobatics</a><a href="fleet.html">Fleet and rates</a><a href="visit.html" class="go">Visit and book</a></nav>
+</header>
+<main>
+
+<section class="hero" id="hero">
+<div class="sky" id="sky"><img class="skyp" src="img/sky.webp" alt="Blue sky and thin clouds over the Sierra Estrella, with two gliders parked on the field" fetchpriority="high"><canvas id="cv" aria-label="A glider that flies the line you draw in the sky"></canvas><img class="still" id="still" src="img/still.webp" alt="" hidden><p class="say" id="say" role="status"></p></div>
+<div class="ht"><h1>Draw a line in the sky. We’ll fly it.</h1>
+<p>Glider rides, lessons and aerobatics at the foot of the Sierra Estrella, 20 miles south of Phoenix. Here since 1969.</p>
+<div class="bt"><a class="b" href="rides.html">See the four rides</a><a class="b w" href="learn.html">Learn to fly</a></div></div>
+<div class="tools" id="tools"><button data-f="loop">Loop</button><button data-f="eight">Figure eight</button><button data-f="clear">Clear the sky</button></div>
+</section>
+<section class="list"><div class="in"><div class="lh"><h2>One passenger, one pilot, no engine</h2>
+<p class="lead">A plane tows you up and lets go. After that it is only you, your pilot and the air. The big canopy is all around you.</p></div>
+<ul class="rows"><li><a href="rides.html#hp"><b>High Performance</b><span>15 to 20 minutes</span><i>$200</i></a></li><li><a href="rides.html#hpd"><b>High Performance Deluxe</b><span>30 to 40 minutes over the Estrella Mountains</span><i>$250</i></a></li><li><a href="rides.html#ae"><b>Aerobatic</b><span>15 minutes of G-pulling fun</span><i>$250</i></a></li><li><a href="rides.html#aed"><b>Aerobatic Deluxe</b><span>20 to 25 minutes, soaring and aerobatics</span><i>$300</i></a></li></ul>
+<p class="sm">Anyone 18 or younger gets $20 off. You must be 12 for the first two rides and 17 for the aerobatic ones.</p></div></section>
+<section class="round" id="round"><div class="in"><div class="rt"><h2>Once around, seen from the wing</h2><p class="lead">These photos come from cameras on our own wings. Pull the little glider around the ring.</p><div class="rs" id="rs"><button data-a="0">Level</button><button data-a="90">Straight up</button><button data-a="180">Upside down</button><button data-a="270">Straight down</button></div><p class="rc" id="rc" aria-live="polite"></p><a class="b w" href="aerobatics.html">See the aerobatics</a></div>
+<div class="dial" id="dial"><div class="disc"><img src="img/l0.webp" alt="White glider with a red nose, level over the desert" loading="lazy"><img src="img/l1.webp" alt="The same view with the nose pointing at the sky" loading="lazy"><img src="img/l2.webp" alt="A glider flying upside down over fields near Maricopa" loading="lazy"><img src="img/l3.webp" alt="The nose pointing straight at the desert floor" loading="lazy"></div><svg viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="284"/><path id="arc" d=""/></svg><button class="hand" id="hand" role="slider" aria-label="Position in the loop" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0"><svg viewBox="-34 -20 68 40"><path d="M32 2C24-6 10-8 0-7L-24-4-31-17h-5l2 18 3 3C-20 6 10 8 26 6c4-1 6-2 6-4z" fill="#fff"/><path d="M6-7c6-3 14-2 19 4L8-2z" fill="#0b2740"/><path d="M-4 2-20 13h7L10 3z" fill="#0c1436"/></svg></button></div></div></section>
+<section class="hang"><img src="img/hangar.webp" alt="Glider with an orange nose in the hangar, more gliders behind it" loading="lazy"><div class="hx"><h2>Fifteen gliders live here</h2><p>From the friendly two-seat trainer to the MDM-1 Fox, built to fly upside down. Take a lesson in one, or rent one by the hour.</p><a class="b" href="fleet.html">Fleet and rates</a></div></section>
+<section class="cho"><div class="in two"><a class="ph" href="learn.html"><img src="img/yellow.webp" alt="White trainer with a yellow nose coming in to land" loading="lazy"><b>Never flown before?</b><span>You can be a glider pilot in as little as three weeks.</span></a><a class="ph dn" href="learn.html#air"><img src="img/ridge.webp" alt="White glider banking over the ridges of the Sierra Estrella" loading="lazy"><b>Already fly airplanes or helicopters?</b><span>Add the glider rating in about six days, with no written test.</span></a></div></section>
+<script src="hero.js" defer></script><script src="round.js" defer></script>
+
+</main>
+<footer>
+<div class="fg"><div><p class="fb">Come out and fly.</p><p>Open every day, 9 to 5.</p></div>
+<p>Estrella Sailport<br>22548 N Sailport Way<br>Maricopa, AZ 85139</p>
+<p><a href="tel:+15205682318">(520) 568-2318</a><br><a href="mailto:info@azsoaring.com">info@azsoaring.com</a><br><a href="visit.html">Directions from Phoenix</a></p></div>
+</footer>
+</body>
+</html>

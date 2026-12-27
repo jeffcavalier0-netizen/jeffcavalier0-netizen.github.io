@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glider fleet, rental and tow rates, Arizona Soaring</title><meta name="description" content="Rent a glider at Estrella Sailport near Phoenix. Hourly rates for the fleet, tow prices by height and a quick way to add up your day."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/exo.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="fleet">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0c1436;color:#fff">Design concept for Arizona Soaring. This is not their official website, which is <a style="color:inherit" href="https://azsoaring.com">azsoaring.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M9 30 19 0h8L17 30z" fill="#e3231b"/><path d="M4 30 14 0h2.6L6.600 30z" fill="#0c1436"/></svg>Arizona Soaring</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="rides.html">Rides</a><a href="learn.html">Learn to fly</a><a href="aerobatics.html">Aerobatics</a><a href="fleet.html" aria-current="page">Fleet and rates</a><a href="visit.html" class="go">Visit and book</a></nav>
+</header>
+<main>
+
+<section class="ph1"><div class="in"><h1>Add up your day</h1><p class="lead">Pick a glider, a tow height and how long you want to stay up. The total comes from the rates we publish.</p></div></section>
+<section class="calc"><div class="in cq"><div class="gl" id="gl" role="radiogroup" aria-label="Glider"></div>
+<div class="tw"><div class="mt" id="mt"><img src="img/ridge.webp" alt="" loading="lazy"><div class="rope" id="rope"><b id="ft">3,000 ft</b></div><input type="range" id="tow" min="1000" max="5000" step="100" value="3000" aria-label="Tow height in feet"></div><p class="hint">Pull the line up or down to set the tow height.</p></div>
+<div class="bill"><label>Time in the air<output id="to">1 hour</output><input type="range" id="tm" min="20" max="240" step="10" value="60"></label><label class="ck"><input type="checkbox" id="ins"> With an instructor, $90 an hour</label><table id="tb"></table><p class="tt">Your flight<b id="tt"></b></p><a class="b" id="ask" href="visit.html">Ask for a day</a></div></div></section>
+<section class="also"><div class="in"><h2>Other rates</h2><dl class="ot"><div><dt>Tow, first 1,000 feet</dt><dd>$60</dd></div><div><dt>Each 100 feet more</dt><dd>$1.75</dd></div><div><dt>Self launch</dt><dd>$25</dd></div><div><dt>MDM S-1 Swift, per flight with a 5,000 foot tow</dt><dd>$160</dd></div><div><dt>Grob G103A for aerobatics, with parachutes</dt><dd>$95 an hour</dd></div><div><dt>Fetching you from a landing far away</dt><dd>$200 an hour, $100 minimum</dd></div></dl></div></section>
+<section class="strip"><img src="img/blue.webp" alt="Trainer with a blue nose just above the desert runway" loading="lazy"><img src="img/white.webp" alt="White glider banking in front of the mountains" loading="lazy"><img src="img/nose.webp" alt="Glider on the ground at sunrise" loading="lazy"></section>
+<script src="fleet.js" defer></script>
+
+</main>
+<footer>
+<div class="fg"><div><p class="fb">Come out and fly.</p><p>Open every day, 9 to 5.</p></div>
+<p>Estrella Sailport<br>22548 N Sailport Way<br>Maricopa, AZ 85139</p>
+<p><a href="tel:+15205682318">(520) 568-2318</a><br><a href="mailto:info@azsoaring.com">info@azsoaring.com</a><br><a href="visit.html">Directions from Phoenix</a></p></div>
+</footer>
+</body>
+</html>
