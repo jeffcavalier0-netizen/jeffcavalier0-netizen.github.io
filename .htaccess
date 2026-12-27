@@ -1,0 +1,6 @@
+# Keep private files private
+RedirectMatch 404 /\.git
+<Files "HOW-TO-EDIT.txt">
+  Require all denied
+</Files>
+Options -Indexes

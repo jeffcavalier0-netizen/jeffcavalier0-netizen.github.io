@@ -1,0 +1,20 @@
+HOW TO CHANGE THIS WEBSITE
+It is plain HTML. Every page is one file. Open it in any editor (Notepad works, or the file manager in Hostinger).
+
+TEXT          Open the page, change the words, save, upload.
+GOOGLE TITLE  Near the top of every page:  <title>...</title>  and  <meta name="description" content="...">
+HEADINGS      <h1> is the main heading of a page (one per page), <h2> and <h3> come below it.
+PHOTO TEXT    Every photo has  alt="..."  That is what Google reads.
+
+A NEW REVIEW  Open reviews.html. Copy one whole block from <figure> to </figure>, paste it at the top of the list
+              and change the words. data-kind="g" is a snow globe, "m" is a music box. Add " o" for overseas.
+A NEW PHOTO   Put the photo in images/repairs. In a photo page, copy one <figure> ... </figure>, then change the
+              file name (it is there twice), the alt text and the words under it.
+A NEW VIDEO   In music-box-repair-gallery.html, copy one <figure class="vd"> ... </figure> and change the YouTube code
+              (it is there twice: the 11 letters that come after watch?v= in the video's YouTube address).
+PHONE MESSAGE Annie's message is on the home page, in the block marked id="annie". To change it, change the
+              address after src= in the <audio> tag.
+A NEW PAGE    Copy a page, give it a new file name, and add it to the menu and to sitemap.xml.
+
+THE MENU and THE FOOTER are the same on every page and marked with a comment, so you can find them quickly.
+COLORS AND FONTS are in css/site.css. The first lines after ":root" are the colors.
