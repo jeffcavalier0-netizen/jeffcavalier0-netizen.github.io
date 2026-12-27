@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design your own Ferris wheel, Eli Bridge Company</title><meta name="description" content="Pick the size, the seat colors, the lights and the name on the sign, watch the wheel change, and send it to Eli Bridge Company."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/bo.woff2" as="font" type="font/woff2" crossorigin><script src="site.js" defer></script></head>
+<body class="design">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#1b1a3d;color:#fff">Design concept for Eli Bridge Company. This is not their official website, which is <a style="color:inherit" href="https://elibridge.com">elibridge.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html">Eli Bridge Company</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="wheels.html">Wheels</a><a href="scramblers.html">Scramblers</a><a href="design.html" aria-current="page">Design yours</a><a href="service.html">Parts and service</a><a href="story.html">Our story</a></nav>
+</header>
+<main>
+
+<section class="des">
+<div class="bench"><canvas id="wheel" role="img" aria-label="Your wheel, turning. Drag to look at it from another side."></canvas></div>
+<div class="ctl"><h1>Design yours</h1>
+<fieldset><legend>Wheel</legend><div class="opt" data-g="model"><button class="t" data-v="eagle" aria-pressed="true">Eagle 16, trailer</button><button class="t" data-v="fixed16" aria-pressed="false">#16, fixed</button><button class="t" data-v="hy5" aria-pressed="false">HY-5 II, trailer</button><button class="t" data-v="five" aria-pressed="false">#5, fixed</button><button class="t" data-v="little" aria-pressed="false">Little Eli</button></div></fieldset>
+<label for="name" style="margin-top:22px">Name on the sign</label><input type="text" id="name" maxlength="22" placeholder="Your show" autocomplete="off">
+<fieldset><legend>Seats, up to four colors</legend><div class="opt" data-g="seats">
+<button class="c" style="--k:#d5242c" data-v="#d5242c" aria-pressed="true" aria-label="Red"></button><button class="c" style="--k:#f2a516" data-v="#f2a516" aria-pressed="true" aria-label="Yellow"></button><button class="c" style="--k:#148a55" data-v="#148a55" aria-pressed="true" aria-label="Green"></button><button class="c" style="--k:#6a3fa8" data-v="#6a3fa8" aria-pressed="true" aria-label="Purple"></button><button class="c" style="--k:#2747a3" data-v="#2747a3" aria-pressed="false" aria-label="Blue"></button><button class="c" style="--k:#12a5b8" data-v="#12a5b8" aria-pressed="false" aria-label="Turquoise"></button><button class="c" style="--k:#e8588f" data-v="#e8588f" aria-pressed="false" aria-label="Pink"></button><button class="c" style="--k:#f1f2f4" data-v="#f1f2f4" aria-pressed="false" aria-label="White"></button></div></fieldset><fieldset><legend>Frame</legend><div class="opt" data-g="frame">
+<button class="c" style="--k:#eef0f2" data-v="#eef0f2" aria-pressed="true" aria-label="White"></button><button class="c" style="--k:#f2a516" data-v="#f2a516" aria-pressed="false" aria-label="Yellow"></button><button class="c" style="--k:#d5242c" data-v="#d5242c" aria-pressed="false" aria-label="Red"></button><button class="c" style="--k:#12a5b8" data-v="#12a5b8" aria-pressed="false" aria-label="Turquoise"></button><button class="c" style="--k:#1f2230" data-v="#1f2230" aria-pressed="false" aria-label="Black"></button></div></fieldset><fieldset><legend>Towers</legend><div class="opt" data-g="tower">
+<button class="c" style="--k:#2747a3" data-v="#2747a3" aria-pressed="true" aria-label="Blue"></button><button class="c" style="--k:#d5242c" data-v="#d5242c" aria-pressed="false" aria-label="Red"></button><button class="c" style="--k:#f2a516" data-v="#f2a516" aria-pressed="false" aria-label="Yellow"></button><button class="c" style="--k:#148a55" data-v="#148a55" aria-pressed="false" aria-label="Green"></button><button class="c" style="--k:#6a3fa8" data-v="#6a3fa8" aria-pressed="false" aria-label="Purple"></button><button class="c" style="--k:#eef0f2" data-v="#eef0f2" aria-pressed="false" aria-label="White"></button></div></fieldset>
+<fieldset><legend>Lights</legend><div class="opt" data-g="pal"><button class="t" data-v="fair" aria-pressed="true">Fair colors</button><button class="t" data-v="warm" aria-pressed="false">Warm white</button><button class="t" data-v="cool" aria-pressed="false">Blue and white</button><button class="t" data-v="candy" aria-pressed="false">Pink, yellow, blue</button><button class="t" data-v="red" aria-pressed="false">Red and white</button></div></fieldset>
+<fieldset><legend>How they move</legend><div class="opt" data-g="mode"><button class="t" data-v="1" aria-pressed="true">Out from the hub</button><button class="t" data-v="2" aria-pressed="false">Spinning</button><button class="t" data-v="4" aria-pressed="false">Ring by ring</button><button class="t" data-v="3" aria-pressed="false">Sparkling</button><button class="t" data-v="0" aria-pressed="false">Steady</button></div></fieldset>
+<dl id="sum"></dl>
+<a class="cta" id="send" href="mailto:info@elibridge.com">Send this wheel to Eli</a>
+<p style="margin-top:16px">It opens an email with your choices in it. We will talk about price once we know what you need.</p>
+</div>
+</section>
+<script src="design.js" defer></script>
+
+</main>
+<footer>
+<div class="fa"><p class="fb">Call the shop</p><p class="fp"><a href="tel:+12172457145">217-245-7145</a></p><p class="fm"><a href="mailto:info@elibridge.com">info@elibridge.com</a></p></div>
+<div class="fc"><p>Eli Bridge Company<br>800 Case Avenue<br>Jacksonville, Illinois 62650</p><p><a href="https://www.youtube.com/channel/UCn_6miO9GAegNCK7mrRbeJw">Our videos on YouTube</a><br><a href="service.html#stock">Rides in stock</a><br><a href="story.html#jobs">Working here</a></p></div>
+<p class="rg">BIG ELI&reg; and Scrambler&reg; are registered marks of Eli Bridge Company.</p>
+</footer>
+</body>
+</html>
