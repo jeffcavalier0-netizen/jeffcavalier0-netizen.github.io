@@ -1,0 +1,3 @@
+const im=[...document.querySelectorAll('.fp img')],li=[...document.querySelectorAll('.fl a')];
+const pick=k=>{im.forEach(i=>i.classList.toggle('on',i.dataset.i===k));li.forEach(a=>a.classList.toggle('on',a.dataset.i===k));};li.forEach(a=>{a.addEventListener('pointerenter',()=>pick(a.dataset.i));a.addEventListener('focus',()=>pick(a.dataset.i));});pick('turn');
+if(matchMedia('(hover:none)').matches){const o=new IntersectionObserver(()=>{const y=innerHeight*.62;let b=null,d=1e9;li.forEach(a=>{const r=a.getBoundingClientRect(),q=Math.abs(r.top+r.height/2-y);if(q<d){d=q;b=a;}});if(b)pick(b.dataset.i);},{threshold:[0,.25,.5,.75,1],rootMargin:'-30% 0px -20% 0px'});li.forEach(a=>o.observe(a));}

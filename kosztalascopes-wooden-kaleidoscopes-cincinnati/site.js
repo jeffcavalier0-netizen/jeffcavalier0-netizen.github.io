@@ -1,0 +1,2 @@
+const mb=document.querySelector('.menub'),nv=document.querySelector('#nav');mb.addEventListener('click',()=>{const o=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',o);nv.classList.toggle('open',o);mb.textContent=o?'Close':'Menu';});
+const here=location.pathname.split('/').pop()||'index.html';nv.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')===here)a.setAttribute('aria-current','page');});

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plan yours, Kosztalascopes by Steve Kosztala</title><meta name="description" content="Choose a shape, a wood and the glass colors you like, see the price from the list, and send the plan to Steve Kosztala in Cincinnati."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/ma7.woff2" as="font" type="font/woff2" crossorigin><script src="site.js" defer></script></head>
+<body class="planp">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#100e26;color:#fff">Design concept for Kosztalascopes. This is not their official website, which is <a style="color:inherit" href="https://kosztalascopes.com">kosztalascopes.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html">Kosztalascopes</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="scopes.html">The scopes</a><a href="plan.html" aria-current="page">Plan yours</a><a href="how.html">How they work</a><a href="steve.html">Steve</a></nav>
+</header>
+<main>
+
+<div class="plan"><div class="eye"><canvas aria-hidden="true"></canvas><div class="turn" tabindex="0" role="slider" aria-label="Turn the glass" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="Use the left and right arrow keys to turn it"></div><p class="hint">Drag in a circle to turn it</p><button id="led" class="led" role="switch" aria-checked="false"><i></i><span class="a">Night light</span><span class="b">Daylight</span></button></div>
+<div class="form"><h1>Plan yours</h1>
+<h2>Glass colors you like</h2><div class="cols"><button data-c="sky" aria-pressed="false" style="--c:#1aa3e6" aria-label="sky"></button><button data-c="cobalt" aria-pressed="false" style="--c:#2134c7" aria-label="cobalt"></button><button data-c="teal" aria-pressed="false" style="--c:#0d858f" aria-label="teal"></button><button data-c="green" aria-pressed="false" style="--c:#1a9e57" aria-label="green"></button><button data-c="lime" aria-pressed="false" style="--c:#9ed61f" aria-label="lime"></button><button data-c="amber" aria-pressed="false" style="--c:#f29e14" aria-label="amber"></button><button data-c="yellow" aria-pressed="false" style="--c:#fcdc2e" aria-label="yellow"></button><button data-c="garnet" aria-pressed="false" style="--c:#a8122b" aria-label="garnet"></button><button data-c="red" aria-pressed="false" style="--c:#eb1f24" aria-label="red"></button><button data-c="rose" aria-pressed="false" style="--c:#f08c9e" aria-label="rose"></button><button data-c="violet" aria-pressed="false" style="--c:#752eae" aria-label="violet"></button><button data-c="clear" aria-pressed="false" style="--c:#e6f0ee" aria-label="clear"></button></div><p id="colsay" aria-live="polite"></p>
+<h2>Shape</h2><div class="shapes"><button data-shape="Tubular" aria-pressed="true"><img src="img/turn.webp" alt="" width="300" height="210">Tubular</button><button data-shape="Paris Wheel" aria-pressed="false"><img src="img/pisces.webp" alt="" width="300" height="210">Paris Wheel</button><button data-shape="Floating Colored Glass" aria-pressed="false"><img src="img/pheart.webp" alt="" width="300" height="210">Floating Colored Glass</button><button data-shape="Crystal Ball" aria-pressed="false"><img src="img/ball2.webp" alt="" width="300" height="210">Crystal Ball</button><button data-shape="Triangle" aria-pressed="false"><img src="img/pear.webp" alt="" width="300" height="210">Triangle</button><button data-shape="Bauhaus" aria-pressed="false"><img src="img/bauhaus.webp" alt="" width="300" height="210">Bauhaus</button><button data-shape="Children's scope" aria-pressed="false"><img src="img/kid.webp" alt="" width="300" height="210">Children's scope</button></div>
+<div id="xt" class="xt" hidden><p>Extra color tubes, $10 each</p><div><button data-n="tubes" data-d="-1" aria-label="One tube less">-</button><output id="ot">0</output><button data-n="tubes" data-d="1" aria-label="One tube more">+</button></div></div>
+<div id="xb" class="xt" hidden><p>Extra resin balls, $5 to $10 each</p><div><button data-n="balls" data-d="-1" aria-label="One ball less">-</button><output id="ob">0</output><button data-n="balls" data-d="1" aria-label="One ball more">+</button></div></div>
+<h2>Wood</h2><div class="woods"><button data-wood="Steve picks" aria-pressed="true">Steve picks</button><button data-wood="cedar" aria-pressed="false">Cedar</button><button data-wood="black walnut" aria-pressed="false">Black walnut</button><button data-wood="oak" aria-pressed="false">Oak</button><button data-wood="mahogany" aria-pressed="false">Mahogany</button><button data-wood="spalted maple" aria-pressed="false">Spalted maple</button><button data-wood="purpleheart" aria-pressed="false">Purpleheart</button><button data-wood="pine" aria-pressed="false">Pine</button><button data-wood="ash" aria-pressed="false">Ash</button><button data-wood="pear" aria-pressed="false">Pear</button></div>
+<h2><label for="burn">Burned into the wood</label></h2><p>A name, a date or a small design, for an extra charge. Leave it empty if you don't want any.</p><input id="burn" maxlength="60" placeholder="Sto Lat" autocomplete="off">
+</div>
+<div class="total"><ul id="lines"></ul><p><strong id="sum"></strong> with shipping</p><a class="btn" id="send" href="mailto:sk9@fuse.net">Email this plan to Steve</a><small>Prices are from his list of August 1, 2026. This opens an email to Steve, and nothing is ordered until he answers you.</small></div></div>
+<script src="plan.js" defer></script>
+
+</main>
+<footer>
+<p class="fb">Ask Steve</p>
+<p class="fm"><a href="mailto:sk9@fuse.net">sk9@fuse.net</a></p>
+<div class="fc"><p>Phone <a href="tel:+15138711677">(513) 871-1677</a><br>Cell <a href="tel:+15133688509">(513) 368-8509</a></p><p>Workshop at the Essex Studios<br>Cincinnati, Ohio</p><p>Shipping and handling in the USA is $20.</p></div>
+</footer>
+</body>
+</html>
