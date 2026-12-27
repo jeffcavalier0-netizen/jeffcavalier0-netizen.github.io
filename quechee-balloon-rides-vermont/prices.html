@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Times and prices, Quechee Balloon Rides</title><meta name="description" content="Balloon ride prices with tax included, $450 a person in a shared basket or $1,400 for two in your own, and the time we would meet on any day of the year."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/gab.woff2" as="font" type="font/woff2" crossorigin><script src="site.js" defer></script></head>
+<body class="prices">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0e1330;color:#e8ecfb">Design concept for Quechee Balloon Rides. This is not their official website, which is <a style="color:inherit" href="https://quecheeballoonrides.com">quecheeballoonrides.com</a>.</div>
+<div class="wrap">
+<header>
+<a class="name" href="index.html">Quechee Balloon Rides</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="ride.html">The ride</a><a href="balloons.html">The balloons</a><a href="prices.html" aria-current="page">Times and prices</a><a href="book.html">Ask for a date</a></nav>
+</header>
+<main>
+
+<section class="when">
+<h1>When would we meet?</h1>
+<div class="res" aria-live="polite"><p class="dd"><b id="dname"></b></p><div><h2>For a morning flight</h2><p class="hh" id="am"></p><p>Around sunrise</p></div><div><h2>For an evening flight</h2><p class="hh" id="pm"></p><p>Two and a half hours before sunset</p></div></div>
+<div class="year"><canvas id="yr" width="1460" height="620" role="img" aria-label="Daylight in Quechee through the year, with the two flying windows marked"></canvas><span class="lb" id="l1">Morning flights</span><span class="lb" id="l2">Evening flights</span><div class="pin" id="pin"><i class="a"></i><i class="b"></i></div><input type="range" id="day" min="0" max="364" value="270" aria-label="Day of the year"><p class="mo" aria-hidden="true"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></p></div>
+<div class="wt"><p>Slide to your day. We only fly in the calm hours after sunrise and before sunset, so the time moves with the seasons.</p><p>Chris decides on the weather around 8 pm the evening before a morning flight, and around 2 pm on the day of an evening one.</p><p><a class="btn" id="dbook" href="book.html">Ask for this day</a></p></div>
+</section>
+<section class="pay">
+<div class="bask"><svg id="bk" viewBox="0 0 600 430" role="img" aria-label="The basket from above"></svg></div>
+<div class="pt"><h2>How many of you?</h2><div class="num" role="group" aria-label="Number of people"></div>
+<div class="two"><div id="sh"><h3>Sharing the basket</h3><p class="hh"></p><p class="nn"></p></div><div id="pr"><h3>The basket to yourselves</h3><p class="hh"></p><p class="nn"></p></div></div>
+<p id="ins"></p><p class="tax">Tax is included and nothing gets added. You only pay if we fly, or if you book and don’t show up.</p><p><a class="btn" id="pbook" href="book.html">Ask for a date</a></p></div>
+</section>
+<section class="kids"><h2>Bringing small children?</h2><p>With two or more, you may get a family rate. Send Chris how tall the kids are and what everyone in your group weighs, and he’ll work it out.</p></section>
+<script src="prices.js" defer></script>
+
+</main>
+</div>
+<footer>
+<p class="big">Call or text Chris</p>
+<p class="tel"><a href="tel:+18029043333">802-904-3333</a></p>
+<div class="fr"><p><a href="mailto:QuecheeBalloonRides@gmail.com">QuecheeBalloonRides@gmail.com</a></p><p>We meet at the Quechee Village Green<br>1 Village Green, Quechee, Vermont</p><p><a href="https://www.facebook.com/QuecheeBalloonRides/">Facebook</a></p></div>
+</footer>
+</body>
+</html>

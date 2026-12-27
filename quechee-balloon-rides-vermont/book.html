@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ask for a date, Quechee Balloon Rides</title><meta name="description" content="Tell Chris when you'd like to fly over Quechee and how many of you there are. Send it as a text or an email."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/gab.woff2" as="font" type="font/woff2" crossorigin><script src="site.js" defer></script></head>
+<body class="book">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0e1330;color:#e8ecfb">Design concept for Quechee Balloon Rides. This is not their official website, which is <a style="color:inherit" href="https://quecheeballoonrides.com">quecheeballoonrides.com</a>.</div>
+<div class="wrap">
+<header>
+<a class="name" href="index.html">Quechee Balloon Rides</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="ride.html">The ride</a><a href="balloons.html">The balloons</a><a href="prices.html">Times and prices</a><a href="book.html" aria-current="page">Ask for a date</a></nav>
+</header>
+<main>
+
+<section class="bk">
+<form id="f" novalidate>
+<h1>When would you like to fly?</h1>
+<div class="fg"><label>Best day<input type="date" name="d"></label><label>Another day that works<input type="date" name="d2"></label></div>
+<fieldset><legend>Time of day</legend><label><input type="radio" name="t" value="Morning">Morning</label><label><input type="radio" name="t" value="Evening">Evening</label><label><input type="radio" name="t" value="Morning or evening" checked>Either one</label></fieldset>
+<fieldset><legend>How many people</legend><label><input type="radio" name="n" value="1">1</label><label><input type="radio" name="n" value="2" checked>2</label><label><input type="radio" name="n" value="3">3</label><label><input type="radio" name="n" value="4">4</label><label><input type="radio" name="n" value="5">5</label><label><input type="radio" name="n" value="6">6</label></fieldset>
+<fieldset><legend>The basket</legend><label><input type="radio" name="b" value="Shared basket" checked>Happy to share</label><label><input type="radio" name="b" value="Private basket">Just us</label></fieldset>
+<label class="ck"><input type="checkbox" name="k">There are two or more small children with us</label>
+<label class="kk" hidden>How tall are the kids, and what does everyone weigh?<textarea name="w" rows="3"></textarea></label>
+<div class="fg"><label>Your name<input name="who" autocomplete="name" required></label><label>Your phone<input name="tel" type="tel" autocomplete="tel"></label></div>
+<label>Anything else?<textarea name="x" rows="2"></textarea></label>
+<p class="snd"><button type="button" id="txt">Text it to Chris</button><button type="submit" id="em" class="alt">Email it</button></p>
+<p id="fs" role="status"></p>
+</form>
+<div class="note"><div id="nt"><p class="nh">Your message</p><p id="msg"></p></div></div>
+</section>
+<section class="meet"><img src="img/riverday.webp" width="889" height="1336" alt="Carrots touching the river by the covered bridge in Quechee" loading="lazy"><div><h2>We meet at the Quechee Village Green</h2><p>1 Village Green, right beside the Ottauquechee River. Come on time, since a late start can cut the flight short.</p><p><a class="btn" href="https://maps.app.goo.gl/eetaxkiWdwgkgDfY9">Open it in Google Maps</a></p></div></section>
+<script src="book.js" defer></script>
+
+</main>
+</div>
+<footer>
+<p class="big">Call or text Chris</p>
+<p class="tel"><a href="tel:+18029043333">802-904-3333</a></p>
+<div class="fr"><p><a href="mailto:QuecheeBalloonRides@gmail.com">QuecheeBalloonRides@gmail.com</a></p><p>We meet at the Quechee Village Green<br>1 Village Green, Quechee, Vermont</p><p><a href="https://www.facebook.com/QuecheeBalloonRides/">Facebook</a></p></div>
+</footer>
+</body>
+</html>

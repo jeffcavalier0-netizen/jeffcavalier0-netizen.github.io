@@ -1,0 +1,2 @@
+(function(){var h=document.querySelector('header'),b=h.querySelector('.menub');b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu'});document.addEventListener('keydown',function(e){if(e.key=='Escape'&&h.classList.contains('open'))b.click()});
+var p=location.pathname.split('/').pop()||'index.html';h.querySelectorAll('nav a').forEach(function(a){if(a.getAttribute('href')==p)a.setAttribute('aria-current','page')})})();
