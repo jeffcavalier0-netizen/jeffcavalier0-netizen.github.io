@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fitzysnowman Studios, sand, snow, ice and pumpkin sculptures from Boston</title><meta name="description" content="Sean Fitzpatrick carves sand, snow, ice and pumpkins and paints streets in 3D, from his studio in Boston to all 50 states. Carve a block yourself."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/poe.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="home">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#161d4a;color:#fff">Design concept for Fitzysnowman Studios. This is not their official website, which is <a style="color:inherit" href="https://fitzysnowman.com">fitzysnowman.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html" aria-current="page">Fitzysnowman Studios</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="sand.html">Sand</a><a href="pumpkins.html">Pumpkins</a><a href="ice.html">Snow and ice</a><a href="street.html">Street art</a><a href="book.html" class="go">Book Sean</a></nav>
+</header>
+<main>
+
+<section class="hero" id="hero" data-m="sand">
+<div class="stage"><img id="still" src="img/still.webp" alt="A sand castle with six towers and a sea monster’s arm around one of them" hidden><canvas id="cv" aria-label="A block you carve by dragging across it. A castle is inside."></canvas></div>
+<div class="ht"><h1>Go on, carve it.</h1>
+<p class="lead">There’s a castle in that block. Drag across it and knock the rest off.</p><p class="lead say" id="say" role="status"></p>
+<p>Fitzysnowman Studios does this for real, in sand, snow, ice and pumpkins, and paints streets that look like holes in the ground.</p>
+<a class="btn" href="book.html">Book Sean for your event</a></div>
+<div class="ctl"><div class="mats" role="group" aria-label="What the block is made of"><button type="button" data-k="sand" aria-pressed="true">Sand</button><button type="button" data-k="snow" aria-pressed="false">Snow</button><button type="button" data-k="ice" aria-pressed="false">Ice</button></div>
+<div class="acts"><span id="pc">0% carved</span><button type="button" id="tl" aria-label="Turn it left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button><button type="button" id="tr" aria-label="Turn it right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></svg></button><button type="button" id="fin"><span class="f1">Finish it for me</span><span class="f2">New block</span></button></div></div>
+</section>
+
+<section class="ship"><img src="img/ship.webp" width="1700" height="1217" alt="A three-masted sailing ship carved from sand, with full sails, standing on a rough mound under trees" loading="lazy">
+<div class="in"><h2>This one had no castle in it. It had a ship.</h2><p>Every sail, porthole and plank is sand and water. Sean Fitzpatrick has been doing this for over 25 years, starting part time in winter with snow and ice.</p></div></section>
+
+<section class="strip" aria-label="Sculptures and paintings by Fitzysnowman Studios"><div class="in"><h2>Pull it along</h2></div><div class="film" id="film" tabindex="0">
+<figure><img src="img/octo.webp" width="1300" height="737" alt="A crowned octopus king with fish and a crab in his arms, carved in sand" loading="lazy"><figcaption>An octopus king for Cuffy’s, Cape Cod, 2017</figcaption></figure>
+<figure><img src="img/snowface.webp" width="900" height="897" alt="A laughing mask carved from snow at a ski area" loading="lazy"><figcaption>Snow, at the bottom of a ski slope</figcaption></figure>
+<figure><img src="img/pharmacy.webp" width="1200" height="899" alt="A woman balancing on the edge of a painted floor that looks like an old soda fountain below ground" loading="lazy"><figcaption>An old-time pharmacy, painted flat on a floor in San Francisco</figcaption></figure>
+<figure><img src="img/moto.webp" width="1100" height="739" alt="A sand gull riding a sand motorcycle with Yarmouth on the tank, while the sculptor kneels beside it" loading="lazy"><figcaption>A motorcycle for the Yarmouth trail</figcaption></figure>
+<figure><img src="img/beard.webp" width="1100" height="840" alt="A bearded man’s face carved into the flesh of a pumpkin" loading="lazy"><figcaption>One pumpkin, a few hand tools</figcaption></figure>
+<figure><img src="img/surf.webp" width="1200" height="800" alt="A woman pretending to surf on a painted wave" loading="lazy"><figcaption>A painted wave to stand on, Las Vegas</figcaption></figure>
+</div></section>
+
+<section class="team"><div class="in"><h2>Hand your group the tools</h2><p class="lead">Sean also teaches. Tell us who’s coming and see what they can make.</p>
+<div class="tq"><div class="tc"><label for="tn">How many people <output id="tno">24</output></label><input type="range" id="tn" min="2" max="500" value="24">
+<label for="ta">Youngest age <output id="tao">14</output></label><input type="range" id="ta" min="3" max="18" value="14">
+<label for="tm">Month</label><select id="tm"><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option selected>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div>
+<ul class="tr" id="tr2" aria-live="polite"></ul></div></div></section>
+
+<section class="been"><div class="in"><h2>Where the work has turned up</h2><ul>
+<li><b>Fenway Park</b><span>The first street painting there</span></li>
+<li><b>Dewey Square, Boston</b><span>The city’s first painting done right on the street surface</span></li>
+<li><b>San Diego Zoo and Safari Park</b><span>25 live ice shows in one winter</span></li>
+<li><b>World of Concrete, Las Vegas</b><span>Six tons of sand on a show floor</span></li>
+<li><b>New Hampshire State House</b><span>Six tons of snow for pond hockey</span></li>
+<li><b>South Padre Island, Texas</b><span>The Alamo, in 200 tons of sand</span></li></ul></div></section>
+
+<section class="sean"><div class="in"><p class="big">Sean’s father told him that whatever he did for a living, he should try to be the very best at it.</p><div><p>So there’s no agent and no call center. You write to Sean, and Sean usually answers in less than an hour.</p><a class="btn" href="book.html">Write to Sean</a></div></div></section>
+<script src="hero.js" defer></script><script src="home.js" defer></script>
+
+</main>
+<footer><div class="in fg"><p class="fb">Got a date and an idea?</p><p><a href="tel:+17812491494">781-249-1494</a><br><a href="mailto:info@fitzysnowman.com">info@fitzysnowman.com</a></p><p>Studio in Boston, Massachusetts.<br>Fully insured, working in all 50 states.</p></div></footer>
+</body>
+</html>
