@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hammer your own gong, Shelledy Sounds</title><meta name="description" content="Choose a size and a metal, hammer your dents, heat the metal until it changes color, hit it, and send the idea to Ryan Shelledy."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/ss900.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="mkpg">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#1b1230;color:#fff">Design concept for Shelledy Sounds. This is not their official website, which is <a style="color:inherit" href="https://www.shelledysounds.com">www.shelledysounds.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html"><img src="img/logo.png" width="384" height="300" alt="Shelledy Sounds, home"></a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="instruments.html">Instruments</a><a href="make.html" aria-current="page">Make one</a><a href="foundry.html">The foundry</a><a href="ask.html" class="go">Ask for a gong</a></nav>
+</header>
+<main>
+
+<section class="mkp"><div class="mw">
+<div class="stage"><h1>Hammer <br>your own</h1><div class="mkc"><canvas id="mk" role="img" aria-label="Your gong"></canvas></div><div class="nm"><img src="img/made.webp" alt="A drawn titanium gong with a hammered pattern and blue, violet and gold heat colors" width="900" height="900"><p>Your browser can't run the hammer, but you can still pick a metal and a size and send your idea.</p></div></div>
+<div class="pan">
+<fieldset><legend>Metal</legend><div class="seg" id="metal"><button aria-pressed="true" data-v="0">Titanium</button><button aria-pressed="false" data-v="1">Nickel silver</button><button aria-pressed="false" data-v="2">Phosphor bronze</button></div></fieldset>
+<fieldset><legend>Size</legend><div class="seg" id="size"><button aria-pressed="false" data-v="12">12 inch</button><button aria-pressed="true" data-v="15">15 inch</button><button aria-pressed="false" data-v="19">19 inch</button><button aria-pressed="false" data-v="0">Not sure</button></div></fieldset>
+<fieldset><legend>Tool</legend><div class="seg" id="tool"><button aria-pressed="true" data-v="small">Small hammer</button><button aria-pressed="false" data-v="big">Big hammer</button><button aria-pressed="false" data-v="torch">Torch</button><button aria-pressed="false" data-v="mallet">Mallet</button></div></fieldset>
+<fieldset id="rep"><legend>Each blow lands</legend><div class="seg"><button aria-pressed="false" data-v="1">Once</button><button aria-pressed="true" data-v="5">5 times</button><button aria-pressed="false" data-v="12">12 times</button><button aria-pressed="false" data-v="32">32 times</button></div></fieldset>
+<p class="hint" id="hint" aria-live="polite"></p>
+<div class="pr"><button class="tx" id="lucky">Make me one</button><button class="tx" id="undo">Start over</button><button class="snd tx" aria-pressed="true">Sound on</button></div>
+<p class="sum" id="sum"></p>
+<a class="btn" id="send" href="mailto:ryan@shelledysounds.com">Send this idea to Ryan</a>
+<p class="sm" style="margin:0">It opens an email with your choices written out. <button class="tx" id="save" style="font-size:16px;padding:0">Save the picture</button> and attach it. This is a sketch. What the metal can really do is up to Ryan.</p>
+</div></div></section>
+<script src="make.js" defer></script>
+
+</main>
+<footer><div class="in fg"><p class="fb">Gongs made in Kansas City since 2011.</p><p><a href="mailto:ryan@shelledysounds.com">ryan@shelledysounds.com</a><br>Shipping to the contiguous U.S. is included in every price.<br>Anywhere else, <a href="ask.html">ask for a quote</a>.</p></div></footer>
+</body>
+</html>
