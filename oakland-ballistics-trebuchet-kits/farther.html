@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>How to make your trebuchet throw farther</title><meta name="description" content="Change the weight, the release pin and the sling of the Oakland Ballistics kit and watch what happens to the throw."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/be900.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="far">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0f2e17;color:#fff">Design concept for Oakland Ballistics. This is not their official website, which is <a style="color:inherit" href="https://www.oaklandballistics.com">www.oaklandballistics.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html"><img src="img/logo.webp" width="560" height="190" alt="Oakland Ballistics, home"></a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="kit.html">The kit</a><a href="farther.html" aria-current="page">Throw farther</a><a href="machines.html">Big machines</a><a href="plans.html">Free plans</a><a href="schools.html">Schools</a><a href="help.html">Help</a><a href="kit.html#buy" class="go">Buy, $29</a></nav>
+</header>
+<main>
+
+<section class="fh"><div class="in"><h1>What makes it go farther?</h1><p>Three things, and you can change all of them on the real one. Move a slider and it throws again, in slow motion. The old shots stay on the lawn so you can compare.</p></div></section>
+<section class="lb"><canvas id="lab" role="img" aria-label="Side view of the kit throwing a ball across a lawn marked in feet"></canvas>
+<div class="in lc"><div class="ctl"><label for="q">Quarters <output id="qo"></output></label><input id="q" type="range" min="15" max="50" value="30"></div><div class="ctl"><label for="p">Release pin <output id="po"></output></label><input id="p" type="range" min="0" max="85" value="53"></div><div class="ctl"><label for="l">Sling <output id="lo"></output></label><input id="l" type="range" min="10" max="16" step=".5" value="13"></div><button id="go" class="btn">Throw again</button></div>
+<div class="in ro"><p id="res" aria-live="polite">Your throws will be listed here.</p><ul id="log"></ul></div><p class="in fine">This is a simulation built from the size of the kit and the motion of a real trebuchet. Your own throws depend on your weight, your pin and the wind.</p></section>
+<section class="why"><div class="in w3"><div><h2>Weight</h2><p>Put as much as you can into the box, and pick something dense. The falling box is the only engine this thing has.</p><button class="btn" data-set="15,53,13">Try $15</button> <button class="btn" data-set="50,53,13">Try $50</button></div><div><h2>The pin</h2><p>A loop on the sling slides off the metal pin. Straighten the pin and the ball leaves early and high. Bend it over and it leaves late and low.</p><button class="btn" data-set="35,8,13">Too straight</button> <button class="btn" data-set="35,85,13">Too bent</button></div><div><h2>The sling</h2><p>It works like a second arm. A longer one swings wider and slower, so the pin has to change along with it.</p><button class="btn" data-set="35,53,10">Short</button> <button class="btn" data-set="35,53,16">Long</button></div></div></section>
+<section class="camp"><img src="img/quarters.webp" alt="The counterweight box filled with quarters" loading="lazy" width="1200" height="800"><div><h2>Try it in the yard</h2><p>Mark every five feet with a stick, change one thing at a time and write the distance down. That's a science fair project, more or less finished.</p><p><a class="btn" href="kit.html#buy">Get the kit, $29</a></p></div></section>
+<script src="far.js" defer></script>
+
+</main>
+<footer><div class="in fg"><p class="fb">Handmade in Michigan.</p><p><a href="mailto:info@oaklandballistics.com">info@oaklandballistics.com</a><br><a href="tel:+12489613362">248-961-3362</a><br>1799 Fox Knoll, Leonard, MI 48367</p><p><a href="https://www.youtube.com/channel/UCCN3eSaQdYLRgexHf1woKRA">Launch videos on YouTube</a><br><a href="help.html">Something won't launch?</a></p></div></footer>
+</body>
+</html>
