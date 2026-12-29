@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fill a box. The Chocolate Affair, Highland, Illinois</title><meta name="description" content="Choose your own truffles, add turtles, bark or a chocolate tower, write the card and send the order straight to the shop."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/che.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/hub.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="boxp">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#2b130d;color:#fff3ee">Design concept for The Chocolate Affair. This is not their official website, which is <a style="color:inherit" href="https://thechocolateaffair.com">thechocolateaffair.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html">The Chocolate Affair</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="case.html">In the case</a><a href="bark.html">Swirl some bark</a><a href="berries.html">Strawberries</a><a href="visit.html">Visit</a><a href="box.html" aria-current="page" class="go">Fill a box</a></nav>
+</header>
+<main>
+
+<section class="bx"><div class="bl"><h1>Fill a box</h1><div class="sz" role="group" aria-label="Box size"><button type="button" data-n="4">4<span>$4.25</span></button><button type="button" data-n="8">8<span>$8.25</span></button><button type="button" data-n="20">20<span>$20.25</span></button><button type="button" data-n="25">25<span>$25.25</span></button></div><canvas aria-label="Your box, drag to turn it, tap a truffle to take it out"></canvas><p class="count" role="status"></p></div>
+<div class="br"><p class="hint">Tap a truffle to drop it in. Tap one in the box to take it out.</p><div class="flav"></div><div class="act"><button class="btn" id="lidb" type="button">Tie it up</button><button class="btn lt" id="mix" type="button">Surprise me</button><button class="btn lt" id="undo" type="button">Take one back</button></div><p class="fine">Flavors depend on what’s in the case that day.</p></div></section>
+<section class="more" id="more"><div class="in"><h2>Slip something else in</h2><ul class="extra"></ul></div></section>
+<section class="towers"><div class="in twr"><div class="stack" aria-hidden="true"></div><div><h2>Or stack a tower</h2><p>Boxes of chocolates, tied together and wrapped for the occasion.</p><label for="tws">What’s in it</label><select id="tws"></select><p class="twp" role="status"></p><button class="btn" id="twb" type="button">Add this tower</button></div></div></section>
+<section class="order" id="order"><div class="in"><div class="ol"><h2>Who’s it for?</h2>
+<form id="of" novalidate><fieldset class="pick"><legend class="vh">Who is it for</legend><label><input type="radio" name="who" value="me" checked><span>Me. No shame.</span></label><label><input type="radio" name="who" value="gift"><span>It’s a gift</span></label></fieldset>
+<div class="gf"><label><span>Their name</span><input name="to" autocomplete="off"></label><label><span>On the card</span><textarea name="note" rows="3" maxlength="220"></textarea></label></div>
+<fieldset class="pick"><legend>How should it get there?</legend><label><input type="radio" name="how" value="pick" checked><span>I’ll pick it up</span></label><label><input type="radio" name="how" value="drive"><span>Deliver it, free around Highland</span></label><label><input type="radio" name="how" value="mail"><span>Mail it</span></label></fieldset>
+<div class="adr" hidden><label><span>Where should we mail it?</span><textarea name="addr" rows="2" autocomplete="street-address"></textarea></label></div>
+<div class="dayw"><label><span>Which day?</span><input type="date" name="day"></label><p class="dayo" role="status"></p></div>
+<div class="two"><label><span>Your name</span><input name="name" autocomplete="name"></label><label><span>Your phone</span><input name="phone" type="tel" autocomplete="tel"></label></div>
+<label class="chk"><input type="checkbox" name="car"><span>Bring it out to my car</span></label>
+<p class="err" role="alert"></p><button class="btn" type="submit">Write the email</button><p class="fine">This opens an email to us with everything filled in. Nothing is charged here. We’ll reply with the total, tax and any shipping.</p><p class="sent" hidden>Your email should be open now. Press send there and it’s with us.</p></form></div>
+<div class="or"><div class="note"><p>Your words go here.</p><em></em></div><h3>In your bag</h3><p class="none">Nothing yet. Finish a box of truffles or pick something above.</p><ul class="sum"></ul><p class="tot">Total before tax <b></b></p></div></div></section>
+<script src="box.js" defer></script>
+
+</main>
+<footer><div class="in"><p class="fb">Save room.</p><p>The Chocolate Affair<br>1011 Broadway<br>Highland, IL 62249</p><p><a href="tel:+16186549340">618-654-9340</a><br><a href="mailto:jen@thechocolateaffair.com">jen@thechocolateaffair.com</a><br><a href="https://www.facebook.com/thechocolateaffair/">Facebook</a></p><p>Monday to Friday, 10 to 6<br>Saturday, 10 to 2<br>Closed Sunday</p></div></footer>
+</body>
+</html>
