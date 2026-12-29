@@ -60,3 +60,4 @@ footer{background:var(--choc);color:var(--cream);padding:clamp(44px,5vw,80px) 3.
 @media(max-width:480px){.zs{gap:8px}.zs b{font-size:clamp(20px,6.4vw,30px)!important;letter-spacing:-.04em}.st{gap:2px}.st button{width:44px}}
 @media(max-height:700px) and (min-width:760px){.ht{top:76px}.ht h1{font-size:clamp(34px,3.7vw,60px)}.ctl{bottom:16px;padding:14px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+#items .st{display:flex;flex-direction:row;align-items:center;gap:2px;flex:none}#items .st output{display:block;width:38px}@media(max-width:480px){#items .st output{width:30px}th,td{font-size:15px;padding-right:7px}tbody th{font-size:15px;min-width:84px}th:last-child,td:last-child{padding-right:0}}
