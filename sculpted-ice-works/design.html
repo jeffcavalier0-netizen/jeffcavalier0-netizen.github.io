@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Design your ice sculpture in 3D, Sculpted Ice Works</title><meta name="description" content="Pick a shape, add your letters, freeze roses or lemons inside, choose the light and see how it looks after six hours. Or take the chainsaw and carve your own."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/ice.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="design">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:rgba(24,14,34,.98);color:#fff">Design concept for Sculpted Ice Works. This is not their official website, which is <a style="color:inherit" href="https://sculptediceworks.com">sculptediceworks.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html">Sculpted Ice Works</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="sculptures.html">Sculptures</a><a href="design.html" aria-current="page">Design yours</a><a href="bars.html">Bars and luges</a><a href="company.html">Demos and more</a><a href="price.html" class="go">Get a price</a></nav>
+</header>
+<main>
+
+<section class="studio">
+<div class="stage"><canvas aria-label="Your ice sculpture in 3D"></canvas><img class="poster" src="img/poster.webp" alt="Ice sculpture on a table with red roses" width="1600" height="900"><p class="tip t1">Drag to turn it</p><p class="tip t2">Drag across the ice to cut. Loose pieces fall off.</p></div>
+<div class="panel">
+<h1>Design yours</h1>
+<fieldset><legend>Shape</legend><div class="chips" id="shapes"></div><button type="button" class="tl" id="again">Give me a new block</button></fieldset>
+<div class="inir two"><p class="lg">Letters</p><div class="ini"><label><span class="vh">First letter</span><input data-l="a" maxlength="2" autocomplete="off" autocapitalize="characters" spellcheck="false"></label><b>&amp;</b><label><span class="vh">Second letter</span><input data-l="b" maxlength="2" autocomplete="off" autocapitalize="characters" spellcheck="false"></label></div></div>
+<fieldset><legend>Frozen inside</legend><div class="chips" id="ins"></div></fieldset>
+<fieldset><legend>Light</legend><div class="leds"></div></fieldset>
+<div class="rng"><label for="hours">How it looks <b id="hv">just set up</b></label><input id="hours" type="range" min="0" max="6" step="0.1" value="0"></div>
+<div class="sum"><p id="sum"></p><p class="sm">A single block sculpture is 40 inches tall, 20 wide and 10 deep.<span id="fee" hidden> Freezing something inside adds $75 plus what the items cost.</span></p><div class="act"><a class="btn dk" href="price.html?from=design">Ask what it costs</a><button type="button" class="btn ln" id="pic">Save a picture</button></div></div>
+</div>
+</section>
+<script src="design.js" defer></script>
+
+</main>
+<footer><div class="in"><p class="fb">Keep it cold.</p><p>311 Purdytown Turnpike<br>Lakeville, PA 18438</p><p><a class="tl" href="tel:+15705036122">570-503-6122</a><br><a href="mailto:iceworkskim@gmail.com">iceworkskim@gmail.com</a></p><p><a href="sculptures.html">Sculptures</a><br><a href="design.html" aria-current="page">Design yours</a><br><a href="bars.html">Bars and luges</a><br><a href="company.html">Demos and more</a></p></div></footer>
+</body>
+</html>
