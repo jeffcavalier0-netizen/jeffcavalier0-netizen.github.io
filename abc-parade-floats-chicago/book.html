@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reserve a parade float, ABC Parade Floats, Chicago</title><meta name="description" content="The float reservation request, on one page. Pick the float, the words and the trim, add your parade details and send it."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/sigmar.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="pbook">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:rgba(12,26,64,.98);color:#fff">Design concept for ABC Parade Floats. This is not their official website, which is <a style="color:inherit" href="https://abcparadefloats.com">abcparadefloats.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html">ABC Parade Floats</a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="floats.html">Stock floats</a><a href="custom.html">Custom work</a><a href="book.html" aria-current="page">Reserve</a><a href="contact.html">Contact</a><a href="tel:+17734364499" class="go">773-436-4499</a></nav>
+</header>
+<main>
+
+<section class="ph blue"><div class="in"><h1>Reserve a float</h1><p>The same form we’ve always had, without the printer. It opens an email to us with everything filled in.</p></div></section>
+<form class="bk" novalidate><div class="in bg">
+<div class="fields">
+<fieldset><legend>Your float</legend><label>Which float<select name="float"></select></label><label>Side panel, 8 words or less<input name="words" id="say" maxlength="60" autocomplete="off"></label><p class="wc" aria-live="polite"></p><div class="pick"><span>Letters</span><div class="dots" data-k="l"></div></div><div class="pick"><span>Garland</span><div class="dots" data-k="f"></div></div><div class="pick"><span>Fringe</span><div class="dots" data-k="g"></div></div><p class="sm">Want another color? Say so in the notes and we’ll quote it.</p></fieldset>
+<fieldset><legend>Your parade</legend><div class="two"><label>Event<input name="event" required></label><label>Date<input name="date" type="date" required></label></div><label>Line-up location<input name="place"></label><div class="two"><label>Line-up time<input name="lineup" type="time"></label><label>Parade starts<input name="start" type="time"></label></div><label>Event coordinator, name and phone<input name="coord"></label></fieldset>
+<fieldset><legend>You</legend><div class="two"><label>Company or group<input name="company" autocomplete="organization"></label><label>Contact person<input name="person" required autocomplete="name"></label></div><div class="two"><label>Phone<input name="phone" type="tel" required autocomplete="tel"></label><label>Billing address<input name="bill" autocomplete="street-address"></label></div><label>Questions or notes<textarea name="notes" rows="4"></textarea></label></fieldset>
+<ul class="terms"><li>A 50% deposit reserves the float.</li><li>The balance is due in full 7 days before the event.</li><li>Your reservation depends on what’s free that day.</li><li>Please double-check the line-up place and time. We drive by them.</li></ul>
+<p class="err" role="alert"></p><button class="btn" type="submit">Open the email</button>
+</div>
+<aside><div class="panel" aria-hidden="true"><div class="pt"></div></div><p>Rather talk it over?<br><a class="tl" href="tel:+17734364499">773-436-4499</a></p></aside>
+</div></form>
+<script src="pages.js" defer></script>
+
+</main>
+<footer><i class="fr" aria-hidden="true"></i><div class="in"><p class="fb">See you at the line-up.</p><p>3375 W. Columbus Ave.<br>Chicago, IL 60652</p><p><a class="tl" href="tel:+17734364499">773-436-4499</a><br><a href="mailto:abcparadefloats@att.net">abcparadefloats@att.net</a></p><p><a href="floats.html">Eleven stock floats</a><br><a href="custom.html">Custom work</a><br><a href="book.html" aria-current="page">Reserve a float</a></p></div></footer>
+</body>
+</html>
