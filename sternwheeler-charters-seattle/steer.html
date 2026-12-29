@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Take the wheel. Steer the Christine W. around Lake Union</title><meta name="description" content="Drive a little Christine W. around Lake Union. Turn the wheel, push the throttle, sound the horn and find the five sights."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/gob.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/sch.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="steer">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0c1a2b;color:#fff">Design concept for Sternwheeler Charters. This is not their official website, which is <a style="color:inherit" href="https://sternwheelercharters.com">sternwheelercharters.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html">Sternwheeler <span>Charters</span></a>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="cruises.html">Cruises</a><a href="boat.html">The boat</a><a href="steer.html" aria-current="page">Take the wheel</a><a href="dock.html">Finding Dock 9</a><a href="prices.html" class="go">Prices</a></nav>
+</header>
+<main>
+
+<h1 class="vh">Take the wheel</h1>
+<section class="sail" aria-label="Steer the boat">
+<canvas aria-hidden="true"></canvas><img class="poster" src="img/poster.webp" alt="The Christine W. heading for the Seattle skyline at sunset" width="1600" height="900">
+<div class="find"><p><b class="count">0 of 5</b> sights found</p><ol class="sights"><li>Gas Works Park</li><li>The houseboats</li><li>A floatplane</li><li>The skyline</li><li>The Space Needle</li></ol></div>
+<p class="say" role="status"></p>
+<div class="sky" role="group" aria-label="Time of day"><button data-t=".1" aria-pressed="true">Afternoon</button><button data-t="1.05" aria-pressed="false">Sunset</button><button data-t="2" aria-pressed="false">Fireworks</button></div>
+<div class="helmb"><button class="horn" type="button">Horn</button><div class="whl"><svg class="shipw" viewBox="-110 -110 220 220" tabindex="0" role="img" aria-label="The ship’s wheel. Drag it, or use the left and right arrow keys."></svg></div><div class="thr"><label for="thr">Speed <span><b class="knots">0</b> knots</span></label><input id="thr" type="range" min="0" max="100" value="55"><button class="snd2" type="button" aria-pressed="false">Sound on</button></div></div>
+<p class="nog">This little game needs 3D graphics, and your browser has them switched off. The real boat works everywhere.</p>
+</section>
+<section class="aft"><div class="in"><div><h2 class="after" hidden>You found all five</h2><h2 class="bef">The real one is slower, and better</h2><p>A licensed captain does the driving, so you can do everything else. If you’d like to get married on board, the captain can do that too.</p></div><div class="act"><a class="btn" href="prices.html">See prices</a><a class="btn ln" href="cruises.html">All the cruises</a></div></div></section>
+<p class="hint in">Drag the wheel or use the arrow keys. Drag the water to look around. The lake is squeezed to fit, so please don’t use it as a chart.</p>
+<script src="steer.js" defer></script>
+
+</main>
+<footer><div class="in"><p class="fb">Christine W.</p><p>Sternwheeler Charters<br>P.O. Box 78661<br>Seattle, WA 98178</p><p><a href="tel:+12068507648">(206) 850-7648</a><br><a href="mailto:chartersinseattle@yahoo.com">chartersinseattle@yahoo.com</a><br>Boards at Dock 9, Fishermen’s Terminal</p><p><a href="cruises.html">Cruises</a><br><a href="boat.html">The boat</a><br><a href="steer.html" aria-current="page">Take the wheel</a><br><a href="dock.html">Finding Dock 9</a><br><a href="prices.html">Prices</a></p></div><div class="lane" aria-hidden="true"><i class="hull"><b></b></i></div></footer>
+</body>
+</html>
