@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Write your own pysanka. Pysanky USA</title><meta name="description" content="Draw in wax on a white egg, dip it in any of 85 dyes, then melt the wax and see what you made."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/pot.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/rad.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="wr">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#c1281a;color:#fff">Design concept for Pysanky USA. This is not their official website, which is <a style="color:inherit" href="https://pysankyusa.com">pysankyusa.com</a>.</div>
+<header class="top">
+<a class="name" href="index.html">Pysanky USA</a>
+<button class="bk" id="bko" aria-expanded="false" aria-controls="bask">Basket <b id="bkn">0</b></button>
+<button class="menub" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Pages"><a href="write.html" aria-current="page">Write an egg</a><a href="dyes.html">85 dyes</a><a href="tools.html">Wax, kistky &amp; eggs</a><a href="about.html">Who we are</a></nav>
+</header>
+<aside class="bask" id="bask" aria-label="Your basket" inert><div class="bh"><h2>Your basket</h2><button type="button" id="bkc" aria-label="Close the basket">&times;</button></div><ul id="bkl"></ul><p class="none" id="bk0">Nothing in here yet.</p><div class="tot"><span>Total</span><span id="bkt">$0.00</span></div><p class="small" id="bks">Free shipping from $150 on US orders.</p><a class="btn" id="bke" href="mailto:theresa.somerset@pysankyusa.com">Email this order</a></aside>
+<main>
+
+<section class="pen"><canvas aria-label="A white egg to draw on"></canvas><p class="dn" id="dn" aria-hidden="true"></p>
+<div class="ttl"><h1>Your egg</h1><p id="say" aria-live="polite">Draw on the egg. The wax keeps it white.</p></div>
+<div class="tools"><p>Kistka</p><div class="tp" role="group" aria-label="Kistka size"><button type="button" data-tip="xf" aria-pressed="false" style="--w:3px"><i></i>X fine</button><button type="button" data-tip="f" aria-pressed="false" style="--w:5px"><i></i>Fine</button><button type="button" data-tip="m" aria-pressed="true" style="--w:7px"><i></i>Medium</button><button type="button" data-tip="h" aria-pressed="false" style="--w:9px"><i></i>Heavy</button><button type="button" id="fill" aria-pressed="false" style="--w:22px"><i></i>Fill it in</button></div>
+<p>Divide the egg</p><div class="sy" role="group" aria-label="How many times round"><button type="button" data-sym="1" aria-pressed="false">1</button><button type="button" data-sym="4" aria-pressed="false">4</button><button type="button" data-sym="6" aria-pressed="false">6</button><button type="button" data-sym="8" aria-pressed="true">8</button><button type="button" data-sym="10" aria-pressed="false">10</button></div><div class="sy"><button type="button" id="mir" aria-pressed="true">Same on top and bottom</button></div><div class="sy"><button type="button" id="lathe" aria-pressed="false">Turn it for me</button></div>
+<div class="sy mi"><button type="button" id="start">Give me a star</button><button type="button" id="undo" disabled>Undo</button></div><button type="button" class="btn" id="melt" disabled>Melt the wax</button></div>
+<div class="after" id="after" hidden><button type="button" class="btn" id="pic">Save a picture</button><button type="button" class="btn lt" id="new">New egg</button></div>
+<div class="tr" role="group" aria-label="Turn the egg"><button type="button" data-turn="1" aria-label="Turn left">&#8630;</button><button type="button" data-turn="-1" aria-label="Turn right">&#8631;</button></div>
+<div class="jars" id="jars" role="group" aria-label="Dip the egg in a dye"></div></section>
+<section class="need" id="need" hidden><div class="in"><div><h2>What it takes to make this one for real</h2><p>The dyes you dipped in, the pens you used, and a piece of beeswax. You&rsquo;ll need a candle too, and an egg.</p></div><div><ul id="nl"></ul><div class="tot"><span>Together</span><span id="nt">$0.00</span></div><button type="button" class="btn" id="all">Put it all in my basket</button></div></div></section>
+<section class="how"><div class="in"><h2>Four things that help</h2><ul><li><h3>Light to dark</h3><p>Start with yellow and end with the darkest dye. Going the other way doesn&rsquo;t work, on the screen or off it.</p></li><li><h3>Lines first</h3><p>Write the outlines on the white shell. They&rsquo;ll hold every other color in place later.</p></li><li><h3>Let the egg do it</h3><p>For a straight line around, keep the pen still and turn the egg. That&rsquo;s what a lathe is for.</p></li><li><h3>Don&rsquo;t judge it early</h3><p>It gets darker and uglier with every dip. Then the wax comes off.</p></li></ul></div></section>
+<script src="write.js" defer></script>
+
+</main>
+<footer><div class="in"><p class="fb">Keep writing.</p><div class="ft"><p>Pysanky USA, LLC<br>Theresa and Chad Somerset<br>Vermont</p><p><a href="mailto:theresa.somerset@pysankyusa.com">theresa.somerset@pysankyusa.com</a><br>Bulk orders: send us an email.</p><p><a href="dyes.html#safe">Working safely with dyes</a><br><a href="https://www.facebook.com/PysankyUSALLC/">Facebook</a><br><a href="https://www.instagram.com/pysanky_usa/">Instagram</a></p></div></div></footer>
+</body>
+</html>
