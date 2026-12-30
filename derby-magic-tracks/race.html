@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Race me. Derby Magic</title><meta name="description" content="Watch the light tree, hit your button on green and race four block cars down a yellow track. One to four players."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/bowlby.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/fig.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="race">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#120e0c;color:#fff">Design concept for The Derby Magic Company. This is not their official website, which is <a style="color:inherit" href="https://derbymagic.com">derbymagic.com</a>.</div>
+<header class="top"><a class="logo" href="index.html">Derby Magic</a><button class="menub" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Pages"><a href="build.html">Build your track</a><a href="track.html">Look closer</a><a href="race.html" aria-current="page">Race me</a><a href="day.html">Race day</a></nav><a class="call" href="tel:+17273251972">727-325-1972</a></header>
+<main>
+
+<section class="rs" aria-label="Drag race"><canvas aria-hidden="true"></canvas>
+<div class="hud"><h1>Race me</h1><div class="lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="say" role="status">Ready when you are</p></div>
+<button class="btn y startb">Start the lights</button>
+<div class="score" hidden><table><thead><tr><th></th><th></th><th>Reaction</th><th>Run</th><th>Total</th></tr></thead><tbody></tbody></table><p class="best"></p><button class="btn y again">Again</button></div>
+<div class="pads"><button aria-label="Racer 1, go"><b>1</b><span>Go</span></button><button aria-label="Racer 2, go"><b>2</b><span>Go</span></button><button aria-label="Racer 3, go"><b>3</b><span>Go</span></button><button aria-label="Racer 4, go"><b>4</b><span>Go</span></button></div>
+<p class="ng">The race needs a browser that can draw in 3D. This one can&rsquo;t, sorry.</p></section>
+<section class="pit"><div class="in"><div><h2>How many of you?</h2><div class="sg s4"><button data-n="1" aria-pressed="true">1</button><button data-n="2" aria-pressed="false">2</button><button data-n="3" aria-pressed="false">3</button><button data-n="4" aria-pressed="false">4</button></div><p class="hk">On a computer, use the keys 1, 2, 3 and 4. Alone, the space bar works too. On a phone or tablet, everybody gets a button.</p></div>
+<div><h2>Your car</h2><div class="sg s4"><button data-s="wedge">Wedge</button><button data-s="slab">Block</button><button data-s="pickle">Pickle</button><button data-s="dragster">Dragster</button></div><div class="cols"></div><label class="nl">Number <input class="cnum" inputmode="numeric" maxlength="3" aria-label="Car number"></label></div></div></section>
+<section class="rules"><div class="in"><h2>Three yellows, then green</h2><div class="rg"><p>Your total is your reaction time plus your car&rsquo;s run. A slow car with a wide-awake kid can beat a fast one.</p><p>Go before green and the red light comes on. The software takes how early you were, times 1.5, and adds it to your run. A tenth of a second at the least.</p><p>You can change the penalty, or turn it off for the little ones. That&rsquo;s the scoring in our real drag racing software, and this page uses the same sums.</p></div><div class="act"><a class="btn k" href="build.html?l=4">Put the drag starter on a track</a></div></div></section>
+<script src="race.js" defer></script>
+
+</main>
+<footer><div class="in"><p class="fb">Call us. You get the people who build it.</p><div class="ft"><p>The Derby Magic Company<br>13715 65th Street North<br>Largo, Florida 33771</p><p><a href="tel:+17273251972">727-325-1972</a><br><a href="mailto:admin@derbymagic.com">admin@derbymagic.com</a></p><p>Tracks and timers leave within 5 business days.<br>3-year warranty.<br>Designed and built in Largo, Florida.</p></div><p class="al">Pinewood Derby&reg; is a registered trademark of the Boy Scouts of America. The cars on this page are drawings.</p></div></footer>
+</body>
+</html>
