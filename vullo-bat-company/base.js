@@ -1,0 +1,1 @@
+(()=>{var t=(e,s=document)=>s.querySelector(e),o=t(".menub"),c=t(".top");o.onclick=()=>{let e=c.classList.toggle("open");o.setAttribute("aria-expanded",e)};var r=t(".conceptbar"),n=()=>document.documentElement.style.setProperty("--bh",r.offsetHeight+"px");n();addEventListener("resize",n);})();
