@@ -39,3 +39,4 @@ footer{background:var(--k);color:var(--w);padding:64px 0 60px}.zh{font:900 clamp
 @media(max-width:899px){.nogl .tale .cap.dk{color:var(--k)}}
 .solo-on .snd{opacity:0;visibility:hidden}
 @media(max-height:520px) and (min-width:560px){.film .stick::before{display:block}.tale .stick::before{display:none}.film .cap .tc{color:var(--g)}}
+@media(max-width:899px){.poster{object-position:76% 50%}.nogl .home .stick,.nogl body.home .stick{padding-top:46svh}.nogl body.home .poster{height:46svh}.nogl body.home .hero,.nogl body.home .hero.on{position:relative;top:auto;bottom:auto;padding:10px 20px 34px;background:none}}
