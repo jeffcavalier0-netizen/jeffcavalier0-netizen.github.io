@@ -56,3 +56,7 @@ footer{background:var(--k);color:#fff;padding:100px 0 80px}.fb{font-size:clamp(4
 .cg label{grid-template-columns:62px 1fr auto}.cg input{width:62px;height:36px;margin:0;border:2px solid var(--k);border-radius:12px;background:#fff;text-align:center;font-weight:700;-moz-appearance:textfield}.cg label>span,.cg b{padding-top:3px}
 html:not(.gl):not(.off) .home .top{color:#fff}html:not(.gl):not(.off) .home .top .go{background:var(--y);color:var(--k)}#any:focus-visible,.nogl #any{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
 @media(min-width:900.1px) and (max-width:1180px){.who{max-width:330px}.add{max-width:380px}}
+/* tablet menu fits */
+@media(min-width:761px) and (max-width:1200px){header nav a,header .btn,header button{white-space:nowrap}}
+/* text clear of the cake edge */
+@media(min-width:900px) and (max-width:1100px){.hero h1{font-size:min(9.4vw,23vh)}.hero p{max-width:33vw;font-size:19px}}

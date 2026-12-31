@@ -69,3 +69,5 @@ footer{background:var(--ink);color:#d6e3ea;padding:80px 0 0;overflow:hidden}foot
 @media(max-width:900px){.name{font-size:clamp(14px,4.3vw,21px)}.top{gap:12px}.menub{padding:12px 14px;font-size:16px}.spec dl{grid-template-columns:minmax(0,1fr);gap:18px}.spec dd{margin-top:2px;font-size:21px}.occ a:hover{padding-left:0}}
 @media(max-width:380px){.top{padding:0 12px 0 16px;gap:8px}.name{font-size:14px}.menub{padding:11px 12px;font-size:15px}}
 @media(max-width:900px){.tag{font-size:15px}}
+/* tablet menu fits */
+@media(min-width:761px) and (max-width:1050px){header nav a,header .btn,header button,header>a{white-space:nowrap}header nav,header nav ul{gap:0 .8rem!important}header nav a{font-size:1em;padding-left:.3em;padding-right:.3em}header{gap-left:.6rem;column-gap:.8rem}}

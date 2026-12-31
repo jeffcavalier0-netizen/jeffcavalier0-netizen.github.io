@@ -39,3 +39,5 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:52px
 
 .top nav a{white-space:pre}.top nav i{font-style:normal}
 @media(max-width:640px){.top nav{flex-wrap:nowrap!important;gap:0!important;justify-content:space-between;margin:0 -8px!important}.top nav a{padding:4px 5px 0!important;font-size:15.5px!important}.top nav a i{display:none}.top nav a:nth-child(3){text-transform:capitalize}.say{padding:18px 20px 14px!important}.say h1{font-size:37px!important}.say p{font-size:17px!important;line-height:1.4}.scene{height:calc(100svh - 445px)!important;min-height:380px!important}}
+/* tablet menu fits */
+@media(min-width:941px) and (max-width:1034px){.top{flex-wrap:wrap}.top nav{flex-wrap:wrap;margin-left:-13px}}

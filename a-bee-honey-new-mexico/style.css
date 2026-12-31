@@ -40,3 +40,5 @@ footer{background:var(--k);color:#fff;padding:100px 0 80px}.fb{font-size:clamp(3
 @media(min-width:901px){.yard{position:sticky;top:72px;height:max(330px,46svh);min-height:0;z-index:5}.pick{padding:14px 0 80px}.row{padding:20px 0}}
 @media(max-width:900px){.yard{position:sticky;top:72px;z-index:5;padding:14px 20px 0}.yard canvas{height:46vw}.yt{font-size:8.2vw;max-width:none}}
 @media(max-width:900px){.tel span{display:none}.tel::after{content:'Call'}.mt{display:contents}.mp h1{order:1}.mt>p{order:2;margin:-12px 0 0}#nm{order:3}.mp .pk{display:block;order:4;margin:0;max-width:none;padding:22px}#pls{order:5}}
+/* tablet menu fits */
+@media(min-width:761px) and (max-width:1050px){header nav a,header .btn,header button,header>a{white-space:nowrap}header nav,header nav ul{gap:0 .4rem!important}header nav a{font-size:.88rem;padding-left:.3em;padding-right:.3em}header{gap-left:.6rem;column-gap:.8rem}}

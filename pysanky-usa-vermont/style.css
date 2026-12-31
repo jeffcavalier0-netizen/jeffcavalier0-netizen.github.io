@@ -58,3 +58,5 @@ footer{background:var(--k);color:var(--w);padding:100px 0 80px}.fb{font-size:cla
 .ttl h1{white-space:nowrap}@media(min-width:901px){.ttl h1{font-size:min(5.4vw,10vh,84px)}}
 @media(min-width:901px) and (max-width:1240px){.tr{top:auto;bottom:26px;right:222px;display:flex}}
 .nogl .poster{object-fit:contain;object-position:100% 50%}.nogl .pen{background:#fff url(img/poster.webp) 100% 50%/auto 86% no-repeat}.nogl .ttl a{pointer-events:auto}@media(max-width:900px){.nogl .pen canvas{height:0}.nogl .pen{min-height:70svh;background-position:78% 100%;background-size:auto 48%}.nogl .poster{object-fit:cover;object-position:78% 50%;height:44%}}
+/* tablet menu fits */
+@media(min-width:761px) and (max-width:1200px){header nav a,header .btn,header button{white-space:nowrap}}

@@ -59,3 +59,5 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px
 .pen2{transition:background .8s}.pen2[data-m=ok]{background:#ffc933}.pen2[data-m=hot]{background:#e4502a}
 @media(max-width:899px){.pen2{min-height:700px;transition:none}.pen2 canvas{top:312px;height:calc(100% - 312px)}.pen2 .cx h1{font-size:min(11.4vw,56px)}.pen2 .cx .say{min-height:3em;margin-top:14px}}
 @media(min-width:900px) and (max-width:1199px){.pen2 .cx{width:31vw}.pen2 .cx h1{font-size:min(6vw,15vh)}.th button{flex-basis:110px}}
+/* tablet menu fits */
+@media(min-width:761px) and (max-width:1050px){header nav a,header .btn,header button,header>a{white-space:nowrap}header nav,header nav ul{gap:0 .6rem!important}header nav a{font-size:.94rem;padding-left:.3em;padding-right:.3em}header{gap-left:.6rem;column-gap:.8rem}}

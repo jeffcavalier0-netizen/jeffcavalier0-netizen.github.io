@@ -54,3 +54,5 @@ footer{background:var(--ink);color:#fff;padding:clamp(56px,7vw,100px) 0}footer .
 @media (max-width:1180px) and (min-width:901px){.meter{display:none}}
 @media (min-width:901px) and (max-height:740px){.cap{top:51%}.cap p{margin-top:14px;font-size:17px}.cap .act{margin-top:18px}.hero h1{font-size:min(5vw,9.4svh)}.btn{min-height:52px}}
 .past .home .top{background:var(--milk);color:var(--ink)}.past .home .top:before{opacity:0}.past .home .go{background:var(--ink);color:#fff}.past .home .go:hover{background:var(--tom)}
+/* tablet menu fits */
+@media(min-width:761px) and (max-width:1050px){header nav a,header .btn,header button,header>a{white-space:nowrap}header nav,header nav ul{gap:0 .8rem!important}header nav a{font-size:1em;padding-left:.3em;padding-right:.3em}header{gap-left:.6rem;column-gap:.8rem}}

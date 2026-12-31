@@ -49,3 +49,5 @@ nav a i,nav a em{font-style:normal;white-space:pre}nav a em{display:none}
 
 @media(max-width:640px){.scene{height:calc(100svh - 440px)!important;min-height:385px!important}.say{padding:16px 20px 4px!important}.say h1{font-size:38px!important}.throw{flex-wrap:nowrap!important}.throw output{white-space:nowrap}}
 @media(max-width:640px){.throw output{flex:0 1 auto!important;width:auto!important;margin:0!important}.throw output:empty{display:none}.throw button{flex:1 1 0!important;min-width:180px}}
+/* tablet menu fits */
+@media(min-width:941px) and (max-width:1024px){.top{flex-wrap:wrap}.top nav{order:3;width:100%;flex-wrap:wrap;margin-left:-12px}}

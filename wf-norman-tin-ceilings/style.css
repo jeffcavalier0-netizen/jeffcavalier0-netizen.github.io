@@ -70,3 +70,5 @@ footer :focus-visible,.light :focus-visible,.mine :focus-visible,.top :focus-vis
 .htext p{text-wrap:balance}
 
 @media(min-width:801px) and (max-aspect-ratio:13/10){.nogl .htext{height:auto!important;bottom:auto!important;justify-content:flex-start!important}.nogl .htext p{margin-top:14px!important;max-width:15em;text-shadow:0 1px 8px #000}}
+/* tablet menu fits */
+@media(min-width:801px) and (max-width:960px){.top{flex-wrap:wrap}}
