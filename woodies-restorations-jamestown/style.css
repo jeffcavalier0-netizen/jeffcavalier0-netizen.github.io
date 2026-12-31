@@ -60,3 +60,5 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 @media(min-width:761px) and (max-width:960px){.top{flex-wrap:wrap;padding:14px 24px;justify-content:space-between;gap:4px 12px}.brand{font-size:1.4rem}.top nav{order:3;width:100%;margin:0 -8px}.top nav a{padding:9px 12px 9px 8px;font-size:1.1rem}.inner main>section:first-child{padding-top:150px}}
 @media(min-width:761px) and (max-width:1100px) and (max-aspect-ratio:11/10){.hw{left:28px;right:28px;top:104px;width:auto}.hw h1{font-size:clamp(3.2rem,7.2vw,4.6rem);text-wrap:balance}.hw p{font-size:1.25rem;max-width:none;margin-top:12px}.ask{left:28px;right:150px;bottom:26px;width:auto}.ask div{flex-direction:row}.ask input{flex:1}.lev{right:24px}.hero:before{background:linear-gradient(rgba(3,26,31,.86),rgba(3,26,31,.6) 26%,rgba(3,26,31,0) 40%,rgba(3,26,31,0) 78%,rgba(3,26,31,.82))}}
 @media(min-width:761px) and (max-width:960px) and (max-aspect-ratio:11/10){.hw{top:136px}}
+/* phone held sideways: room between menu, headline and name box */
+@media(min-width:761px) and (max-width:960px) and (max-height:520px){.hero{min-height:660px}.hw{top:132px}}

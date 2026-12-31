@@ -73,3 +73,6 @@ body>footer{background:var(--wal);color:#F6EDE8;padding:var(--y) var(--x) 3rem;d
 .bench{min-height:640px}.bench h1{top:142px;font-size:2.35rem;right:var(--x)}.pcb{bottom:5.9rem;width:auto;right:var(--x);display:flex;align-items:flex-end;gap:1rem}.pcb b{font-size:4.8rem}.pcb p{margin:0;min-height:0}.acts{left:var(--x);width:auto;flex-direction:row;bottom:1.1rem;flex-wrap:wrap}.acts .btn,.acts button{flex:1;padding:0 .6rem}.acts>a:not(.btn){display:none}
 body>footer{grid-template-columns:1fr}
 .four ol,.j1,.j2,.tri,.b3{grid-template-columns:1fr}.j1 img:last-child{grid-column:auto;grid-row:auto;height:auto}.din{display:block}.din figure{margin-top:1.4rem}.din h2{margin-bottom:1rem}.fab{grid-template-columns:1fr}.fab figure img{aspect-ratio:auto!important}.sbt button{font-size:.98rem;padding:.3rem}.lets summary{grid-template-columns:1fr}.lobby img{height:62vw}.full img{height:70vw}form{grid-template-columns:1fr}.j2{margin-top:3rem}.dst li{grid-template-columns:3rem 1fr}.shots button{padding:.9rem}.red img{height:90vw}.uh{padding-top:2rem}}
+/* tablets: menu on one line, never over the headline */
+@media(min-width:761px) and (max-width:1240px){header,nav{flex-wrap:nowrap;gap:0 1.05rem}nav a,.who{white-space:nowrap}nav a{font-size:.96rem}.who{font-size:1.05rem}}
+@media(min-width:761px) and (max-width:1000px){header{flex-wrap:wrap}.bench h1{top:112px}}

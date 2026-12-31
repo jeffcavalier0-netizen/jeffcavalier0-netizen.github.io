@@ -66,3 +66,5 @@ body{font-size:18px}header{padding:8px 18px}.brand{font-size:24px}nav{gap:0;widt
 #flt{display:grid;grid-template-columns:260px 1fr;gap:30px;max-width:860px;align-items:end;font-weight:600}#flt label:last-child{display:grid;grid-template-columns:1fr auto}.cnt{font-weight:700;font-size:40px;margin:26px 0 6px;color:var(--r)}.fine{font-size:16px;margin-top:16px}.head>.vid{min-height:560px}
 @media(max-width:900px){#flt{grid-template-columns:1fr}.head>.vid{min-height:0}}
 .cc b{color:#ffe08c}
+/* phone held sideways: smaller headline, clear of the rug */
+@media(min-width:561px) and (max-width:900px) and (max-height:520px){.hero h1{font-size:36px;top:98px}}

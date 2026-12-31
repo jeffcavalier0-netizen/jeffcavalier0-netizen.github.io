@@ -68,3 +68,5 @@ footer{background:#0A1310;padding:var(--v) var(--x) 3rem;display:grid;grid-templ
 @media print{.conceptbar,header,footer,main>*:not(.tick),.th,.acts,.tiny{display:none!important}body,.tick{background:#fff!important;padding:0!important;display:block!important}.ticket{padding:0;background:#fff}}
 @media(max-width:760px){.bench .ctl{display:grid;grid-template-columns:1fr auto;align-items:center}body:not(.on) .bench .ctl{display:none}.ctl .big{white-space:nowrap}#bsay{order:0;max-width:none;min-height:4.1em}.rp{order:0}}
 .work img{height:12rem}
+/* small tablets: menu on one line */
+@media(min-width:761px) and (max-width:920px){header{gap:0 1rem}.name{font-size:1.7rem}nav{flex-wrap:nowrap;gap:0 1rem}nav a{font-size:.95rem;white-space:nowrap}nav .tk{padding:0 .8rem}}
