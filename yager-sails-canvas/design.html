@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Color your own spinnaker, Yager Sails & Canvas</title><meta name="description" content="Pick a spinnaker, paint every panel, put stars or your sail number on it, watch it fill on a mountain lake, then email the design to Don Yager."><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="style.css"><link rel="preload" href="img/gm.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/sn400.woff2" as="font" type="font/woff2" crossorigin><script src="base.js" defer></script></head>
+<body class="de">
+<div class="conceptbar" style="font:14px/1.4 system-ui,sans-serif;padding:7px 16px;text-align:center;background:#0a1c44;color:#fff">Design concept for Yager Sails & Canvas. This is not their official website, which is <a style="color:inherit" href="https://yagersails.com">yagersails.com</a>.</div>
+<header class="top"><a class="logo" href="index.html">Yager Sails</a><button class="menub" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav" aria-label="Pages"><a href="design.html" aria-current="page">Color a sail</a><a href="sails.html">The sails</a><a href="measure.html">Measure</a><a href="loft.html">The loft</a><a class="ob" href="tel:+15099281964">509-928-1964</a></nav></header>
+<main>
+
+<div class="ds"><div class="stage"><canvas class="gl" aria-label="A sailboat on a lake carrying the sail you are coloring. Drag to walk around it, click a panel to paint it."></canvas><div class="sun" role="group" aria-label="Where the sun is"><button data-sun="1" aria-pressed="true">Sun behind it</button><button data-sun="0" aria-pressed="false">Sun on it</button></div><p class="tip">Click a panel to paint it. Drag to sail around the boat.</p></div>
+<form class="pane"><h1>Color your sail</h1><p class="ld">Paint it here, then send it to Don. He&rsquo;ll tell you what works and what it costs for your boat.</p>
+<fieldset><legend>Which sail?</legend><div class="ki kinds"></div></fieldset>
+<fieldset><legend>How it&rsquo;s cut</legend><div class="ki c3 cuts"></div></fieldset>
+<h2>Start from a set</h2><div class="pals"></div>
+<h2>Paint it panel by panel</h2><div class="fm"><svg class="flat" role="group" aria-label="The sail laid flat. Each panel is a button."></svg><div><div class="sws main"></div><p class="cn" aria-live="polite"></p></div></div>
+<label class="ck"><input type="checkbox" name="both" checked> Do the other side the same</label><label class="ck"><input type="checkbox" name="all"> Paint the whole sail</label>
+<fieldset><legend>Put stars in it</legend><select name="k" aria-label="Star pattern"></select><div class="sws sm stc" role="group" aria-label="Star color"></div></fieldset>
+<fieldset><legend>Your sail number</legend><input type="text" name="n" maxlength="6" autocomplete="off" placeholder="2237" aria-label="Sail number or letters, up to six"><div class="sws sm noc" role="group" aria-label="Number color"></div></fieldset>
+<fieldset><legend>Wind</legend><input class="rg" type="range" name="w" min="0" max="100" value="38" aria-label="Wind"><div class="rl"><span>None at all</span><span>Plenty</span></div></fieldset>
+<div class="ac"><a class="btn send" href="mailto:dyager@yagersails.com">Email it to Don</a><button type="button" class="btn b3" id="pic">Save a picture</button><button type="button" class="btn b3" id="lnk">Copy the link</button></div>
+<p class="sml">The link keeps your colors, so a friend can open it and argue. Screen colors are close, not exact. Don knows which cloth he can get.</p><p class="sml"><a class="lk" href="measure.html">Next, measure your boat</a></p></form></div>
+<script src="vendor.js" defer></script><script src="design.js" defer></script>
+
+</main>
+<footer><div class="in"><p class="fl">Got a boat and a tape measure?</p><div class="ft"><p><a class="big" href="tel:+15099281964">509-928-1964</a><a href="mailto:dyager@yagersails.com">dyager@yagersails.com</a></p><p>Yager Sails &amp; Canvas<br>PO Box 279<br>Spokane Valley, WA 99037-0279</p><p>Shipping<br>15117 E. 2nd<br>Spokane Valley, WA 99037</p></div></div></footer>
+</body>
+</html>
