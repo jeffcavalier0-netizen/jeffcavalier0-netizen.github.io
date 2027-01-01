@@ -60,3 +60,5 @@ html:not(.gl):not(.off) .home .top{color:#fff}html:not(.gl):not(.off) .home .top
 @media(min-width:761px) and (max-width:1200px){header nav a,header .btn,header button{white-space:nowrap}}
 /* text clear of the cake edge */
 @media(min-width:900px) and (max-width:1100px){.hero h1{font-size:min(9.4vw,23vh)}.hero p{max-width:33vw;font-size:19px}}
+/* phone number button stays readable when the cake comes up behind it */
+@media(max-width:900px){.hero .btn.lt{background:var(--k);color:#fff;box-shadow:inset 0 0 0 2.5px #fff}}
