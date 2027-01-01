@@ -46,3 +46,4 @@ fieldset{border:0;padding:0;margin:28px 0 0;min-width:0}legend,.fd>span{display:
 .home .stick{background-image:url(img/p1.webp)}.cast .stick{background-image:url(img/q1.webp)}
 @media(max-width:700px){.home .stick{background-image:url(img/p1-p.webp)}.cast .stick{background-image:url(img/q1-p.webp)}.nogl .cap:not(.fin)>*{max-width:none}.nogl .cap{background-position:80% bottom;min-height:120vw;background-size:auto 62%}.nogl .wh{color:var(--ink)}}
 .nogl .cast .op,.nogl .fits,.nogl .sing,.nogl .singit{display:none}
+@media(max-width:700px){.nogl .cap,.nogl .cap.fin{min-height:0;padding:26px 20px 62vw;background-position:center bottom;background-size:100% auto}.fd input[type=date]{padding:0 12px;font-size:17px}}@media(max-width:400px){.tw:has([type=date]){grid-template-columns:minmax(0,1fr);gap:0}}
