@@ -78,3 +78,6 @@ footer{background:var(--deep);color:#fff;padding:0 4vw 46px;overflow:hidden}.ftr
 @media (min-width:901px) and (max-height:720px) and (min-aspect-ratio:13/10){.say h1{font-size:min(3.7vw,7.2vh)}.say p{font-size:19px}.pick{bottom:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 nav a{white-space:nowrap}@media(min-width:800px) and (max-width:1120px){.logo,.logo *,header>a:first-child,header>a:first-child *{white-space:nowrap}}
+/* small screens: words clear of the train */
+@media(min-width:641px) and (max-height:520px){.home .hero{height:640px}}
+@media(max-width:380px){.home .hero{min-height:700px}}
