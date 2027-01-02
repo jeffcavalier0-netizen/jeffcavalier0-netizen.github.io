@@ -38,3 +38,4 @@
 
 .fam img{max-width:480px;width:100%;justify-self:start}
 @media(max-width:350px){.vp dl,dl{flex-wrap:wrap}.vp,.vp *{min-width:0}}
+@media(max-width:379px){.top nav{gap:0;justify-content:space-between}.top nav a{font-size:15.2px;padding:10px 5px}}@media(max-width:345px){.top nav a{font-size:14px;padding:10px 3px}}
