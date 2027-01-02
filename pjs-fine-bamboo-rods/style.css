@@ -31,3 +31,4 @@ footer{background:var(--v);color:#fff;padding:110px 0 76px}footer .big{font:400 
 @media(max-width:380px){.logo{font-size:21px}.top{padding:0 18px;gap:10px}.menub{padding:8px 13px}.in{padding:0 18px}}
 @media(max-height:560px) and (min-width:701px){.cap h1,.cap h2{font-size:clamp(34px,5vw,56px)}.cap p{font-size:17px;margin-top:10px}.cap .act{margin-top:14px}.btn{padding:11px 18px;font-size:17px}.bu{min-height:0;height:auto}.bs{height:calc(100svh - 76px);position:sticky;top:76px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:350px){.top .logo{font-size:19.5px}.top .menub{padding:8px 11px;font-size:16.5px}}
