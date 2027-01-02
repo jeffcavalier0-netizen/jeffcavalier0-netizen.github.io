@@ -85,3 +85,4 @@ input[type=range]::-moz-range-track{height:12px;border-radius:6px;background:lin
 
 .ship h1+.lead{margin-top:.6em}@media(max-width:380px){nav a{padding:12px 4px 8px;font-size:15px}}
 @media(max-height:740px) and (min-width:1021px) and (min-aspect-ratio:13/10){.hero{padding-top:26px;padding-bottom:26px;gap:16px clamp(28px,3.4vw,60px)}.lc{grid-row:2}.kb{grid-column:2;grid-row:2}}
+@media(max-width:350px){header nav a{padding-left:2.5px!important;padding-right:2.5px!important;font-size:14.5px!important}}
