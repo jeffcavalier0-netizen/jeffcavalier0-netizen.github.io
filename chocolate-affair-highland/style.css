@@ -78,3 +78,8 @@ footer{background:var(--choc) url(img/m-straw.webp) center/cover;color:var(--cre
 @media(min-width:761px) and (max-width:1050px){header nav a,header .btn,header button,header>a{white-space:nowrap}header nav,header nav ul{gap:0 .6rem!important}header nav a{font-size:.94rem;padding-left:.3em;padding-right:.3em}header{gap-left:.6rem;column-gap:.8rem}}
 @media(min-width:900px) and (max-width:1240px){.cap.hero>p:not(.tap){max-width:27.5vw}}
 @media(min-width:900px){.nogl .cap.hero{position:absolute;left:clamp(26px,3vw,40px);top:0;bottom:auto;height:min(56.25vw,92vh);width:30vw;margin:0;padding:0;z-index:2}.nogl .cap.hero>p:not(.tap){max-width:27vw}}
+@media(max-width:899px){.cap.hero{top:72px}}
+@media(max-width:899px) and (orientation:landscape) and (max-height:520px){.cap.hero{left:20px;right:auto;width:30vw;top:64px;bottom:var(--bo,0px);justify-content:center;padding-top:0}.cap.hero h1{font-size:4.5vw;line-height:1.08}.cap.hero>p:not(.tap){font-size:14.5px;line-height:1.38;margin-top:8px;max-width:28vw}.cap.hero .act{margin-top:10px;gap:8px}.cap.hero .act .btn{font-size:14px;padding:9px 13px}.cap.hero .tap{display:none}}
+@media(max-width:800px) and (orientation:landscape) and (max-height:420px){.cap.hero .act .btn{padding:8px 11px;font-size:13px}.cap.hero .act{flex-wrap:nowrap}.cap.hero .act .btn{white-space:nowrap}.cap.hero h1{font-size:4.1vw}.cap.hero>p:not(.tap){font-size:13.5px}}
+@media(max-width:345px){.cap.hero .act .btn{padding:12px 14px;font-size:15.5px;white-space:nowrap}.cap.hero .act{gap:8px;flex-wrap:nowrap}}
+@media(max-width:375px){.cap.hero h1{font-size:8.9vw}.cap.hero{padding-top:14px}.cap.hero>p:not(.tap){font-size:17px;margin-top:10px}.cap.hero .act{margin-top:14px}}
