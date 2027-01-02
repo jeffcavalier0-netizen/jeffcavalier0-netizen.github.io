@@ -111,3 +111,6 @@ audio{width:100%;max-width:460px;margin-top:18px}
 #pr{margin-bottom:16px}
 .brand small{display:block;font:800 16px/1.2 "Nunito Sans";color:#F4C65A;margin-top:5px;letter-spacing:0}@media(max-width:600px){.brand small{font-size:15px}}
 .ans h2{font-size:clamp(23px,2vw,28px);line-height:1.2;margin-bottom:8px}.split .ans p{color:var(--ts)}.st li{font-size:18.5px}
+/* Paul, January 2027: the menu button sits on the left on phones, and 'by appointment only' stands out */
+.apt{color:#F4C65A;font-weight:800}footer .apt{margin:8px 0}
+@media(max-width:920px){.hd{justify-content:flex-start;gap:10px}.tools{order:-1;margin-left:-11px}.mnav .mh{flex-direction:row-reverse;justify-content:flex-end;gap:10px}#mclose{margin-left:-11px}}@media(max-width:420px){.hd{gap:6px}}
