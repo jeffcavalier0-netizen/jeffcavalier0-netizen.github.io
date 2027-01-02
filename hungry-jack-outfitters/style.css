@@ -71,3 +71,5 @@ main>.leaf{padding:0;background:var(--ink);color:#fff}.leaf>img{width:100%;heigh
 @media (max-width:1100px),(max-aspect-ratio:13/10){main .lake #count{top:auto!important;bottom:16px!important;left:4vw!important;right:auto!important;text-align:left}}
 @media(max-width:560px){#stone{white-space:nowrap}#stone span,#stone b,#stone i{max-width:none}}
 @media(max-width:560px){#stone b{left:auto;right:0;transform:none}main .lake #stone{margin-left:-104px}}
+@media(max-width:350px){main em,li em,a em,.hop em{white-space:normal!important}.hop .hm{min-width:0!important}.hop{min-width:0}}
+@media(max-width:350px){.mn h2{font-size:54px}}
