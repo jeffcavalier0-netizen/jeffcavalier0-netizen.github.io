@@ -21,7 +21,8 @@ function hawk(x,y,s,phs,amp,bias,roll){var I=im.wings,m=(G.B0+G.B1)/2;c.save();c
 c.save();c.beginPath();c.ellipse(4*s,28*s,82*s,82*s,0,0,7);c.clip();body(m,s);c.restore();c.restore()}
 function leaf(x,y,k){for(var i=0;i<k;i++)leaves.push({x:x+(Math.random()-.5)*260*L.s*1.6,y:y+Math.random()*30,vx:(Math.random()-.5)*300,vy:-60-Math.random()*190,r:Math.random()*6,w:(Math.random()-.5)*7,l:1.6+Math.random()*1.3,z:4+Math.random()*7,c:['#b4641f','#8f3d17','#c98d2a','#6d5a22'][i%4]})}
 function set(m){mode=m;mt=0;from={x:b.x,y:b.y,s:b.s,bias:b.bias,amp:b.amp}}
-function perch(){return{x:gx*W+((G.B0+G.B1)/2-G.FX)*L.s,y:L.gy+dip-(G.FY-G.SY)*L.s-H*.012}}
+function low(){if(im.glove)L.gy=Math.max(L.gy,H+3-im.glove.height*L.s*G.gs*(1-G.gy))}
+function perch(){low();return{x:gx*W+((G.B0+G.B1)/2-G.FX)*L.s,y:L.gy+dip-(G.FY-G.SY)*L.s-H*.012}}
 function step(dt){t+=dt;mt+=dt;gx+=(gt-gx)*Math.min(1,dt*7);dv+=(-dip*170-dv*13)*dt;dip+=dv*dt;
 var P=perch(),far={x:L.fx*W,y:L.fy*H,s:L.s*.1},fr=9.5;
 if(mode==='in'||mode==='come'){var T=mode==='in'?2.5:2.2,p=Math.min(1,mt/T),e=ease(p),z=1/((1-e)*(1/Math.max(.02,from.s))+e*(1/L.s)),sw=Math.sin(p*5.2)*(1-p)*.1*W;
@@ -35,7 +36,7 @@ for(var i=leaves.length;i--;){var l=leaves[i];l.l-=dt;l.vy+=190*dt;l.vx*=1-1.1*d
 function draw(){c.setTransform(D,0,0,D,0,0);var B=im.bg,k=Math.max(W/B.width,H/B.height)*1.05,near=Math.min(1,b.s/L.s),ox=(b.x/W-.6)*-22,bw=B.width*k,bh=B.height*k;c.drawImage(B,(L.st?.5:1)*(W-bw)+ox*(L.st?.5:1)+(L.st?0:11),(H-bh)*.6-6*near,bw,bh);
 if(b.s>.01)hawk(b.x,b.y,b.s,ph,b.amp,b.bias,b.roll);
 leaves.forEach(function(l){c.save();c.translate(l.x,l.y);c.rotate(l.r);c.globalAlpha=Math.min(1,l.l*1.4)*.9;c.fillStyle=l.c;c.scale(1,.35+.6*Math.abs(Math.sin(l.r*1.7)));c.beginPath();c.moveTo(-l.z,0);c.quadraticCurveTo(0,-l.z*.8,l.z,0);c.quadraticCurveTo(0,l.z*.8,-l.z,0);c.fill();c.restore()});
-var g=im.glove,gs=L.s*G.gs,gw=g.width*gs,gh=g.height*gs;c.drawImage(g,gx*W-gw*G.gx,L.gy+dip+(1-lift)*(H-L.gy+gh*.3)-gh*G.gy,gw,gh)}
+low();var g=im.glove,gs=L.s*G.gs,gw=g.width*gs,gh=g.height*gs;c.drawImage(g,gx*W-gw*G.gx,L.gy+dip+(1-lift)*(H-L.gy+gh*.3)-gh*G.gy,gw,gh)}
 
 function loop(n){raf=0;if(!vis||document.hidden)return;var dt=Math.min(.04,(n-last)/1000||.016);last=n;step(dt);draw();raf=requestAnimationFrame(loop)}
 function kick(){if(!raf&&!red){last=performance.now();raf=requestAnimationFrame(loop)}}
