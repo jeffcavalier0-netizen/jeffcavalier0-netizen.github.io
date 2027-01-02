@@ -77,3 +77,4 @@ footer{background:var(--choc) url(img/m-straw.webp) center/cover;color:var(--cre
 /* tablet menu fits */
 @media(min-width:761px) and (max-width:1050px){header nav a,header .btn,header button,header>a{white-space:nowrap}header nav,header nav ul{gap:0 .6rem!important}header nav a{font-size:.94rem;padding-left:.3em;padding-right:.3em}header{gap-left:.6rem;column-gap:.8rem}}
 @media(min-width:900px) and (max-width:1240px){.cap.hero>p:not(.tap){max-width:27.5vw}}
+@media(min-width:900px){.nogl .cap.hero{position:absolute;left:clamp(26px,3vw,40px);top:0;bottom:auto;height:min(56.25vw,92vh);width:30vw;margin:0;padding:0;z-index:2}.nogl .cap.hero>p:not(.tap){max-width:27vw}}
