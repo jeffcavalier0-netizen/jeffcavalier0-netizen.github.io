@@ -37,3 +37,4 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation-duration:.01s!important;transition:none!important}}
 
 .fam img{max-width:480px;width:100%;justify-self:start}
+@media(max-width:350px){.vp dl,dl{flex-wrap:wrap}.vp,.vp *{min-width:0}}
