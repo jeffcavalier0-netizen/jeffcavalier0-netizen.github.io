@@ -23,7 +23,7 @@ const PATH=[];[[110,430,690,430,0],[690,480,110,480,1],[180,510,600,510,2],[330,
 const img=n=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src='img/'+n});
 let M=null,tot=1;
 function lay(){document.documentElement.style.setProperty('--top',hero.offsetTop+'px');const q=hero.getBoundingClientRect();w=q.width;h=q.height;d=Math.min(devicePixelRatio||1,1.4);cv.width=w*d;cv.height=h*d;
-  if(w/h>1.28&&w>900){S=Math.min((h-66)/846,w*.52/760);cx=w*.715;cy=60+(h-60)*.5}
+  if(!matchMedia('(max-width:900px),(max-aspect-ratio:1099/1000)').matches){const t=innerWidth>1180?60:0;S=Math.min((h-t-6)/846,w*.52/760);cx=w*.715;cy=t+(h-t)*.5}
   else{const a=say.getBoundingClientRect().bottom-q.top,b=pick.getBoundingClientRect().top-q.top;S=Math.min((b-a+10)/850,w*.98/760);cx=w/2;cy=a+(b-a)*.5}
   if(gl)gl.viewport(0,0,cv.width,cv.height);dirty=true}
 const mk=(k,i,wr)=>{const t=tex[k]||(tex[k]=gl.createTexture());gl.activeTexture(gl.TEXTURE0+k);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i);const e=wr?gl.REPEAT:gl.CLAMP_TO_EDGE;gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,e);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,e);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)};
