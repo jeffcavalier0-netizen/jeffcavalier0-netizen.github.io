@@ -78,4 +78,4 @@ nav a i{font-style:normal;white-space:pre}nav a{text-transform:none}
 @media(max-width:560px){header nav,.top nav{flex-wrap:nowrap!important;gap:0!important}header nav a,.top nav a{font-size:15px!important;padding:0 5.2px!important}}
 
 @media(max-width:380px){.top{padding-inline:14px}.top nav{margin-left:-7px;gap:0}.top nav a{font-size:15px;padding:0 7px}}
-@media(max-width:345px){.top nav{flex-wrap:wrap}.top nav a{min-height:36px;padding:0 9px}}
+@media(max-width:345px){.top{flex-wrap:wrap}.top nav{flex-wrap:wrap;min-width:0;max-width:100%}.top nav a{min-height:36px;padding:0 9px}}
