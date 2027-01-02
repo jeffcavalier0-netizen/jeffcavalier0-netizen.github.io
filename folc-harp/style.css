@@ -55,3 +55,4 @@ html.nogl .film{height:auto}html.nogl .stick{position:static;height:auto;overflo
 @media(max-height:560px) and (min-width:600px){.stage{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;align-items:start;overflow:visible}.stage canvas.gl{position:sticky;inset:auto;top:60px;height:calc(100svh - 60px);order:2}.kit{position:static;width:auto;padding:18px 20px 24px var(--pad);gap:12px;order:1}.kit h1{font-size:40px}.md span,.wd span{background:var(--mist)}.kit .b2{background:var(--mist)}.note{top:14px;bottom:auto}.hero{min-height:calc(100svh - 60px)}.hero h1,.fly h1{font-size:44px}}
 @media(max-height:760px) and (min-width:821px){.kit legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.kit .bt{padding:13px 20px}}
 @media(max-width:1180px) and (min-width:821px){.kit{width:42%}}
+.cap h1{max-width:7.5em}html.nogl .b2{background:var(--mist)}
